@@ -10,6 +10,7 @@ export function testSettings(origin = "http://localhost:3100"): Settings {
     spotifyRedirectUri: `${origin}/log-in/callback`,
     clashfinderUsername: "test-clashfinder-user",
     clashfinderPrivateKey: "test-clashfinder-private-key",
+    downloadAppKey: "test-download-app-key",
     musicbrainzContact: "admin@festival-playlist-maker.test",
     setlistFmApiKey: "test-setlist-fm-key",
     prediction: defaultPredictionSettings,

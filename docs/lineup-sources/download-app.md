@@ -77,3 +77,13 @@ These changes show that the API changed:
 - A new app version has a different base address. The `v7` in the address is the API version.
 
 To find a lineup change, compare `modified_at` and `deleted_at` of each artist with the lineup in the database.
+
+## The lineup source in the application
+
+`src/download-app.ts` is the lineup source. The HTTP client (`src/http-client.ts`) adds the `x-protect` value, sends one request at a time with a pause of 2 seconds, and refuses each request to a different address on `app.appmiral.com`. The lineup source follows `_links.next` only to an address of the artist list, for a maximum of 20 pages.
+
+The lineup source gives one lineup name for each published artist. An artist with performances gets one entry for each performance that is not deleted and is not a placeholder. The day is the local date of the start of the `dates` item. The stage is the name of a published stage. The set times are local times in `Europe/London`, without the hidden times.
+
+The recorded responses have no performance, so the format of `start_time` and `end_time` is not known. The lineup source accepts ISO 8601 times with an offset, the format of the other times in the API. A time in a different format stops the lineup with a clear cause, and the festival keeps its stored lineup. When the app shows the timetable, record the responses again and make sure that the tests pass.
+
+Each failure gives a cause that the admin sees on Manage festivals. A response that does not agree with this document gives a cause that ends with "The Download app API possibly changed." Then use Clashfinder as the lineup source until the lineup source is changed.

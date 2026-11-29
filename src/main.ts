@@ -24,6 +24,7 @@ const settings: Settings = {
   spotifyRedirectUri: process.env.SPOTIFY_REDIRECT_URI?.trim() || `http://127.0.0.1:${port}/log-in/callback`,
   clashfinderUsername: requiredSetting("CLASHFINDER_USERNAME"),
   clashfinderPrivateKey: requiredSetting("CLASHFINDER_PRIVATE_KEY"),
+  ...(process.env.DOWNLOAD_APP_KEY?.trim() ? { downloadAppKey: process.env.DOWNLOAD_APP_KEY.trim() } : {}),
   musicbrainzContact: requiredSetting("MUSICBRAINZ_CONTACT"),
   setlistFmApiKey: requiredSetting("SETLIST_FM_API_KEY"),
   prediction: defaultPredictionSettings,

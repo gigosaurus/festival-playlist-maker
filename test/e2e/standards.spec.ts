@@ -9,6 +9,7 @@
 // data-external-text, and the text checks ignore it.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
+import { recordedLineup } from "../support/download-app.ts";
 import { download2027Response, incorrectKeyResponse, unknownUserResponse } from "../support/clashfinder.ts";
 import { busyResponse, musicbrainzIds } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm, setlistFmRecordedAt, setlistFmSetlistsUrl } from "../support/setlist-fm.ts";
@@ -293,6 +294,18 @@ const pages: StandardsPage[] = [
     path: "/admin/festivals?source=1",
     user: testAdmin,
     setUp: (_page, clashfinder, _musicBrainz, _spotify, testServer) => checkPublishedDownload(clashfinder, testServer, download2027Response),
+  },
+  {
+    name: "Change the lineup source, the Download app is the lineup source",
+    path: "/admin/festivals/1/lineup-source",
+    user: testAdmin,
+    setUp: async (page, clashfinder, _musicBrainz, _spotify, testServer) => {
+      await checkPublishedDownload(clashfinder, testServer, download2027Response);
+      await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, response)));
+      await page.goto("/admin/festivals/1/lineup-source");
+      await page.getByRole("button", { name: "Change the lineup source to the Download app" }).click();
+      await expect(page).toHaveURL(/source=1/);
+    },
   },
   { name: "Add a festival", path: "/admin/festivals/new", user: testAdmin },
   { name: "Add a festival, problems", path: "/admin/festivals/new?search=", user: testAdmin },

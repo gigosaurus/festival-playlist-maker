@@ -24,6 +24,15 @@ export const clashfinderCrawlDelay = 10_000;
 // 2027, API requests will be limited to 10 per user or IP address in 5 minutes."
 export const clashfinderRequestLimit = { requests: 10, period: 5 * 60_000 };
 
+export const downloadAppOrigin = "https://app.appmiral.com";
+
+// The lineup requests of the Download app (ADR-0007). The application sends no
+// request to a different address on app.appmiral.com, for example /function/.
+export const downloadAppApiBase = `${downloadAppOrigin}/api/v7/`;
+
+// ADR-0007: one request at a time, with a pause between requests. A lineup is 4 requests.
+export const downloadAppRequestDelay = 2_000;
+
 export const musicbrainzOrigin = "https://musicbrainz.org";
 
 // musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting: "an average of one request
@@ -89,6 +98,7 @@ export function withServiceRules(transport: HttpClient, settings: Settings, cloc
   const clashfinderQueue = createPacedQueue(clock, clashfinderCrawlDelay, { service: "Clashfinder", ...clashfinderRequestLimit });
   const musicbrainzQueue = createPacedQueue(clock, musicbrainzRequestDelay);
   const setlistFmQueue = createPacedQueue(clock, setlistFmRequestDelay, { service: "setlist.fm", ...setlistFmRequestLimit });
+  const downloadAppQueue = createPacedQueue(clock, downloadAppRequestDelay);
   const spotify = createSpotifyRules(transport, clock);
   return {
     send(request) {
@@ -103,6 +113,12 @@ export function withServiceRules(transport: HttpClient, settings: Settings, cloc
         });
       }
       if (origin === clashfinderOrigin) return clashfinderQueue(() => transport.send(signClashfinderRequest(request, settings)));
+      if (origin === downloadAppOrigin) {
+        if (!request.url.startsWith(downloadAppApiBase)) {
+          return Promise.reject(new Error(`ADR-0007 does not permit requests to ${request.url}.`));
+        }
+        return downloadAppQueue(() => transport.send(signDownloadAppRequest(request, settings)));
+      }
       if (origin === musicbrainzOrigin) {
         return musicbrainzQueue(() => {
           const identified = new Request(request);
@@ -121,6 +137,14 @@ export function signSetlistFmRequest(request: Request, settings: Settings): Requ
   const signed = new Request(request);
   signed.headers.set("x-api-key", settings.setlistFmApiKey);
   signed.headers.set("accept", "application/json");
+  return signed;
+}
+
+// Each request of the Download app sends the x-protect value of the app
+// (docs/lineup-sources/download-app.md).
+export function signDownloadAppRequest(request: Request, settings: Settings): Request {
+  const signed = new Request(request);
+  if (settings.downloadAppKey !== undefined) signed.headers.set("x-protect", settings.downloadAppKey);
   return signed;
 }
 

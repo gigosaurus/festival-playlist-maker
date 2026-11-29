@@ -17,6 +17,7 @@ import {
 import { createClashfinder, isClashfinderPageId } from "./clashfinder.ts";
 import type { Clock } from "./clock.ts";
 import type { Database } from "./database.ts";
+import { createDownloadApp, isDownloadFestival } from "./download-app.ts";
 import { readFestivalForm, searchDates, validateFestival, type FestivalFormValues, type FieldProblems } from "./festival-form.ts";
 import {
   addFestival,
@@ -32,7 +33,7 @@ import {
 import { withServiceRules, type HttpClient } from "./http-client.ts";
 import { isInterestLevel, saveInterestLevels, type InterestLevel } from "./interest-levels.ts";
 import { checkDueLineups, type Schedule } from "./lineup-check.ts";
-import type { LineupResult } from "./lineup-source.ts";
+import { combineLineupSources, type LineupResult } from "./lineup-source.ts";
 import { getFestivalLineup, lastLineupChange } from "./lineups.ts";
 import { createMusicBrainz, type MusicBrainzArtist } from "./musicbrainz.ts";
 import { artistMatchPage, type ArtistMatchPageState } from "./pages/artist-match-page.ts";
@@ -103,6 +104,8 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
   const app = new Hono<Environment>();
   const httpClient = withServiceRules(transport, settings, clock);
   const clashfinder = createClashfinder(httpClient, clock);
+  const downloadApp = createDownloadApp(httpClient, settings);
+  const lineupSource = combineLineupSources({ clashfinder, downloadApp });
   const musicBrainz = createMusicBrainz(httpClient);
   const artistSearches = createArtistSearchQueue(database, musicBrainz, clock);
   const spotify = createSpotify(httpClient, database, clock, settings);
@@ -284,12 +287,22 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     return context.html(lineupSourcePage(context.var.user!, await lineupSourceState(festival, text, "", text !== undefined)));
   });
 
-  // The admin chooses a different Clashfinder page. The application then gets the
-  // lineup from it at once, and the festival list shows the result (FN-02).
+  // The admin chooses a different Clashfinder page or the Download app. The application
+  // then gets the lineup from it at once, and the festival list shows the result (FN-02).
   app.post("/admin/festivals/:id/lineup-source", async (context) => {
     const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
     if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
     const form = await context.req.parseBody();
+    if (form.source === "download-app") {
+      // The page shows this choice only when it is available.
+      if (!isDownloadFestival(festival.name) || !downloadApp.available) {
+        return context.html(lineupSourcePage(context.var.user!, await lineupSourceState(festival, undefined, "", false)), 400);
+      }
+      const changed = festival.lineupSource.source !== "download-app";
+      if (changed) changeLineupSource(database, festival.id, { source: "download-app" });
+      await getLineupAndSearch(festival.id);
+      return context.redirect(`/admin/festivals?${changed ? "source" : "lineup"}=${festival.id}`, 303);
+    }
     const text = typeof form.search === "string" ? form.search : "";
     const page = typeof form.page === "string" ? form.page.trim() : "";
     // The list of pages stays for one hour. After that, a new search gets the name of the page.
@@ -300,7 +313,8 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
       return context.html(lineupSourcePage(context.var.user!, { ...state, problem: "Choose a Clashfinder page from the search results." }), 400);
     }
     // The same page is not a change. The admin gets the lineup again.
-    const changed = page !== festival.lineupSource.page;
+    const current = festival.lineupSource;
+    const changed = current.source !== "clashfinder" || page !== current.page;
     if (changed) changeLineupSource(database, festival.id, { source: "clashfinder", page, pageName });
     await getLineupAndSearch(festival.id);
     return context.redirect(`/admin/festivals?${changed ? "source" : "lineup"}=${festival.id}`, 303);
@@ -603,7 +617,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
 
   // A lineup check. After a new lineup, the searches for the new names start in the background.
   async function getLineupAndSearch(festivalId: number): Promise<LineupResult> {
-    const result = await getFestivalLineup(database, clashfinder, clock, festivalId);
+    const result = await getFestivalLineup(database, lineupSource, clock, festivalId);
     if (result.outcome === "got") artistSearches.searchFestival(festivalId);
     return result;
   }
@@ -616,9 +630,11 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     searched: boolean,
   ): Promise<LineupSourcePageState> {
     const searchText = text?.replace(/\s+/g, " ").trim() || festival.name;
-    if (!searched) return { festival, searchText, chosen };
+    const state: LineupSourcePageState = { festival, searchText, chosen };
+    if (isDownloadFestival(festival.name)) state.downloadApp = { available: downloadApp.available };
+    if (!searched) return state;
     const dates = { start: festival.startDate, end: festival.endDate };
-    return { festival, searchText, chosen, search: { text: searchText, result: await clashfinder.search(searchText, dates), hasDates: true } };
+    return { ...state, search: { text: searchText, result: await clashfinder.search(searchText, dates), hasDates: true } };
   }
 
   // The stored search for a text, or a new search when there is none or when `fresh` is true.

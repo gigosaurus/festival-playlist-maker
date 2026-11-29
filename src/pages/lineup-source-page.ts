@@ -1,6 +1,7 @@
 import { html } from "hono/html";
 import { clashfinderPageAddress } from "../clashfinder.ts";
 import type { AdminFestival } from "../festivals.ts";
+import type { LineupSourceSettings } from "../lineup-source.ts";
 import type { User } from "../sessions.ts";
 import { clashfinderChoices, hasChoices, type ClashfinderSearch } from "./clashfinder-choices.ts";
 import { layout } from "./layout.ts";
@@ -14,18 +15,27 @@ export interface LineupSourcePageState {
   search?: ClashfinderSearch;
   // The problem of the field "page" after "Change the lineup source".
   problem?: string;
+  // Only a Download festival has this choice. available: false when the .env file has no DOWNLOAD_APP_KEY.
+  downloadApp?: { available: boolean };
 }
 
-// The admin changes the Clashfinder page that gives the lineup (user story 50).
-// Version 1 has one lineup source, so the admin chooses a different page.
-export function lineupSourcePage(user: User, { festival, searchText, chosen, search, problem }: LineupSourcePageState) {
+// The lineup source of a festival, with a link to the Clashfinder page.
+// Manage festivals and Change the lineup source show it.
+export function lineupSourceText(source: LineupSourceSettings) {
+  if (source.source === "download-app") return "Download app";
+  return html`Clashfinder: <a href="${clashfinderPageAddress(source.page)}" data-external-text>${source.pageName}</a>`;
+}
+
+// The admin changes the lineup source (user story 50): a different Clashfinder
+// page, or the Download app for a Download festival (ADR-0004).
+export function lineupSourcePage(user: User, { festival, searchText, chosen, search, problem, downloadApp }: LineupSourcePageState) {
   const title = `${festival.name} ${festival.year}`;
   const source = festival.lineupSource;
   const hasResults = hasChoices(search);
   const address = `/admin/festivals/${festival.id}/lineup-source`;
   return layout({
     title: `${problem ? "Error: " : ""}Change the lineup source of ${title}`,
-    description: "Choose a different Clashfinder page for the lineup of a festival.",
+    description: "Choose a different lineup source for a festival: a Clashfinder page or the festival app.",
     user,
     body: html`
       <p class="back-link"><a href="/admin/festivals">Manage festivals</a></p>
@@ -34,12 +44,10 @@ export function lineupSourcePage(user: User, { festival, searchText, chosen, sea
       <dl class="facts">
         <div>
           <dt>Lineup source now</dt>
-          <dd>
-            Clashfinder:
-            <a href="${clashfinderPageAddress(source.page)}" data-external-text>${source.pageName}</a>
-          </dd>
+          <dd>${lineupSourceText(source)}</dd>
         </div>
       </dl>
+      ${downloadApp ? downloadAppChoice(address, source, downloadApp.available) : ""}
       <form class="festival-form" method="post" action="${address}" novalidate>
         <section class="lineup-source" aria-labelledby="lineup-source-heading">
           <h2 id="lineup-source-heading">New lineup source: Clashfinder</h2>
@@ -61,6 +69,24 @@ export function lineupSourcePage(user: User, { festival, searchText, chosen, sea
       </form>
     `,
   });
+}
+
+// The Download app is the preferred lineup source (ADR-0004), so it is first.
+function downloadAppChoice(address: string, source: LineupSourceSettings, available: boolean) {
+  const current = source.source === "download-app";
+  return html`
+    <section class="lineup-source" aria-labelledby="download-app-heading">
+      <h2 id="download-app-heading">${current ? "Download app" : "New lineup source: Download app"}</h2>
+      ${available
+        ? html`<form method="post" action="${address}">
+            <input type="hidden" name="source" value="download-app">
+            <button class="${current ? "button-secondary" : "button"}" type="submit">
+              ${current ? "Get the lineup from the Download app again" : "Change the lineup source to the Download app"}
+            </button>
+          </form>`
+        : html`<p>Set <code>DOWNLOAD_APP_KEY</code> in the .env file to use the Download app. The README tells you how to get the value.</p>`}
+    </section>
+  `;
 }
 
 function errorSummary(problem: string) {
