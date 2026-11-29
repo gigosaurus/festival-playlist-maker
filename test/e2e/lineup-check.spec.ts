@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { download2027Response, signedExportUrl } from "../support/clashfinder.ts";
+import { downloadAppStagesUrl } from "../../src/download-app.ts";
 import { expect, test, testAdmin, testUser, type TestServer } from "./fixtures.ts";
 
 async function axeViolations(page: Page) {
@@ -112,20 +113,20 @@ test.describe("admin", () => {
     await page.getByRole("link", { name: "Change the lineup source of Download 2027" }).click();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Change the lineup source of Download 2027");
     await expect(page.getByLabel("Name or address of the Clashfinder page")).toHaveValue("Download");
-    await expect(page.getByRole("button", { name: "Change the lineup source" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Change the lineup source", exact: true })).toHaveCount(0);
     expect(await axeViolations(page)).toEqual([]);
 
     await page.getByRole("button", { name: "Search Clashfinder" }).click();
     await expect(page).toHaveURL(/\/admin\/festivals\/1\/lineup-source\?search=Download$/);
 
     // The admin selects the action before a choice.
-    await page.getByRole("button", { name: "Change the lineup source" }).click();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
     await expect(page).toHaveTitle("Error: Change the lineup source of Download 2027 – Festival Playlist Maker");
     await expect(page.getByRole("region", { name: "Correct the problem to change the lineup source" })).toBeFocused();
     expect(await axeViolations(page)).toEqual([]);
 
     await page.getByRole("radio", { name: "Download Festival 2027" }).check();
-    await page.getByRole("button", { name: "Change the lineup source" }).click();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
 
     await expect(page).toHaveURL("/admin/festivals?source=1");
     const notice = page.getByRole("region", { name: "Changed the lineup source of Download 2027" });
@@ -152,13 +153,85 @@ test.describe("admin", () => {
 
     await page.goto("/admin/festivals/1/lineup-source?search=Download");
     await page.getByRole("radio", { name: "Download Festival 2027" }).check();
-    await page.getByRole("button", { name: "Change the lineup source" }).click();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
 
     const notice = page.getByRole("region", { name: "Changed the lineup source of Download 2027" });
     await expect(notice).toContainText("The application did not get the lineup from the new source. The cause is with the festival in the list.");
     const festival = page.getByRole("article", { name: "Download 2027" });
     await expect(festival).toContainText("3 lineup names, from 15 January 2027 at 12:00");
     await expect(festival).toContainText('Clashfinder did not give the page "download27" (status 503).');
+  });
+
+  test("the admin chooses the Download app as the lineup source, and then changes back to Clashfinder", async ({
+    page,
+    clashfinder,
+    downloadApp,
+    testServer,
+  }) => {
+    await addDownload(testServer);
+    await downloadApp.willGiveRecordedLineup();
+    await page.goto("/admin/festivals/1/lineup-source");
+
+    await expect(page.getByRole("heading", { level: 2, name: "New lineup source: Download app" })).toBeVisible();
+    expect(await axeViolations(page)).toEqual([]);
+    await page.getByRole("button", { name: "Change the lineup source to the Download app" }).click();
+
+    await expect(page).toHaveURL("/admin/festivals?source=1");
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Download 2027" });
+    await expect(notice).toContainText("Got 101 lineup names from the Download app.");
+    const festival = page.getByRole("article", { name: "Download 2027" });
+    await expect(festival.locator(".facts div", { hasText: "Lineup source" }).first()).toContainText("Download app");
+    await expect(festival).toContainText("101 lineup names, from 15 January 2027 at 12:00");
+    // The application sends the requests one at a time, with a pause between them.
+    expect((await testServer.sentHttpRequests()).filter((request) => request.url.startsWith("https://app.appmiral.com/")).length).toBe(4);
+
+    // The admin gets the lineup again from the same source.
+    await page.goto("/admin/festivals/1/lineup-source");
+    await expect(page.getByRole("heading", { level: 2, name: "Download app", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Get the lineup from the Download app again" }).click();
+    await expect(page.getByRole("region", { name: "Got the lineup of Download 2027" })).toContainText("101 lineup names from the Download app.");
+
+    // Clashfinder stays the fallback.
+    await clashfinder.willGiveList();
+    await clashfinder.willGiveLineup("download27", download2027Response);
+    await page.goto("/admin/festivals/1/lineup-source?search=Download");
+    await page.getByRole("radio", { name: "Download Festival 2027" }).check();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
+    await expect(page.getByRole("region", { name: "Changed the lineup source of Download 2027" })).toContainText(
+      "Got 10 lineup names from Clashfinder.",
+    );
+    await expect(festival.getByRole("link", { name: "Download Festival 2027" })).toHaveAttribute("href", "https://clashfinder.com/s/download27/");
+  });
+
+  test("a Download app failure shows the cause, and the festival keeps its lineup", async ({ page, downloadApp, testServer }) => {
+    await addDownload(testServer);
+    await downloadApp.willGiveRecordedLineup({ [downloadAppStagesUrl]: { status: 503, body: "Service unavailable" } });
+
+    await page.goto("/admin/festivals/1/lineup-source");
+    await page.getByRole("button", { name: "Change the lineup source to the Download app" }).click();
+
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Download 2027" });
+    await expect(notice).toContainText("The application did not get the lineup from the new source.");
+    const festival = page.getByRole("article", { name: "Download 2027" });
+    await expect(festival).toContainText("3 lineup names, from 15 January 2027 at 12:00");
+    await expect(festival).toContainText("The Download app API did not give the stages (status 503).");
+  });
+
+  test("a festival that is not Download has no Download app choice", async ({ page, testServer }) => {
+    await testServer.addPublishedFestival({
+      name: "Bloodstock",
+      year: 2027,
+      startDate: "2027-08-12",
+      endDate: "2027-08-15",
+      artists: [{ name: "Ghost", genres: ["metal"] }],
+      noMatch: [],
+    });
+    await page.goto("/admin/festivals/1/lineup-source");
+    await expect(page.getByRole("heading", { name: "New lineup source: Download app" })).toHaveCount(0);
+
+    const origin = new URL(page.url()).origin;
+    const post = await page.request.post("/admin/festivals/1/lineup-source", { form: { source: "download-app" }, headers: { origin } });
+    expect(post.status()).toBe(400);
   });
 });
 

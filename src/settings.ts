@@ -14,6 +14,9 @@ export interface Settings {
   // The private key of the Clashfinder account. Do not send it to Clashfinder.
   // Each export request gets a public key that the application makes from this key.
   clashfinderPrivateKey: string;
+  // The x-protect value of the Download app. All installations of the app send the
+  // same value. Without it, the admin cannot choose the Download app as the lineup source.
+  downloadAppKey?: string;
   // An email address or a web address in the User-Agent of each MusicBrainz request.
   // MusicBrainz uses it to contact the operator of a client that causes problems.
   musicbrainzContact: string;

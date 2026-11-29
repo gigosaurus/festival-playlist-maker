@@ -1,6 +1,7 @@
 import { test as base, expect } from "@playwright/test";
 import { spotifyAuthoriseUrl, spotifyProfileUrl, spotifyTokenUrl } from "../../src/spotify-log-in.ts";
 import { listResponse, signedExportUrl, signedListUrl } from "../support/clashfinder.ts";
+import { recordedLineup } from "../support/download-app.ts";
 import type { RecordedResponse } from "../support/fake-http-client.ts";
 import { musicbrainzSearchUrl, respondWithRecordedMusicBrainz } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm } from "../support/setlist-fm.ts";
@@ -45,6 +46,11 @@ export interface Clashfinder {
   // The recorded list of pages, or a different response.
   willGiveList(response?: RecordedResponse): Promise<void>;
   willGiveLineup(page: string, response: RecordedResponse): Promise<void>;
+}
+
+export interface DownloadApp {
+  // The recorded responses in test/fixtures/download-app/, with a different response for some addresses.
+  willGiveRecordedLineup(changes?: Record<string, RecordedResponse>): Promise<void>;
 }
 
 export interface MusicBrainz {
@@ -99,6 +105,7 @@ export const test = base.extend<{
   spotify: Spotify;
   logIn: (account?: SpotifyAccount) => Promise<void>;
   clashfinder: Clashfinder;
+  downloadApp: DownloadApp;
   musicBrainz: MusicBrainz;
   setlistFm: SetlistFm;
   externalRedirects: ExternalRedirects;
@@ -126,6 +133,13 @@ export const test = base.extend<{
     await use({
       willGiveList: (response = listResponse) => testServer.respondTo("GET", signedListUrl, response),
       willGiveLineup: (page, response) => testServer.respondTo("GET", signedExportUrl(page), response),
+    });
+  },
+  downloadApp: async ({ testServer }, use) => {
+    await use({
+      willGiveRecordedLineup: async (changes = {}) => {
+        await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, changes[url] ?? response)));
+      },
     });
   },
   musicBrainz: async ({ testServer }, use) => {

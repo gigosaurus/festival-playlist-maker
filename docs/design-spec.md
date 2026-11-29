@@ -12,7 +12,7 @@ The styles are in `src/public/styles.css`. The CSS custom properties in that fil
 | Festivals | `/` | Choose a published festival | User | Done (#9, #15) |
 | Festival | `/festivals/{id}` | Set interest levels for the lineup, then make or update the playlist | User | Interest levels done (#10). Make the playlist done (#15). Update the playlist and show the changes done (#16). Listen before choosing a level done (#18). |
 | Manage festivals (Admin: festival list) | `/admin/festivals` | See each festival and the state of its lineup, see the new names of the last lineup change, get a lineup again, and publish a festival | Admin | Done (#6, #9, #17) |
-| Change the lineup source | `/admin/festivals/{id}/lineup-source` | Choose a different Clashfinder page for the lineup of a festival | Admin | Done (#17) |
+| Change the lineup source | `/admin/festivals/{id}/lineup-source` | Choose a different lineup source for a festival: a Clashfinder page, or the Download app for Download | Admin | Done (#17, #20) |
 | Add a festival | `/admin/festivals/new` | Add a festival and choose its lineup source | Admin | Done (#6) |
 | Admin: artist matches | `/admin/festivals/{id}/artist-matches` | Match each new lineup name, and check genre warnings, Spotify artists and predicted songs | Admin | Done (#7, #8, #12, #14, #17) |
 | Artist match for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}` | Search MusicBrainz with a different text, or change a match | Admin | Done (#7) |
@@ -203,7 +203,7 @@ A failure caused by the API key needs a change to the `.env` file. The cause the
 | Hint "You can publish the festival when it has a lineup." | Keep visible, instead of "Publish", when the festival has no lineup | The same question, for a festival without a lineup. |
 | Notice "Published {festival}" with "Users can see it on the Festivals page." | Keep visible, after "Publish" only | CP-03. The page reads the state from the database (FN-02). |
 | Notice "The application did not publish {festival}" | Keep visible, after "Publish" with names without a match only | Possible from an old page, after a new lineup. The festival in the list shows the cause. |
-| Lineup source, with a link to the Clashfinder page | Keep visible | The admin can check the page that gives the lineup. |
+| Lineup source: "Clashfinder:" with a link to the page, or "Download app" | Keep visible | The admin can check the source that gives the lineup. The Download app has no page for people, so it has no link. |
 | Lineup: number of names and time | Keep visible | Answers "did the application get the lineup, and when?". |
 | Lineup problem: time, cause, "keeps its previous lineup" | Keep visible, after a failure only | User story 49. The admin decides to correct the source or to try again. |
 | Expected genres | Supporting detail | Necessary for the genre warnings in #7. |
@@ -215,7 +215,7 @@ A failure caused by the API key needs a change to the `.env` file. The cause the
 | Fact "Lineup check: Each day until the festival starts" | Keep visible, for a published festival before its first day | User story 47. Tells the admin that new names come without an action. |
 | Fact "Last lineup change": the time, "N new names:" with a link for each name, "N removed names:" | Keep visible, after a lineup check that changed the lineup | User story 48. The admin finds the new names to match. The removed names explain a smaller lineup. |
 | "The lineup check found N new names and N removed names." in the notice after "Get the lineup again" or a change of the lineup source | Keep visible, when the action changed the lineup | CP-03: the completed action first, then the result. |
-| Notice "Changed the lineup source of {festival}" with "Got N lineup names from Clashfinder." | Keep visible, after a change of the lineup source | CP-03. The page reads the result from the database (FN-02). |
+| Notice "Changed the lineup source of {festival}" with "Got N lineup names from Clashfinder." or "… from the Download app." | Keep visible, after a change of the lineup source | CP-03. The page reads the result from the database (FN-02). The notices after "Add the festival" and "Get the lineup again" also name the source of the festival. |
 | Notice "Changed the lineup source of {festival}" with "The application did not get the lineup from the new source." | Keep visible, after a change of the lineup source that did not get the lineup | The source is changed, but the lineup is from the old source. The cause is with the festival in the list. |
 | The time of each lineup check without changes | Remove | The fact "Lineup" gives the time of the last lineup. A list of checks does not help the admin match names. |
 | A warning that a published festival has names without a match | Remove | Users do not see names without a match. The fact "Artist matches" already gives the number. |
@@ -249,12 +249,12 @@ After "Add the festival", the browser waits for the Clashfinder export. Because 
 
 ### Change the lineup source
 
-- **Principal task:** choose a different Clashfinder page for the lineup of a festival (user story 50).
+- **Principal task:** choose a different lineup source for a festival (user story 50): a Clashfinder page, or the Download app for a Download festival (ADR-0004, #20).
 - **Who and from where:** the admin, from "Change the lineup source" on Manage festivals, usually after a lineup problem or when a better page appears. The admin knows the festival and the current page.
-- **Necessary before the task:** the current lineup source, the Clashfinder search, and the facts that tell duplicate pages apart (the same as Add a festival).
+- **Necessary before the task:** the current lineup source, the Download app choice for Download, the Clashfinder search, and the facts that tell duplicate pages apart (the same as Add a festival).
 - **Supporting detail:** the address of each page on Clashfinder.
 
-The page uses the search and the page choices of Add a festival (PB-01). The search field starts with the festival name, but the page does not search until the admin selects "Search Clashfinder", so that opening the page sends no request. After "Change the lineup source", the application gets the lineup from the new page at once, and Manage festivals shows the result. The page does not explain this before the action, because the notice states it (CP-07). The artist matches belong to the name text, so the names that are also on the new page keep their matches. The page does not say this, because nothing on the page suggests that matches go. Version 1 has one lineup source, so the admin chooses a page, not a source type. When the festival app sources come (#20), this page gets the choice of the source.
+The page uses the search and the page choices of Add a festival (PB-01). The search field starts with the festival name, but the page does not search until the admin selects "Search Clashfinder", so that opening the page sends no request. After "Change the lineup source", the application gets the lineup from the new page at once, and Manage festivals shows the result. The page does not explain this before the action, because the notice states it (CP-07). The artist matches belong to the name text, so the names that are also on the new page keep their matches. The page does not say this, because nothing on the page suggests that matches go. Only a festival with the name "Download" (or "Download Festival") has the Download app choice, because the API gives the lineup of that festival only. The festival app is the preferred source (ADR-0004), so its choice is above the Clashfinder search. It has one button and no settings, because the festival and edition identifiers come from the app. Clashfinder stays the fallback: the admin can choose a Clashfinder page again at any time. When the .env file has no `DOWNLOAD_APP_KEY`, the section tells the admin to set it, instead of the button. The admin is also the operator of the application, so the page can name the setting (ED-04). Add a festival does not have the choice, because a new festival needs a Clashfinder page first, and the admin then changes the source here.
 
 A choice of the current page is not a change. The application gets the lineup again, and the notice is "Got the lineup of {festival}".
 
@@ -263,6 +263,10 @@ A choice of the current page is not a change. The application gets the lineup ag
 | Link "Manage festivals" above the title | Keep visible | The way back. |
 | Page title "Change the lineup source of {festival}" | Keep visible | States the task and the festival (CT-04). |
 | Fact "Lineup source now" with a link to the Clashfinder page | Keep visible | The admin compares the results with it. |
+| Heading "New lineup source: Download app" and button "Change the lineup source to the Download app" | Keep visible, for Download when the Download app is not the source | The preferred source, first. The button label names the source, because the page has two change actions (CT-04). |
+| Heading "Download app" and secondary button "Get the lineup from the Download app again" | Keep visible, for Download when the Download app is the source | The fact "Lineup source now" already says that the Download app is the source, so the heading does not repeat "Lineup source now" (IA-03). |
+| Text "Set DOWNLOAD_APP_KEY in the .env file to use the Download app." | Keep visible, instead of the button, without the setting | Tells the admin why the action is not available, and how to make it available. |
+| Explanation of the API, the edition identifier or the days, stages and set times | Remove | Version 1 does not show set times. The notice on Manage festivals gives the result (CP-07). |
 | Heading "New lineup source: Clashfinder", search field, hint, "Search Clashfinder" | Keep visible | The same as Add a festival. |
 | Page choices | Keep visible, after a search | The same as Add a festival. |
 | Button "Change the lineup source" | Keep visible, after a search with results | The principal action. Before a search, there is nothing to choose. |

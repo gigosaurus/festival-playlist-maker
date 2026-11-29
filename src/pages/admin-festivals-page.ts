@@ -1,5 +1,6 @@
 import { html } from "hono/html";
-import { clashfinderPageAddress } from "../clashfinder.ts";
+import { lineupSourceName } from "../lineup-source.ts";
+import { lineupSourceText } from "./lineup-source-page.ts";
 import type { AdminFestival } from "../festivals.ts";
 import type { LineupChange } from "../lineups.ts";
 import type { User } from "../sessions.ts";
@@ -74,8 +75,7 @@ function festivalItem(festival: AdminFestival, state: AdminFestivalsPageState) {
         <div>
           <dt>Lineup source</dt>
           <dd>
-            Clashfinder:
-            <a href="${clashfinderPageAddress(source.page)}" data-external-text>${source.pageName}</a>
+            ${lineupSourceText(source)}
             <span class="fact-action"><a href="/admin/festivals/${festival.id}/lineup-source">Change the lineup source<span
               class="visually-hidden"> of <span data-external-text>${title}</span></span></a></span>
           </dd>
@@ -193,13 +193,13 @@ function lastActionNotice({ action, festival }: LastAction, change: LineupChange
   const changeText =
     change !== undefined && change.at.getTime() === festival.lineupUpdatedAt?.getTime() ? ` ${changeSummary(change)}` : "";
   if (action === "added" && !failed) {
-    return confirmation(html`Added <span data-external-text>${title}</span>`, `Got ${names} from Clashfinder.`);
+    return confirmation(html`Added <span data-external-text>${title}</span>`, `Got ${names} from ${lineupSourceName(festival.lineupSource)}.`);
   }
   if (action === "got-lineup" && !failed) {
-    return confirmation(html`Got the lineup of <span data-external-text>${title}</span>`, `${names} from Clashfinder.${changeText}`);
+    return confirmation(html`Got the lineup of <span data-external-text>${title}</span>`, `${names} from ${lineupSourceName(festival.lineupSource)}.${changeText}`);
   }
   if (action === "changed-source" && !failed) {
-    return confirmation(html`Changed the lineup source of <span data-external-text>${title}</span>`, `Got ${names} from Clashfinder.${changeText}`);
+    return confirmation(html`Changed the lineup source of <span data-external-text>${title}</span>`, `Got ${names} from ${lineupSourceName(festival.lineupSource)}.${changeText}`);
   }
   if (action === "changed-source") {
     return html`

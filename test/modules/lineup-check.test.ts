@@ -217,7 +217,7 @@ test("after a change of the lineup source, the check gets the lineup from the ne
   const pages: string[] = [];
 
   await checkDueLineups(database, clock, (festivalId) =>
-    getFestivalLineup(database, { getLineup: async (settings) => (pages.push(settings.page), lineupOf("Ghost", "Gojira")) }, clock, festivalId),
+    getFestivalLineup(database, { getLineup: async (settings) => (pages.push(settings.source === "clashfinder" ? settings.page : settings.source), lineupOf("Ghost", "Gojira")) }, clock, festivalId),
   );
 
   assert.deepEqual(pages, ["dl27-official"]);

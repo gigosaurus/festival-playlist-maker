@@ -22,7 +22,8 @@ export interface Lineup {
 
 export type LineupResult = { outcome: "got"; lineup: Lineup } | { outcome: "failed"; cause: string };
 
-// Version 1 has one lineup source. The festival app APIs come later (ADR-0004).
+// The lineup sources: Clashfinder, and the API of the Download app (ADR-0004).
+// Clashfinder is the fallback for each festival.
 export interface ClashfinderSettings {
   source: "clashfinder";
   // The ID of the Clashfinder page: the text after "clashfinder.com/s/".
@@ -31,8 +32,31 @@ export interface ClashfinderSettings {
   pageName: string;
 }
 
-export type LineupSourceSettings = ClashfinderSettings;
+// The Download app API (docs/lineup-sources/download-app.md). The festival and
+// edition identifiers are string resources of the app, so they are in
+// download-app.ts and not in the settings of the festival.
+export interface DownloadAppSettings {
+  source: "download-app";
+}
+
+export type LineupSourceSettings = ClashfinderSettings | DownloadAppSettings;
 
 export interface LineupSource {
   getLineup(settings: LineupSourceSettings): Promise<LineupResult>;
+}
+
+// One lineup source that sends each request to the source in the settings.
+export function combineLineupSources(sources: {
+  clashfinder: { getLineup(settings: ClashfinderSettings): Promise<LineupResult> };
+  downloadApp: { getLineup(settings: DownloadAppSettings): Promise<LineupResult> };
+}): LineupSource {
+  return {
+    getLineup: (settings) =>
+      settings.source === "download-app" ? sources.downloadApp.getLineup(settings) : sources.clashfinder.getLineup(settings),
+  };
+}
+
+// The name of the lineup source in a sentence, for example "Got 10 lineup names from Clashfinder."
+export function lineupSourceName(settings: LineupSourceSettings): string {
+  return settings.source === "download-app" ? "the Download app" : "Clashfinder";
 }
