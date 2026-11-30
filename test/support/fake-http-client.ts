@@ -31,8 +31,10 @@ export class FakeHttpClient implements HttpClient {
     if (recorded === undefined) {
       throw new Error(`The fake HTTP client has no recorded response for ${request.method} ${request.url}`);
     }
-    return new Response(recorded.body ?? "", {
-      status: recorded.status ?? 200,
+    const status = recorded.status ?? 200;
+    // A response with status 204 or 304 cannot have a body.
+    return new Response(status === 204 || status === 304 ? null : (recorded.body ?? ""), {
+      status,
       headers: recorded.headers,
     });
   }

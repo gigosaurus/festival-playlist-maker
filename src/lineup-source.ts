@@ -20,9 +20,22 @@ export interface Lineup {
   timezone?: string;
 }
 
-export type LineupResult = { outcome: "got"; lineup: Lineup } | { outcome: "failed"; cause: string };
+// version: a value that identifies this lineup at the source, for example an ETag.
+// "unchanged": the source tells that the lineup is the same as the stored version.
+export type LineupResult =
+  | { outcome: "got"; lineup: Lineup; version?: string }
+  | { outcome: "unchanged" }
+  | { outcome: "failed"; cause: string };
 
-// The lineup sources: Clashfinder, and the API of the Download app (ADR-0004).
+// The data of the festival that a lineup source can use.
+export interface LineupRequest {
+  // The year of the festival. A source that gives the lineup of a different year fails.
+  year: number;
+  // The version of the stored lineup, when it came from this source.
+  version?: string;
+}
+
+// The lineup sources: Clashfinder, and the APIs of the Download app and the Slam Dunk app (ADR-0004).
 // Clashfinder is the fallback for each festival.
 export interface ClashfinderSettings {
   source: "clashfinder";
@@ -39,24 +52,36 @@ export interface DownloadAppSettings {
   source: "download-app";
 }
 
-export type LineupSourceSettings = ClashfinderSettings | DownloadAppSettings;
+// The Slam Dunk app API (docs/lineup-sources/slam-dunk-app.md). The event
+// identifier is a string resource of the app, so it is in slam-dunk-app.ts.
+export interface SlamDunkAppSettings {
+  source: "slam-dunk-app";
+}
+
+export type LineupSourceSettings = ClashfinderSettings | DownloadAppSettings | SlamDunkAppSettings;
 
 export interface LineupSource {
-  getLineup(settings: LineupSourceSettings): Promise<LineupResult>;
+  getLineup(settings: LineupSourceSettings, request: LineupRequest): Promise<LineupResult>;
 }
 
 // One lineup source that sends each request to the source in the settings.
 export function combineLineupSources(sources: {
   clashfinder: { getLineup(settings: ClashfinderSettings): Promise<LineupResult> };
   downloadApp: { getLineup(settings: DownloadAppSettings): Promise<LineupResult> };
+  slamDunkApp: { getLineup(settings: SlamDunkAppSettings, request: LineupRequest): Promise<LineupResult> };
 }): LineupSource {
   return {
-    getLineup: (settings) =>
-      settings.source === "download-app" ? sources.downloadApp.getLineup(settings) : sources.clashfinder.getLineup(settings),
+    getLineup(settings, request) {
+      if (settings.source === "download-app") return sources.downloadApp.getLineup(settings);
+      if (settings.source === "slam-dunk-app") return sources.slamDunkApp.getLineup(settings, request);
+      return sources.clashfinder.getLineup(settings);
+    },
   };
 }
 
 // The name of the lineup source in a sentence, for example "Got 10 lineup names from Clashfinder."
 export function lineupSourceName(settings: LineupSourceSettings): string {
-  return settings.source === "download-app" ? "the Download app" : "Clashfinder";
+  if (settings.source === "download-app") return "the Download app";
+  if (settings.source === "slam-dunk-app") return "the Slam Dunk app";
+  return "Clashfinder";
 }

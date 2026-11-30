@@ -85,3 +85,17 @@ These changes show that the API changed:
 - A new app version has a different `eventBaseUrl`. The `ws/event` part of the address is not versioned.
 
 To find a lineup change, send the request with the `ETag` of the last response in `If-None-Match`. A status 304 shows that the lineup did not change.
+
+## The lineup source in the application
+
+`src/slam-dunk-app.ts` is the lineup source (#22). The admin can choose it on Change the lineup source for a festival with the name "Slam Dunk" (or "Slam Dunk Festival"). It needs no setting in the `.env` file. The HTTP client (`src/http-client.ts`) refuses each request to a different address on `services2.festyvent.com`.
+
+The lineup source sends the request with `Cache-Control: max-age=0`. The festival stores the `ETag` of the response as the version of its lineup. The next lineup check sends the version in `If-None-Match`. Status 304 keeps the stored lineup and records no lineup change. The result is the same as a check that gets an identical lineup: the time of the lineup on Manage festivals becomes the time of the check, and the artist searches for the names without a search start again. A set with a length of 0 or less has no end time. A performance with `artists` null or an empty list has no artist, the same as "CLOSING PARTY". A change of the lineup source removes the version.
+
+The lineup source gives one entry for each artist of each lineup entry on a stage. A performance without an artist gives no entry. The day is the local date of `startTime` in the `tz` time zone. The stage is the area name. The start time is the local `startTime`, and the end time is the start time plus `length`. A stage with `hideTimesForPerformances` "yes" gives the day and the stage, but no set times.
+
+The response contains one festival. When the local date of `officialStart` is not in the year of the stored festival, the lineup source fails with the cause "The Slam Dunk app has the festival of {dates}, not the {year} festival." Then the festival keeps its stored lineup. This prevents the 2026 lineup in Slam Dunk 2027, before the app has the 2027 lineup.
+
+The app gives the artist names in capital letters, for example "GOOD CHARLOTTE". The lineup source does not change them. An artist match belongs to the name text in lowercase, so the matches from a Clashfinder lineup stay. But a name with a different case is a different lineup name. After a change from Clashfinder, the lineup check therefore shows the names as new names and removed names.
+
+Each failure gives a cause that the admin sees on Manage festivals. A response that does not agree with this document gives a cause that ends with "The Slam Dunk app API possibly changed." Then use Clashfinder as the lineup source until the lineup source is changed.

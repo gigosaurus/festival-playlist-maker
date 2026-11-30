@@ -1,26 +1,29 @@
 import type { Clock } from "./clock.ts";
 import type { Database } from "./database.ts";
-import type { Lineup, LineupResult, LineupSource, LineupSourceSettings } from "./lineup-source.ts";
+import type { Lineup, LineupRequest, LineupResult, LineupSource, LineupSourceSettings } from "./lineup-source.ts";
 
 // Gets the lineup of a festival from its lineup source and stores it. This is a
 // lineup check. It records the new names and the removed names. When the lineup
 // source fails, the festival keeps its previous lineup, and the database records
-// the time and the cause.
+// the time and the cause. When the source tells that the lineup did not change,
+// the check records only its time.
 export async function getFestivalLineup(
   database: Database,
   lineupSource: LineupSource,
   clock: Clock,
   festivalId: number,
 ): Promise<LineupResult> {
-  const row = database.prepare("SELECT lineup_source_settings FROM festival WHERE id = ?").get(festivalId) as
-    | { lineup_source_settings: string }
+  const row = database.prepare("SELECT year, lineup_source_settings, lineup_version FROM festival WHERE id = ?").get(festivalId) as
+    | { year: number; lineup_source_settings: string; lineup_version: string | null }
     | undefined;
   if (row === undefined) throw new Error(`There is no festival with ID ${festivalId}.`);
   const settings = JSON.parse(row.lineup_source_settings) as LineupSourceSettings;
+  const request: LineupRequest = { year: row.year, ...(row.lineup_version !== null ? { version: row.lineup_version } : {}) };
 
-  const result = await lineupSource.getLineup(settings);
+  const result = await lineupSource.getLineup(settings, request);
   const at = clock.now().toISOString();
-  if (result.outcome === "got") saveLineup(database, festivalId, result.lineup, at);
+  if (result.outcome === "got") saveLineup(database, festivalId, result.lineup, result.version, at);
+  else if (result.outcome === "unchanged") confirmLineup(database, festivalId, at);
   else {
     database
       .prepare("UPDATE festival SET lineup_checked_at = ?, lineup_problem = ? WHERE id = ?")
@@ -86,7 +89,29 @@ export function lastLineupChange(database: Database, festivalId: number): Lineup
   return { at: new Date(rows[0]!.checked_at), newNames: names("new"), removedNames: names("removed") };
 }
 
-function saveLineup(database: Database, festivalId: number, lineup: Lineup, at: string): void {
+// The lineup source says that the lineup did not change. The result is the same as
+// a check that gets an identical lineup: each current name is seen again at this
+// time, and the lineup records no change.
+function confirmLineup(database: Database, festivalId: number, at: string): void {
+  database.exec("BEGIN");
+  try {
+    database
+      .prepare(
+        `UPDATE lineup_name SET last_seen = ?1
+         WHERE festival_id = ?2 AND last_seen = (SELECT lineup_updated_at FROM festival WHERE id = ?2)`,
+      )
+      .run(at, festivalId);
+    database
+      .prepare("UPDATE festival SET lineup_updated_at = ?1, lineup_checked_at = ?1, lineup_problem = NULL WHERE id = ?2")
+      .run(at, festivalId);
+    database.exec("COMMIT");
+  } catch (error) {
+    database.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+function saveLineup(database: Database, festivalId: number, lineup: Lineup, version: string | undefined, at: string): void {
   const entriesByName = new Map<string, Lineup["entries"]>();
   for (const entry of lineup.entries) {
     const entries = entriesByName.get(entry.name) ?? [];
@@ -132,10 +157,10 @@ function saveLineup(database: Database, festivalId: number, lineup: Lineup, at: 
     database
       .prepare(
         `UPDATE festival
-         SET lineup_timezone = ?, lineup_updated_at = ?, lineup_checked_at = ?, lineup_problem = NULL
+         SET lineup_timezone = ?, lineup_version = ?, lineup_updated_at = ?, lineup_checked_at = ?, lineup_problem = NULL
          WHERE id = ?`,
       )
-      .run(lineup.timezone ?? null, at, at, festivalId);
+      .run(lineup.timezone ?? null, version ?? null, at, at, festivalId);
     database.exec("COMMIT");
   } catch (error) {
     database.exec("ROLLBACK");

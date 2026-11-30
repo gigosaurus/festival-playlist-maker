@@ -33,6 +33,12 @@ export const downloadAppApiBase = `${downloadAppOrigin}/api/v7/`;
 // ADR-0007: one request at a time, with a pause between requests. A lineup is 4 requests.
 export const downloadAppRequestDelay = 2_000;
 
+export const slamDunkAppOrigin = "https://services2.festyvent.com";
+
+// The lineup request of the Slam Dunk app (ADR-0008). The application sends no
+// request to a different address on services2.festyvent.com. A lineup is 1 request.
+export const slamDunkAppEventBase = `${slamDunkAppOrigin}/festyvent/ws/event/`;
+
 export const musicbrainzOrigin = "https://musicbrainz.org";
 
 // musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting: "an average of one request
@@ -118,6 +124,9 @@ export function withServiceRules(transport: HttpClient, settings: Settings, cloc
           return Promise.reject(new Error(`ADR-0007 does not permit requests to ${request.url}.`));
         }
         return downloadAppQueue(() => transport.send(signDownloadAppRequest(request, settings)));
+      }
+      if (origin === slamDunkAppOrigin && !request.url.startsWith(slamDunkAppEventBase)) {
+        return Promise.reject(new Error(`ADR-0008 does not permit requests to ${request.url}.`));
       }
       if (origin === musicbrainzOrigin) {
         return musicbrainzQueue(() => {

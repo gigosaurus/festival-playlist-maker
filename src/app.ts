@@ -18,6 +18,7 @@ import { createClashfinder, isClashfinderPageId } from "./clashfinder.ts";
 import type { Clock } from "./clock.ts";
 import type { Database } from "./database.ts";
 import { createDownloadApp, isDownloadFestival } from "./download-app.ts";
+import { createSlamDunkApp, isSlamDunkFestival } from "./slam-dunk-app.ts";
 import { readFestivalForm, searchDates, validateFestival, type FestivalFormValues, type FieldProblems } from "./festival-form.ts";
 import {
   addFestival,
@@ -33,7 +34,7 @@ import {
 import { withServiceRules, type HttpClient } from "./http-client.ts";
 import { isInterestLevel, saveInterestLevels, type InterestLevel } from "./interest-levels.ts";
 import { checkDueLineups, type Schedule } from "./lineup-check.ts";
-import { combineLineupSources, type LineupResult } from "./lineup-source.ts";
+import { combineLineupSources, type LineupResult, type LineupSourceSettings } from "./lineup-source.ts";
 import { getFestivalLineup, lastLineupChange } from "./lineups.ts";
 import { createMusicBrainz, type MusicBrainzArtist } from "./musicbrainz.ts";
 import { artistMatchPage, type ArtistMatchPageState } from "./pages/artist-match-page.ts";
@@ -42,7 +43,7 @@ import { addFestivalPage, type AddFestivalPageState } from "./pages/add-festival
 import { adminFestivalsPage, type LastAction } from "./pages/admin-festivals-page.ts";
 import { adminOnlyPage } from "./pages/admin-only-page.ts";
 import { festivalPage } from "./pages/festival-page.ts";
-import { lineupSourcePage, type LineupSourcePageState } from "./pages/lineup-source-page.ts";
+import { lineupSourcePage, type FestivalAppChoice, type LineupSourcePageState } from "./pages/lineup-source-page.ts";
 import { festivalsPage } from "./pages/festivals-page.ts";
 import { isLogInProblem, logInPage, type LogInProblem } from "./pages/log-in-page.ts";
 import { notFoundPage } from "./pages/not-found-page.ts";
@@ -105,7 +106,8 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
   const httpClient = withServiceRules(transport, settings, clock);
   const clashfinder = createClashfinder(httpClient, clock);
   const downloadApp = createDownloadApp(httpClient, settings);
-  const lineupSource = combineLineupSources({ clashfinder, downloadApp });
+  const slamDunkApp = createSlamDunkApp(httpClient);
+  const lineupSource = combineLineupSources({ clashfinder, downloadApp, slamDunkApp });
   const musicBrainz = createMusicBrainz(httpClient);
   const artistSearches = createArtistSearchQueue(database, musicBrainz, clock);
   const spotify = createSpotify(httpClient, database, clock, settings);
@@ -287,19 +289,20 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     return context.html(lineupSourcePage(context.var.user!, await lineupSourceState(festival, text, "", text !== undefined)));
   });
 
-  // The admin chooses a different Clashfinder page or the Download app. The application
+  // The admin chooses a different Clashfinder page or the festival app. The application
   // then gets the lineup from it at once, and the festival list shows the result (FN-02).
   app.post("/admin/festivals/:id/lineup-source", async (context) => {
     const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
     if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
     const form = await context.req.parseBody();
-    if (form.source === "download-app") {
+    if (form.source === "download-app" || form.source === "slam-dunk-app") {
       // The page shows this choice only when it is available.
-      if (!isDownloadFestival(festival.name) || !downloadApp.available) {
+      const app = festivalApp(festival);
+      if (app?.source !== form.source || !app.available) {
         return context.html(lineupSourcePage(context.var.user!, await lineupSourceState(festival, undefined, "", false)), 400);
       }
-      const changed = festival.lineupSource.source !== "download-app";
-      if (changed) changeLineupSource(database, festival.id, { source: "download-app" });
+      const changed = festival.lineupSource.source !== app.source;
+      if (changed) changeLineupSource(database, festival.id, { source: app.source } as LineupSourceSettings);
       await getLineupAndSearch(festival.id);
       return context.redirect(`/admin/festivals?${changed ? "source" : "lineup"}=${festival.id}`, 303);
     }
@@ -615,11 +618,20 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
       .map((artist) => artist.id);
   }
 
-  // A lineup check. After a new lineup, the searches for the new names start in the background.
+  // A lineup check. After a successful check, the searches for the names without a
+  // search start in the background. An unchanged lineup can also have such names,
+  // for example after a failed search run.
   async function getLineupAndSearch(festivalId: number): Promise<LineupResult> {
     const result = await getFestivalLineup(database, lineupSource, clock, festivalId);
-    if (result.outcome === "got") artistSearches.searchFestival(festivalId);
+    if (result.outcome !== "failed") artistSearches.searchFestival(festivalId);
     return result;
+  }
+
+  // The festival app that the admin can choose as the lineup source, from the festival name (ADR-0004).
+  function festivalApp(festival: AdminFestival): FestivalAppChoice | undefined {
+    if (isDownloadFestival(festival.name)) return { source: "download-app", available: downloadApp.available };
+    if (isSlamDunkFestival(festival.name)) return { source: "slam-dunk-app", available: true };
+    return undefined;
   }
 
   // The search uses the search text, or the festival name when the search text is empty.
@@ -631,7 +643,8 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
   ): Promise<LineupSourcePageState> {
     const searchText = text?.replace(/\s+/g, " ").trim() || festival.name;
     const state: LineupSourcePageState = { festival, searchText, chosen };
-    if (isDownloadFestival(festival.name)) state.downloadApp = { available: downloadApp.available };
+    const app = festivalApp(festival);
+    if (app !== undefined) state.festivalApp = app;
     if (!searched) return state;
     const dates = { start: festival.startDate, end: festival.endDate };
     return { ...state, search: { text: searchText, result: await clashfinder.search(searchText, dates), hasDates: true } };

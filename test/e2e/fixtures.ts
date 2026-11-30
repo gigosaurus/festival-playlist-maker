@@ -2,6 +2,8 @@ import { test as base, expect } from "@playwright/test";
 import { spotifyAuthoriseUrl, spotifyProfileUrl, spotifyTokenUrl } from "../../src/spotify-log-in.ts";
 import { listResponse, signedExportUrl, signedListUrl } from "../support/clashfinder.ts";
 import { recordedLineup } from "../support/download-app.ts";
+import { slamDunkAppEventUrl } from "../../src/slam-dunk-app.ts";
+import { eventResponse } from "../support/slam-dunk-app.ts";
 import type { RecordedResponse } from "../support/fake-http-client.ts";
 import { musicbrainzSearchUrl, respondWithRecordedMusicBrainz } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm } from "../support/setlist-fm.ts";
@@ -51,6 +53,11 @@ export interface Clashfinder {
 export interface DownloadApp {
   // The recorded responses in test/fixtures/download-app/, with a different response for some addresses.
   willGiveRecordedLineup(changes?: Record<string, RecordedResponse>): Promise<void>;
+}
+
+export interface SlamDunkApp {
+  // The recorded response in test/fixtures/slam-dunk-app/, or a different response.
+  willGiveEvent(response?: RecordedResponse): Promise<void>;
 }
 
 export interface MusicBrainz {
@@ -106,6 +113,7 @@ export const test = base.extend<{
   logIn: (account?: SpotifyAccount) => Promise<void>;
   clashfinder: Clashfinder;
   downloadApp: DownloadApp;
+  slamDunkApp: SlamDunkApp;
   musicBrainz: MusicBrainz;
   setlistFm: SetlistFm;
   externalRedirects: ExternalRedirects;
@@ -141,6 +149,9 @@ export const test = base.extend<{
         await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, changes[url] ?? response)));
       },
     });
+  },
+  slamDunkApp: async ({ testServer }, use) => {
+    await use({ willGiveEvent: (response = eventResponse) => testServer.respondTo("GET", slamDunkAppEventUrl, response) });
   },
   musicBrainz: async ({ testServer }, use) => {
     await use({

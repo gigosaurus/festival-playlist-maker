@@ -228,7 +228,11 @@ test("a failure of the Download app records the cause and keeps the stored lineu
   );
   assert.equal(added.outcome, "added");
   const id = added.outcome === "added" ? added.id : 0;
-  const source = combineLineupSources({ clashfinder: { getLineup: () => assert.fail("Clashfinder is not the source.") }, downloadApp });
+  const source = combineLineupSources({
+    clashfinder: { getLineup: () => assert.fail("Clashfinder is not the source.") },
+    downloadApp,
+    slamDunkApp: { getLineup: () => assert.fail("The Slam Dunk app is not the source.") },
+  });
 
   assert.equal((await getFestivalLineup(database, source, clock, id)).outcome, "got");
   respond(transport, downloadAppStagesUrl, { status: 500, body: "" });
