@@ -13,8 +13,13 @@ import { createSlamDunkApp, isSlamDunkFestival, slamDunkAppEventUrl } from "../.
 import { FakeClock } from "../support/fake-clock.ts";
 import { FakeHttpClient, type RecordedResponse } from "../support/fake-http-client.ts";
 import {
+  artistTabs,
+  event2027Response,
+  event2027With,
   eventResponse,
   eventWith,
+  recorded2027ArtistCount,
+  recorded2027Etag,
   recordedArtistCount,
   recordedEntryCount,
   recordedEtag,
@@ -110,7 +115,7 @@ test("getLineup sends only the request of the app, with the app headers", async 
 
   await slamDunkApp.getLineup(settings, request);
 
-  assert.deepEqual(transport.requests, [{ method: "GET", url: "https://services2.festyvent.com/festyvent/ws/event/53uPaVy9qHGSBqlGv2hjTs" }]);
+  assert.deepEqual(transport.requests, [{ method: "GET", url: "https://services2.festyvent.com/festyvent/ws/event/fHcz46JT3qDEtFfEQnxecJ" }]);
   assert.equal(headers[0]!.get("cache-control"), "max-age=0");
   assert.equal(headers[0]!.get("if-none-match"), null);
 });
@@ -152,7 +157,7 @@ test("getLineup gives a clear cause when the event identifier does not exist", a
     const cause = await causeOf({ status, body: "<Error><Code>AccessDenied</Code></Error>" });
     assert.equal(
       cause,
-      `The Slam Dunk app API gave status ${status} for the event. A new app version can have a new event identifier. The application uses "53uPaVy9qHGSBqlGv2hjTs". The Slam Dunk app API possibly changed. docs/lineup-sources/slam-dunk-app.md tells you what to do.`,
+      `The Slam Dunk app API gave status ${status} for the event. A new app version can have a new event identifier. The application uses "fHcz46JT3qDEtFfEQnxecJ". The Slam Dunk app API possibly changed. docs/lineup-sources/slam-dunk-app.md tells you what to do.`,
     );
   }
 });
@@ -190,11 +195,76 @@ test("getLineup gives a clear cause for a server error, a connection failure and
   if (result.outcome === "failed") assert.match(result.cause, /^The application could not connect to the Slam Dunk app API: /);
 });
 
+test("getLineup gives the artists on the artist tab when the stages have no lineup entries", async () => {
+  const { slamDunkApp } = setUp(event2027Response);
+
+  const result = await slamDunkApp.getLineup(settings, { year: 2027 });
+
+  assert.equal(result.outcome, "got");
+  if (result.outcome !== "got") return;
+  assert.equal(result.version, recorded2027Etag);
+  assert.equal(result.lineup.timezone, "Europe/London");
+  assert.equal(result.lineup.entries.length, recorded2027ArtistCount);
+  // Before the timetable, an entry has no day, stage or set times.
+  assert.deepEqual(
+    result.lineup.entries.find((entry) => entry.name === "BILLY TALENT"),
+    { name: "BILLY TALENT" },
+  );
+});
+
+test("getLineup does not add the artists on the artist tab when the stages have lineup entries", async () => {
+  // In the 2026 response, 3 artists with the tag "sd26" are not on a stage.
+  const { slamDunkApp } = setUp();
+
+  const result = await slamDunkApp.getLineup(settings, request);
+
+  assert.equal(result.outcome, "got");
+  if (result.outcome === "got") assert.equal(new Set(result.lineup.entries.map((entry) => entry.name)).size, recordedArtistCount);
+});
+
+test("getLineup uses the tag of each artist tab, as the app does", async () => {
+  // The app finds a tag in artistTag without case: the tag "ARTIST" finds "artist" and "headline-artist".
+  const response = event2027With((event) => {
+    for (const tab of artistTabs(event)) tab.tag = "ARTIST";
+    event.performances[0].artists[0].artist.artistTag = "headline-artist";
+    event.performances[1].artists[0].artist.artistTag = "sd26";
+  });
+  const { slamDunkApp } = setUp(response);
+
+  const result = await slamDunkApp.getLineup(settings, { year: 2027 });
+
+  assert.equal(result.outcome, "got");
+  if (result.outcome === "got") assert.equal(result.lineup.entries.length, recorded2027ArtistCount - 1);
+});
+
 test("getLineup does not replace a lineup with an empty one", async () => {
+  const cause = /^The Slam Dunk app has no artists on its stages or its artist tabs\. The festival possibly did not announce artists yet\./;
   const noStages = eventWith((event) => {
     for (const area of stageAreas(event)) area.description = "";
+    event.theme.tabConfig = [];
   });
-  assert.match(await causeOf(noStages), /^The Slam Dunk app has no artists on its stages\. The festival possibly did not publish the timetable yet\./);
+  assert.match(await causeOf(noStages), cause);
+  const noTaggedArtists = event2027With((event) => {
+    for (const tab of artistTabs(event)) tab.tag = "sd28";
+  });
+  assert.match(await causeOf(noTaggedArtists, { year: 2027 }), cause);
+});
+
+test("getLineup gives a clear cause for a different list of performances", async () => {
+  const changed = " The Slam Dunk app API possibly changed. docs/lineup-sources/slam-dunk-app.md tells you what to do.";
+  const cases: [RecordedResponse, string][] = [
+    [event2027With((event) => delete event.performances), `The event has no "performances" list.${changed}`],
+    [event2027With((event) => (event.performances[0] = "BOWLING FOR SOUP")), `A performance of the event is not an object.${changed}`],
+    [
+      event2027With((event) => (event.performances[0].artists = {})),
+      `The "artists" of the performance BOWLING FOR SOUP is not a list.${changed}`,
+    ],
+    [
+      event2027With((event) => (event.performances[0].artists[0].artist.name = " ")),
+      `An artist of the performance BOWLING FOR SOUP has no name.${changed}`,
+    ],
+  ];
+  for (const [response, cause] of cases) assert.equal(await causeOf(response, { year: 2027 }), cause);
 });
 
 test("the HTTP client refuses a request to a different address of the app", async () => {

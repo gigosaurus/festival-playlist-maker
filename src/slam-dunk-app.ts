@@ -7,7 +7,8 @@ import { formatDateRange } from "./pages/format.ts";
 // ADR-0008 gives the rules. A recorded response is in test/fixtures/slam-dunk-app/.
 
 // The app has this identifier as the string resource eventId. A new app version can change it.
-export const slamDunkAppEvent = "53uPaVy9qHGSBqlGv2hjTs";
+// Version 6.0.3 has the identifier of Slam Dunk 2027. Version 5.1.2 had "53uPaVy9qHGSBqlGv2hjTs" (2026).
+export const slamDunkAppEvent = "fHcz46JT3qDEtFfEQnxecJ";
 export const slamDunkAppEventUrl = `${slamDunkAppEventBase}${slamDunkAppEvent}`;
 
 // The headers of the app (fetchEvent). The app adds If-None-Match when it has an earlier response.
@@ -15,6 +16,9 @@ const appHeaders: Record<string, string> = { "cache-control": "max-age=0" };
 
 // An area with this value of showInVip in its description is a stage.
 const stageMark = "LINE UP";
+
+// A tab of the app with this tabType shows the artists that have its tag (getArtistsByTag).
+const artistTabType = "MULTIPLE_PERFORMERS";
 
 export interface SlamDunkApp {
   getLineup(settings: SlamDunkAppSettings, request: LineupRequest): Promise<LineupResult>;
@@ -109,13 +113,46 @@ function readLineup(event: unknown, year: number): { outcome: "got"; lineup: { e
     if (!Array.isArray(area.lineup)) throw new ApiChange(`The stage ${stage.name} has no "lineup" list.`);
     for (const item of area.lineup) entries.push(...readLineupEntry(item, stage, local));
   }
+  // Before the festival publishes the timetable, the stages have no lineup entries.
+  // Then the lineup is the artists on the artist tabs of the app, without days, stages and set times.
+  if (entries.length === 0) entries.push(...artistsOnArtistTabs(event));
   // An empty response does not replace a lineup.
   if (entries.length === 0) {
     throw new Failure(
-      `The Slam Dunk app has no artists on its stages. The festival possibly did not publish the timetable yet. If the app shows a lineup, the Slam Dunk app API possibly changed. docs/lineup-sources/slam-dunk-app.md tells you what to do.`,
+      `The Slam Dunk app has no artists on its stages or its artist tabs. The festival possibly did not announce artists yet. If the app shows artists, the Slam Dunk app API possibly changed. docs/lineup-sources/slam-dunk-app.md tells you what to do.`,
     );
   }
   return { outcome: "got", lineup: { entries, timezone } };
+}
+
+// An artist tab is a tab in theme.tabConfig with tabType MULTIPLE_PERFORMERS and a tag.
+// Like the app, it shows each artist in "performances" whose artistTag contains the tag.
+// The tag changes each year, for example "sd26" in 2026 and "artist" in 2027.
+function artistsOnArtistTabs(event: Record<string, unknown>): LineupEntry[] {
+  const tabs = isRecord(event.theme) && Array.isArray(event.theme.tabConfig) ? event.theme.tabConfig : [];
+  const tags = tabs.flatMap((tab: unknown) => {
+    if (!isRecord(tab) || tab.tabType !== artistTabType) return [];
+    const tag = text(tab.tag);
+    return tag === undefined ? [] : [tag.toLowerCase()];
+  });
+  if (tags.length === 0) return [];
+  if (!Array.isArray(event.performances)) throw new ApiChange('The event has no "performances" list.');
+
+  const names = new Set<string>();
+  for (const performance of event.performances) {
+    if (!isRecord(performance)) throw new ApiChange("A performance of the event is not an object.");
+    if (performance.artists === undefined || performance.artists === null) continue;
+    if (!Array.isArray(performance.artists)) throw new ApiChange(`The "artists" of the performance ${String(performance.name)} is not a list.`);
+    for (const each of performance.artists) {
+      const artist = isRecord(each) && isRecord(each.artist) ? each.artist : undefined;
+      const artistTag = typeof artist?.artistTag === "string" ? artist.artistTag.toLowerCase() : "";
+      if (!tags.some((tag) => artistTag.includes(tag))) continue;
+      const name = text(artist!.name);
+      if (name === undefined) throw new ApiChange(`An artist of the performance ${String(performance.name)} has no name.`);
+      names.add(name);
+    }
+  }
+  return [...names].map((name) => ({ name }));
 }
 
 interface Stage {
