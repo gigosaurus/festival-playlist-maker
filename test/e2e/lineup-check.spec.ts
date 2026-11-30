@@ -3,6 +3,7 @@ import type { Page } from "@playwright/test";
 import { download2027Response, signedExportUrl } from "../support/clashfinder.ts";
 import { downloadAppStagesUrl } from "../../src/download-app.ts";
 import { formatDateRange } from "../../src/pages/format.ts";
+import { event2027Response } from "../support/slam-dunk-app.ts";
 import { expect, test, testAdmin, testUser, type TestServer } from "./fixtures.ts";
 
 async function axeViolations(page: Page) {
@@ -26,7 +27,7 @@ function addDownload(testServer: TestServer): Promise<number> {
 }
 
 // A published Slam Dunk festival with 2 artists. Its lineup source is the Clashfinder page "test".
-// The recorded Slam Dunk app response has the 2026 festival.
+// The recorded Slam Dunk app responses have the 2026 festival and the 2027 festival.
 function addSlamDunk(testServer: TestServer, year: number): Promise<number> {
   return testServer.addPublishedFestival({
     name: "Slam Dunk",
@@ -298,6 +299,21 @@ test.describe("admin", () => {
     await expect(festival).toContainText(
       `The Slam Dunk app has the festival of ${formatDateRange("2026-05-23", "2026-05-24")}, not the 2027 festival. The app does not have the 2027 lineup yet.`,
     );
+    expect(await axeViolations(page)).toEqual([]);
+  });
+
+  test("the Slam Dunk app before the timetable gives the artists on its artist tab", async ({ page, slamDunkApp, testServer }) => {
+    await addSlamDunk(testServer, 2027);
+    await slamDunkApp.willGiveEvent(event2027Response);
+    await testServer.setTime(new Date("2027-01-16T07:00:00Z"));
+
+    await page.goto("/admin/festivals/1/lineup-source");
+    await page.getByRole("button", { name: "Change the lineup source to the Slam Dunk app" }).click();
+
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Slam Dunk 2027" });
+    await expect(notice).toContainText("Got 48 lineup names from the Slam Dunk app. The lineup check found 48 new names and 2 removed names.");
+    const festival = page.getByRole("article", { name: "Slam Dunk 2027" });
+    await expect(festival).toContainText("48 lineup names, from 16 January 2027 at 07:00");
     expect(await axeViolations(page)).toEqual([]);
   });
 
