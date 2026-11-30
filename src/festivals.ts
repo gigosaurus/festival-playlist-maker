@@ -125,7 +125,7 @@ export function addFestival(database: Database, festival: ValidFestival, lineupS
 // the next lineup check gets the lineup from the new source.
 export function changeLineupSource(database: Database, id: number, lineupSource: LineupSourceSettings): void {
   database
-    .prepare("UPDATE festival SET lineup_source = ?, lineup_source_settings = ? WHERE id = ?")
+    .prepare("UPDATE festival SET lineup_source = ?, lineup_source_settings = ?, lineup_version = NULL WHERE id = ?")
     .run(lineupSource.source, JSON.stringify(lineupSource), id);
 }
 

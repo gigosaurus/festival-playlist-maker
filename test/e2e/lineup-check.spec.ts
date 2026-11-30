@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { download2027Response, signedExportUrl } from "../support/clashfinder.ts";
 import { downloadAppStagesUrl } from "../../src/download-app.ts";
+import { formatDateRange } from "../../src/pages/format.ts";
 import { expect, test, testAdmin, testUser, type TestServer } from "./fixtures.ts";
 
 async function axeViolations(page: Page) {
@@ -20,6 +21,19 @@ function addDownload(testServer: TestServer): Promise<number> {
     startDate: "2027-06-11",
     endDate: "2027-06-13",
     artists: ["Turnstile", "Evanescence", "Ghost"].map((name) => ({ name, genres: ["metal"] })),
+    noMatch: [],
+  });
+}
+
+// A published Slam Dunk festival with 2 artists. Its lineup source is the Clashfinder page "test".
+// The recorded Slam Dunk app response has the 2026 festival.
+function addSlamDunk(testServer: TestServer, year: number): Promise<number> {
+  return testServer.addPublishedFestival({
+    name: "Slam Dunk",
+    year,
+    startDate: `${year}-05-23`,
+    endDate: `${year}-05-24`,
+    artists: ["Good Charlotte", "Knocked Loose"].map((name) => ({ name, genres: ["pop punk"] })),
     noMatch: [],
   });
 }
@@ -217,7 +231,77 @@ test.describe("admin", () => {
     await expect(festival).toContainText("The Download app API did not give the stages (status 503).");
   });
 
-  test("a festival that is not Download has no Download app choice", async ({ page, testServer }) => {
+  test("the admin chooses the Slam Dunk app as the lineup source, and then changes back to Clashfinder", async ({
+    page,
+    clashfinder,
+    slamDunkApp,
+    testServer,
+  }) => {
+    await addSlamDunk(testServer, 2026);
+    await slamDunkApp.willGiveEvent();
+    await testServer.setTime(new Date("2027-01-16T07:00:00Z"));
+    await page.goto("/admin/festivals/1/lineup-source");
+
+    await expect(page.getByRole("heading", { level: 2, name: "New lineup source: Slam Dunk app" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "New lineup source: Download app" })).toHaveCount(0);
+    expect(await axeViolations(page)).toEqual([]);
+    await page.getByRole("button", { name: "Change the lineup source to the Slam Dunk app" }).click();
+
+    await expect(page).toHaveURL("/admin/festivals?source=1");
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Slam Dunk 2026" });
+    // The app gives the names in capital letters, so "Good Charlotte" from Clashfinder is a removed name.
+    await expect(notice).toContainText("Got 50 lineup names from the Slam Dunk app. The lineup check found 50 new names and 2 removed names.");
+    const festival = page.getByRole("article", { name: "Slam Dunk 2026" });
+    await expect(festival.locator(".facts div", { hasText: "Lineup source" }).first()).toContainText("Slam Dunk app");
+    await expect(festival).toContainText("50 lineup names, from 16 January 2027 at 07:00");
+
+    // The admin gets the lineup again on the next day. The application sends the ETag,
+    // and status 304 keeps the lineup. The notice does not repeat the earlier change.
+    await slamDunkApp.willGiveEvent({ status: 304 });
+    await testServer.setTime(new Date("2027-01-17T07:00:00Z"));
+    await page.goto("/admin/festivals/1/lineup-source");
+    await expect(page.getByRole("heading", { level: 2, name: "Slam Dunk app", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Get the lineup from the Slam Dunk app again" }).click();
+    await expect(page.getByRole("region", { name: "Got the lineup of Slam Dunk 2026" })).toHaveText(
+      /^\s*Got the lineup of Slam Dunk 2026\s*50 lineup names from the Slam Dunk app\.\s*$/,
+    );
+    await expect(festival).toContainText("50 lineup names, from 17 January 2027 at 07:00");
+    const appRequests = (await testServer.sentHttpRequests()).filter((request) => request.url.startsWith("https://services2.festyvent.com/"));
+    expect(appRequests.length).toBe(2);
+
+    // Clashfinder stays the fallback.
+    await clashfinder.willGiveList();
+    await clashfinder.willGiveLineup("download27", download2027Response);
+    await page.goto("/admin/festivals/1/lineup-source?search=Download");
+    await page.getByRole("radio", { name: "Download Festival 2027" }).check();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
+    await expect(page.getByRole("region", { name: "Changed the lineup source of Slam Dunk 2026" })).toContainText(
+      "Got 10 lineup names from Clashfinder.",
+    );
+  });
+
+  test("the Slam Dunk app without the lineup of the festival year shows the cause, and the festival keeps its lineup", async ({
+    page,
+    slamDunkApp,
+    testServer,
+  }) => {
+    await addSlamDunk(testServer, 2027);
+    await slamDunkApp.willGiveEvent();
+
+    await page.goto("/admin/festivals/1/lineup-source");
+    await page.getByRole("button", { name: "Change the lineup source to the Slam Dunk app" }).click();
+
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Slam Dunk 2027" });
+    await expect(notice).toContainText("The application did not get the lineup from the new source.");
+    const festival = page.getByRole("article", { name: "Slam Dunk 2027" });
+    await expect(festival).toContainText("2 lineup names, from 15 January 2027 at 12:00");
+    await expect(festival).toContainText(
+      `The Slam Dunk app has the festival of ${formatDateRange("2026-05-23", "2026-05-24")}, not the 2027 festival. The app does not have the 2027 lineup yet.`,
+    );
+    expect(await axeViolations(page)).toEqual([]);
+  });
+
+  test("a festival that is not Download or Slam Dunk has no festival app choice", async ({ page, testServer }) => {
     await testServer.addPublishedFestival({
       name: "Bloodstock",
       year: 2027,
@@ -228,10 +312,13 @@ test.describe("admin", () => {
     });
     await page.goto("/admin/festivals/1/lineup-source");
     await expect(page.getByRole("heading", { name: "New lineup source: Download app" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "New lineup source: Slam Dunk app" })).toHaveCount(0);
 
     const origin = new URL(page.url()).origin;
-    const post = await page.request.post("/admin/festivals/1/lineup-source", { form: { source: "download-app" }, headers: { origin } });
-    expect(post.status()).toBe(400);
+    for (const source of ["download-app", "slam-dunk-app"]) {
+      const post = await page.request.post("/admin/festivals/1/lineup-source", { form: { source }, headers: { origin } });
+      expect(post.status()).toBe(400);
+    }
   });
 });
 

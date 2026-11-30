@@ -10,6 +10,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { recordedLineup } from "../support/download-app.ts";
+import { slamDunkAppEventUrl } from "../../src/slam-dunk-app.ts";
+import { eventResponse } from "../support/slam-dunk-app.ts";
 import { download2027Response, incorrectKeyResponse, unknownUserResponse } from "../support/clashfinder.ts";
 import { busyResponse, musicbrainzIds } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm, setlistFmRecordedAt, setlistFmSetlistsUrl } from "../support/setlist-fm.ts";
@@ -304,6 +306,25 @@ const pages: StandardsPage[] = [
       await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, response)));
       await page.goto("/admin/festivals/1/lineup-source");
       await page.getByRole("button", { name: "Change the lineup source to the Download app" }).click();
+      await expect(page).toHaveURL(/source=1/);
+    },
+  },
+  {
+    name: "Change the lineup source, the Slam Dunk app is the lineup source",
+    path: "/admin/festivals/1/lineup-source",
+    user: testAdmin,
+    setUp: async (page, _clashfinder, _musicBrainz, _spotify, testServer) => {
+      await testServer.addPublishedFestival({
+        name: "Slam Dunk",
+        year: 2026,
+        startDate: "2026-05-23",
+        endDate: "2026-05-24",
+        artists: [{ name: "Good Charlotte", genres: ["pop punk"] }],
+        noMatch: [],
+      });
+      await testServer.respondTo("GET", slamDunkAppEventUrl, eventResponse);
+      await page.goto("/admin/festivals/1/lineup-source");
+      await page.getByRole("button", { name: "Change the lineup source to the Slam Dunk app" }).click();
       await expect(page).toHaveURL(/source=1/);
     },
   },

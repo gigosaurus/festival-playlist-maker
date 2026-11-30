@@ -172,6 +172,10 @@ const migrations: readonly string[] = [
   // attribution link on the Festival page. It is an address, not setlist data
   // (ADR-0002). NULL for a fallback result and for a result from before #18.
   `ALTER TABLE predicted_songs ADD COLUMN setlist_fm_address TEXT`,
+  // The version of the stored lineup at its lineup source (#22), for example the ETag
+  // of the Slam Dunk app response. NULL when the source gives no version. A change of
+  // the lineup source makes it NULL.
+  `ALTER TABLE festival ADD COLUMN lineup_version TEXT`,
 ];
 
 export function openDatabase(path: string): Database {
