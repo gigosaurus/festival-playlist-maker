@@ -29,13 +29,16 @@ export type LineupResult =
 
 // The data of the festival that a lineup source can use.
 export interface LineupRequest {
-  // The year of the festival. A source that gives the lineup of a different year fails.
+  // The name and the year of the festival. A source that gives the lineup of a
+  // different festival or a different year fails.
+  name: string;
   year: number;
   // The version of the stored lineup, when it came from this source.
   version?: string;
 }
 
-// The lineup sources: Clashfinder, and the APIs of the Download app and the Slam Dunk app (ADR-0004).
+// The lineup sources: Clashfinder, and the APIs of the Download app, the Slam Dunk app
+// and the Bloodstock app (ADR-0004).
 // Clashfinder is the fallback for each festival.
 export interface ClashfinderSettings {
   source: "clashfinder";
@@ -58,7 +61,13 @@ export interface SlamDunkAppSettings {
   source: "slam-dunk-app";
 }
 
-export type LineupSourceSettings = ClashfinderSettings | DownloadAppSettings | SlamDunkAppSettings;
+// The Bloodstock app API (docs/lineup-sources/bloodstock-app.md). The request has
+// no parameters, so the settings have no values.
+export interface BloodstockAppSettings {
+  source: "bloodstock-app";
+}
+
+export type LineupSourceSettings = ClashfinderSettings | DownloadAppSettings | SlamDunkAppSettings | BloodstockAppSettings;
 
 export interface LineupSource {
   getLineup(settings: LineupSourceSettings, request: LineupRequest): Promise<LineupResult>;
@@ -69,11 +78,13 @@ export function combineLineupSources(sources: {
   clashfinder: { getLineup(settings: ClashfinderSettings): Promise<LineupResult> };
   downloadApp: { getLineup(settings: DownloadAppSettings): Promise<LineupResult> };
   slamDunkApp: { getLineup(settings: SlamDunkAppSettings, request: LineupRequest): Promise<LineupResult> };
+  bloodstockApp: { getLineup(settings: BloodstockAppSettings, request: LineupRequest): Promise<LineupResult> };
 }): LineupSource {
   return {
     getLineup(settings, request) {
       if (settings.source === "download-app") return sources.downloadApp.getLineup(settings);
       if (settings.source === "slam-dunk-app") return sources.slamDunkApp.getLineup(settings, request);
+      if (settings.source === "bloodstock-app") return sources.bloodstockApp.getLineup(settings, request);
       return sources.clashfinder.getLineup(settings);
     },
   };
@@ -83,5 +94,6 @@ export function combineLineupSources(sources: {
 export function lineupSourceName(settings: LineupSourceSettings): string {
   if (settings.source === "download-app") return "the Download app";
   if (settings.source === "slam-dunk-app") return "the Slam Dunk app";
+  if (settings.source === "bloodstock-app") return "the Bloodstock app";
   return "Clashfinder";
 }

@@ -12,6 +12,8 @@ import type { Page } from "@playwright/test";
 import { recordedLineup } from "../support/download-app.ts";
 import { slamDunkAppEventUrl } from "../../src/slam-dunk-app.ts";
 import { eventResponse } from "../support/slam-dunk-app.ts";
+import { bloodstockAppLineupUrl } from "../../src/http-client.ts";
+import { bloodstock2025Response } from "../support/bloodstock-app.ts";
 import { download2027Response, incorrectKeyResponse, unknownUserResponse } from "../support/clashfinder.ts";
 import { busyResponse, musicbrainzIds } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm, setlistFmRecordedAt, setlistFmSetlistsUrl } from "../support/setlist-fm.ts";
@@ -325,6 +327,25 @@ const pages: StandardsPage[] = [
       await testServer.respondTo("GET", slamDunkAppEventUrl, eventResponse);
       await page.goto("/admin/festivals/1/lineup-source");
       await page.getByRole("button", { name: "Change the lineup source to the Slam Dunk app" }).click();
+      await expect(page).toHaveURL(/source=1/);
+    },
+  },
+  {
+    name: "Change the lineup source, the Bloodstock app is the lineup source",
+    path: "/admin/festivals/1/lineup-source",
+    user: testAdmin,
+    setUp: async (page, _clashfinder, _musicBrainz, _spotify, testServer) => {
+      await testServer.addPublishedFestival({
+        name: "Bloodstock",
+        year: 2025,
+        startDate: "2025-08-07",
+        endDate: "2025-08-10",
+        artists: [{ name: "Gojira", genres: ["metal"] }],
+        noMatch: [],
+      });
+      await testServer.respondTo("GET", bloodstockAppLineupUrl, bloodstock2025Response);
+      await page.goto("/admin/festivals/1/lineup-source");
+      await page.getByRole("button", { name: "Change the lineup source to the Bloodstock app" }).click();
       await expect(page).toHaveURL(/source=1/);
     },
   },

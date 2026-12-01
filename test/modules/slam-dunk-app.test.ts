@@ -30,7 +30,7 @@ import { temporaryDatabasePath } from "../support/temporary-database.ts";
 import { testSettings } from "../support/test-settings.ts";
 
 const settings: SlamDunkAppSettings = { source: "slam-dunk-app" };
-const request: LineupRequest = { year: recordedYear };
+const request: LineupRequest = { name: "Slam Dunk", year: recordedYear };
 
 // The transport also records the headers of each request.
 function setUp(response: RecordedResponse = eventResponse) {
@@ -123,7 +123,7 @@ test("getLineup sends only the request of the app, with the app headers", async 
 test("getLineup sends the version in If-None-Match, and status 304 gives an unchanged lineup", async () => {
   const { headers, slamDunkApp } = setUp({ status: 304 });
 
-  const result = await slamDunkApp.getLineup(settings, { year: recordedYear, version: recordedEtag });
+  const result = await slamDunkApp.getLineup(settings, { name: "Slam Dunk", year: recordedYear, version: recordedEtag });
 
   assert.deepEqual(result, { outcome: "unchanged" });
   assert.equal(headers[0]!.get("if-none-match"), recordedEtag);
@@ -131,7 +131,7 @@ test("getLineup sends the version in If-None-Match, and status 304 gives an unch
 
 test("getLineup does not give the lineup of a different year", async () => {
   assert.equal(
-    await causeOf(eventResponse, { year: 2027 }),
+    await causeOf(eventResponse, { name: "Slam Dunk", year: 2027 }),
     `The Slam Dunk app has the festival of ${formatDateRange("2026-05-23", "2026-05-24")}, not the 2027 festival. The app does not have the 2027 lineup yet.`,
   );
 });
@@ -198,7 +198,7 @@ test("getLineup gives a clear cause for a server error, a connection failure and
 test("getLineup gives the artists on the artist tab when the stages have no lineup entries", async () => {
   const { slamDunkApp } = setUp(event2027Response);
 
-  const result = await slamDunkApp.getLineup(settings, { year: 2027 });
+  const result = await slamDunkApp.getLineup(settings, { name: "Slam Dunk", year: 2027 });
 
   assert.equal(result.outcome, "got");
   if (result.outcome !== "got") return;
@@ -231,7 +231,7 @@ test("getLineup uses the tag of each artist tab, as the app does", async () => {
   });
   const { slamDunkApp } = setUp(response);
 
-  const result = await slamDunkApp.getLineup(settings, { year: 2027 });
+  const result = await slamDunkApp.getLineup(settings, { name: "Slam Dunk", year: 2027 });
 
   assert.equal(result.outcome, "got");
   if (result.outcome === "got") assert.equal(result.lineup.entries.length, recorded2027ArtistCount - 1);
@@ -247,7 +247,7 @@ test("getLineup does not replace a lineup with an empty one", async () => {
   const noTaggedArtists = event2027With((event) => {
     for (const tab of artistTabs(event)) tab.tag = "sd28";
   });
-  assert.match(await causeOf(noTaggedArtists, { year: 2027 }), cause);
+  assert.match(await causeOf(noTaggedArtists, { name: "Slam Dunk", year: 2027 }), cause);
 });
 
 test("getLineup gives a clear cause for a different list of performances", async () => {
@@ -264,7 +264,7 @@ test("getLineup gives a clear cause for a different list of performances", async
       `An artist of the performance BOWLING FOR SOUP has no name.${changed}`,
     ],
   ];
-  for (const [response, cause] of cases) assert.equal(await causeOf(response, { year: 2027 }), cause);
+  for (const [response, cause] of cases) assert.equal(await causeOf(response, { name: "Slam Dunk", year: 2027 }), cause);
 });
 
 test("the HTTP client refuses a request to a different address of the app", async () => {
@@ -292,6 +292,7 @@ function lineupSourceWith(slamDunkApp: ReturnType<typeof createSlamDunkApp>) {
     clashfinder: { getLineup: () => assert.fail("Clashfinder is not the source.") },
     downloadApp: { getLineup: () => assert.fail("The Download app is not the source.") },
     slamDunkApp,
+    bloodstockApp: { getLineup: () => assert.fail("The Bloodstock app is not the source.") },
   });
 }
 

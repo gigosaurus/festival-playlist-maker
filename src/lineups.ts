@@ -13,12 +13,12 @@ export async function getFestivalLineup(
   clock: Clock,
   festivalId: number,
 ): Promise<LineupResult> {
-  const row = database.prepare("SELECT year, lineup_source_settings, lineup_version FROM festival WHERE id = ?").get(festivalId) as
-    | { year: number; lineup_source_settings: string; lineup_version: string | null }
+  const row = database.prepare("SELECT name, year, lineup_source_settings, lineup_version FROM festival WHERE id = ?").get(festivalId) as
+    | { name: string; year: number; lineup_source_settings: string; lineup_version: string | null }
     | undefined;
   if (row === undefined) throw new Error(`There is no festival with ID ${festivalId}.`);
   const settings = JSON.parse(row.lineup_source_settings) as LineupSourceSettings;
-  const request: LineupRequest = { year: row.year, ...(row.lineup_version !== null ? { version: row.lineup_version } : {}) };
+  const request: LineupRequest = { name: row.name, year: row.year, ...(row.lineup_version !== null ? { version: row.lineup_version } : {}) };
 
   const result = await lineupSource.getLineup(settings, request);
   const at = clock.now().toISOString();

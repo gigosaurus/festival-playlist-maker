@@ -39,6 +39,12 @@ export const slamDunkAppOrigin = "https://services2.festyvent.com";
 // request to a different address on services2.festyvent.com. A lineup is 1 request.
 export const slamDunkAppEventBase = `${slamDunkAppOrigin}/festyvent/ws/event/`;
 
+export const bloodstockAppOrigin = "https://pt91kkfvwc.execute-api.eu-west-1.amazonaws.com";
+
+// The lineup request of the Bloodstock app (ADR-0009). The application sends no request
+// to a different address on this origin, for example /default/getNews. A lineup is 1 request.
+export const bloodstockAppLineupUrl = `${bloodstockAppOrigin}/default/getLineup`;
+
 export const musicbrainzOrigin = "https://musicbrainz.org";
 
 // musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting: "an average of one request
@@ -127,6 +133,9 @@ export function withServiceRules(transport: HttpClient, settings: Settings, cloc
       }
       if (origin === slamDunkAppOrigin && !request.url.startsWith(slamDunkAppEventBase)) {
         return Promise.reject(new Error(`ADR-0008 does not permit requests to ${request.url}.`));
+      }
+      if (origin === bloodstockAppOrigin && request.url !== bloodstockAppLineupUrl) {
+        return Promise.reject(new Error(`ADR-0009 does not permit requests to ${request.url}.`));
       }
       if (origin === musicbrainzOrigin) {
         return musicbrainzQueue(() => {

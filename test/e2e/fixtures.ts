@@ -4,6 +4,8 @@ import { listResponse, signedExportUrl, signedListUrl } from "../support/clashfi
 import { recordedLineup } from "../support/download-app.ts";
 import { slamDunkAppEventUrl } from "../../src/slam-dunk-app.ts";
 import { eventResponse } from "../support/slam-dunk-app.ts";
+import { bloodstockAppLineupUrl } from "../../src/http-client.ts";
+import { winterGatheringResponse } from "../support/bloodstock-app.ts";
 import type { RecordedResponse } from "../support/fake-http-client.ts";
 import { musicbrainzSearchUrl, respondWithRecordedMusicBrainz } from "../support/musicbrainz.ts";
 import { respondWithRecordedSetlistFm } from "../support/setlist-fm.ts";
@@ -60,6 +62,12 @@ export interface SlamDunkApp {
   willGiveEvent(response?: RecordedResponse): Promise<void>;
 }
 
+export interface BloodstockApp {
+  // The recorded response of the current festival of the app (Winter Gathering 2026) in
+  // test/fixtures/bloodstock-app/, or a different response.
+  willGiveLineup(response?: RecordedResponse): Promise<void>;
+}
+
 export interface MusicBrainz {
   // The genre list and each recorded search in test/fixtures/musicbrainz/.
   willGiveRecordedResponses(): Promise<void>;
@@ -114,6 +122,7 @@ export const test = base.extend<{
   clashfinder: Clashfinder;
   downloadApp: DownloadApp;
   slamDunkApp: SlamDunkApp;
+  bloodstockApp: BloodstockApp;
   musicBrainz: MusicBrainz;
   setlistFm: SetlistFm;
   externalRedirects: ExternalRedirects;
@@ -152,6 +161,9 @@ export const test = base.extend<{
   },
   slamDunkApp: async ({ testServer }, use) => {
     await use({ willGiveEvent: (response = eventResponse) => testServer.respondTo("GET", slamDunkAppEventUrl, response) });
+  },
+  bloodstockApp: async ({ testServer }, use) => {
+    await use({ willGiveLineup: (response = winterGatheringResponse) => testServer.respondTo("GET", bloodstockAppLineupUrl, response) });
   },
   musicBrainz: async ({ testServer }, use) => {
     await use({

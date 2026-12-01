@@ -19,6 +19,7 @@ import type { Clock } from "./clock.ts";
 import type { Database } from "./database.ts";
 import { createDownloadApp, isDownloadFestival } from "./download-app.ts";
 import { createSlamDunkApp, isSlamDunkFestival } from "./slam-dunk-app.ts";
+import { createBloodstockApp, isBloodstockFestival } from "./bloodstock-app.ts";
 import { readFestivalForm, searchDates, validateFestival, type FestivalFormValues, type FieldProblems } from "./festival-form.ts";
 import {
   addFestival,
@@ -107,7 +108,8 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
   const clashfinder = createClashfinder(httpClient, clock);
   const downloadApp = createDownloadApp(httpClient, settings);
   const slamDunkApp = createSlamDunkApp(httpClient);
-  const lineupSource = combineLineupSources({ clashfinder, downloadApp, slamDunkApp });
+  const bloodstockApp = createBloodstockApp(httpClient);
+  const lineupSource = combineLineupSources({ clashfinder, downloadApp, slamDunkApp, bloodstockApp });
   const musicBrainz = createMusicBrainz(httpClient);
   const artistSearches = createArtistSearchQueue(database, musicBrainz, clock);
   const spotify = createSpotify(httpClient, database, clock, settings);
@@ -295,7 +297,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
     if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
     const form = await context.req.parseBody();
-    if (form.source === "download-app" || form.source === "slam-dunk-app") {
+    if (form.source === "download-app" || form.source === "slam-dunk-app" || form.source === "bloodstock-app") {
       // The page shows this choice only when it is available.
       const app = festivalApp(festival);
       if (app?.source !== form.source || !app.available) {
@@ -631,6 +633,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
   function festivalApp(festival: AdminFestival): FestivalAppChoice | undefined {
     if (isDownloadFestival(festival.name)) return { source: "download-app", available: downloadApp.available };
     if (isSlamDunkFestival(festival.name)) return { source: "slam-dunk-app", available: true };
+    if (isBloodstockFestival(festival.name)) return { source: "bloodstock-app", available: true };
     return undefined;
   }
 
