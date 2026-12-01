@@ -49,7 +49,7 @@ A festival that users can see. The admin can publish a festival only when each n
 _Avoid_: Live festival, active festival
 
 **Festival set**:
-A show on setlist.fm on a day of a MusicBrainz festival event of the artist, or a show where 10 or more artists played at the same venue on the same date.
+A show on setlist.fm at a MusicBrainz festival event of the artist, or a show where 10 or more artists played at the same venue on the same date. A show is at a festival event when its date is a day of the event and its city is 50 km or less from the place of the event. When the event or the show has no coordinates, only an event of 1 day is sufficient.
 _Avoid_: Festival show, festival appearance
 
 **Album-focused show**:

@@ -34,7 +34,7 @@ node --env-file-if-exists=.env test/fixtures/setlist-fm/record.ts --pages test/f
 
 The tests use the time of the first recording (`setlistFmRecordedAt`) for all artists. The later recordings have no show between that time and their own recording time.
 
-The venue-and-date searches are for the 55 shows of Bring Me the Horizon in the look-back period. 9 of them have 10 or more artists: Reading, Leeds, Louder Than Life, Rock for People, Tons of Rock, Provinssi, Tuska, Sziget and Furnace Fest. setlist.fm has a venue for each stage of some festivals, for example "Mainstage 01" at Hellfest. These venues have fewer than 10 artists on one date. The application finds some of these festival sets from the MusicBrainz events (`test/fixtures/musicbrainz/README.md`). A calculation does not send the searches for MusicBrainz festival days, but the files are kept for the tests of the setlist.fm module.
+The venue-and-date searches are for the 55 shows of Bring Me the Horizon in the look-back period. 9 of them have 10 or more artists: Reading, Leeds, Louder Than Life, Rock for People, Tons of Rock, Provinssi, Tuska, Sziget and Furnace Fest. setlist.fm has a venue for each stage of some festivals, for example "Mainstage 01" at Hellfest. These venues have fewer than 10 artists on one date. The application finds some of these festival sets from the MusicBrainz events (`test/fixtures/musicbrainz/README.md`). A calculation does not send the searches for the shows at a MusicBrainz festival, but the files are kept for the tests of the setlist.fm module.
 
 To record only the venue-and-date searches for the recorded pages, at the time of their recording, add `--venues`. The script does not record a search again when its file exists:
 
