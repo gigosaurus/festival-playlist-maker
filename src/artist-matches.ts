@@ -157,6 +157,12 @@ export function checkGenres(artist: MusicBrainzArtist, expectedGenres: string[])
   return genres.length > 0 ? { outcome: "agrees", genres } : { outcome: "no-expected-genre" };
 }
 
+// The number of artist matches to an artist without an expected genre: the
+// matches that show a genre warning. A "no match" mark has no warning.
+export function countGenreWarnings(names: { match?: ArtistMatch }[], expectedGenres: string[]): number {
+  return names.filter(({ match }) => match?.kind === "artist" && checkGenres(match.artist, expectedGenres).outcome !== "agrees").length;
+}
+
 // Lowercase, without accents, with "&" as "and" and each run of other characters as one space.
 export function comparableName(text: string): string {
   return text

@@ -349,6 +349,34 @@ const pages: StandardsPage[] = [
       await expect(page).toHaveURL(/source=1/);
     },
   },
+  {
+    name: "Change the expected genres, from Manage festivals",
+    path: "/admin/festivals/1/expected-genres?from=festivals",
+    user: testAdmin,
+    setUp: (page, clashfinder) => addDownload(page, clashfinder, download2027Response),
+  },
+  {
+    name: "Change the expected genres, from Admin: artist matches",
+    path: "/admin/festivals/1/expected-genres?from=artist-matches",
+    user: testAdmin,
+    setUp: (page, clashfinder) => addDownload(page, clashfinder, download2027Response),
+  },
+  {
+    name: "Manage festivals, expected genres changed",
+    path: "/admin/festivals?genres=1",
+    user: testAdmin,
+    setUp: (page, clashfinder) => addDownload(page, clashfinder, download2027Response),
+  },
+  {
+    name: "Admin: artist matches, expected genres changed, with a genre warning",
+    path: `${artistMatches}?genres`,
+    user: testAdmin,
+    setUp: async (page, clashfinder, musicBrainz) => {
+      await addDownloadAndSearch(page, clashfinder, musicBrainz);
+      await page.getByRole("button", { name: "Save the match for The Prodigy" }).click();
+      await expect(page.getByRole("heading", { name: "Matched The Prodigy to The Prodigy" })).toBeVisible();
+    },
+  },
   { name: "Add a festival", path: "/admin/festivals/new", user: testAdmin },
   { name: "Add a festival, problems", path: "/admin/festivals/new?search=", user: testAdmin },
   {

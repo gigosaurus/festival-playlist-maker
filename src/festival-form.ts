@@ -81,13 +81,8 @@ export function validateFestival(values: FestivalFormValues): { festival: ValidF
     problems.endDate = "Enter an end date on or after the start date.";
   }
 
-  const expectedGenres = readGenres(values.expectedGenres);
-  if (expectedGenres.length === 0) problems.expectedGenres = "Enter one or more expected genres.";
-  else if (expectedGenres.length > maximumGenres) {
-    problems.expectedGenres = `Enter a maximum of ${maximumGenres} expected genres.`;
-  } else if (expectedGenres.some((genre) => genre.length > maximumGenreLength)) {
-    problems.expectedGenres = `Enter each genre with ${maximumGenreLength} characters or fewer.`;
-  }
+  const genres = validateExpectedGenres(values.expectedGenres);
+  if ("problem" in genres) problems.expectedGenres = genres.problem;
 
   // The page shows "Add the festival" only with search results.
   if (!isClashfinderPageId(values.page)) problems.page = "Choose a Clashfinder page from the search results.";
@@ -99,10 +94,21 @@ export function validateFestival(values: FestivalFormValues): { festival: ValidF
       year,
       startDate: startDate!,
       endDate: endDate!,
-      expectedGenres,
+      expectedGenres: "genres" in genres ? genres.genres : [],
       page: values.page,
     },
   };
+}
+
+// The expected genres on Add a festival and on Change the expected genres (#31).
+export function validateExpectedGenres(text: string): { genres: string[] } | { problem: string } {
+  const genres = readGenres(text);
+  if (genres.length === 0) return { problem: "Enter one or more expected genres." };
+  if (genres.length > maximumGenres) return { problem: `Enter a maximum of ${maximumGenres} expected genres.` };
+  if (genres.some((genre) => genre.length > maximumGenreLength)) {
+    return { problem: `Enter each genre with ${maximumGenreLength} characters or fewer.` };
+  }
+  return { genres };
 }
 
 // The festival dates for the Clashfinder search, when both dates are valid.

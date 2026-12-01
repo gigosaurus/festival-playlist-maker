@@ -129,6 +129,21 @@ export function changeLineupSource(database: Database, id: number, lineupSource:
     .run(lineupSource.source, JSON.stringify(lineupSource), id);
 }
 
+// The admin changes the expected genres (#31). The application checks the genres
+// when it shows a page, so the stored searches and the artist matches stay.
+export function changeExpectedGenres(database: Database, id: number, genres: string[]): void {
+  database.exec("BEGIN");
+  try {
+    database.prepare("DELETE FROM expected_genre WHERE festival_id = ?").run(id);
+    const insertGenre = database.prepare("INSERT INTO expected_genre (festival_id, name) VALUES (?, ?)");
+    for (const genre of genres) insertGenre.run(id, genre);
+    database.exec("COMMIT");
+  } catch (error) {
+    database.exec("ROLLBACK");
+    throw error;
+  }
+}
+
 // All festivals, the festival with the latest start date first.
 export function listFestivalsForAdmin(database: Database): AdminFestival[] {
   const rows = database

@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import { lineupSourceName } from "../lineup-source.ts";
+import { genresChangedNotice } from "./expected-genres-page.ts";
 import { lineupSourceText } from "./lineup-source-page.ts";
 import type { AdminFestival } from "../festivals.ts";
 import type { LineupChange } from "../lineups.ts";
@@ -7,9 +8,13 @@ import type { User } from "../sessions.ts";
 import { count, formatDateAndTime, formatDateRange } from "./format.ts";
 import { layout } from "./layout.ts";
 
-// The result of the last action of the admin on this page, or on Change the lineup source.
+// The result of the last action of the admin on this page, on Change the lineup source
+// or on Change the expected genres.
 // "publish": the admin selected "Publish". The page reads the result from the festival.
-export type LastAction = { action: "added" | "got-lineup" | "changed-source" | "publish"; festival: AdminFestival };
+// genreWarnings: the number of matches that have a genre warning with the new genres.
+export type LastAction =
+  | { action: "added" | "got-lineup" | "changed-source" | "publish"; festival: AdminFestival }
+  | { action: "changed-genres"; festival: AdminFestival; genreWarnings: number };
 
 export interface AdminFestivalsPageState {
   festivals: AdminFestival[];
@@ -102,7 +107,11 @@ function festivalItem(festival: AdminFestival, state: AdminFestivalsPageState) {
           : ""}
         <div>
           <dt>Expected genres</dt>
-          <dd data-external-text>${festival.expectedGenres.join(", ")}</dd>
+          <dd>
+            <span data-external-text>${festival.expectedGenres.join(", ")}</span>
+            <span class="fact-action"><a href="/admin/festivals/${festival.id}/expected-genres?from=festivals">Change the expected genres<span
+              class="visually-hidden"> of <span data-external-text>${title}</span></span></a></span>
+          </dd>
         </div>
       </dl>
       ${festival.lineupProblem ? lineupProblem(festival, festival.lineupProblem) : ""}
@@ -185,7 +194,9 @@ function lineupProblem(festival: AdminFestival, problem: { at: Date; cause: stri
 
 // change: the last lineup change of the festival. The notice gives its numbers
 // only when the action made it.
-function lastActionNotice({ action, festival }: LastAction, change: LineupChange | undefined) {
+function lastActionNotice(lastAction: LastAction, change: LineupChange | undefined) {
+  if (lastAction.action === "changed-genres") return genresChangedNotice(lastAction.festival, lastAction.genreWarnings);
+  const { action, festival } = lastAction;
   const title = festivalTitle(festival);
   if (action === "publish") return publishNotice(festival);
   const failed = festival.lineupProblem !== undefined;

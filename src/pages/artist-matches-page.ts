@@ -1,5 +1,5 @@
 import { html } from "hono/html";
-import { proposeArtist, type LineupNameMatch, type SearchQueueState } from "../artist-matches.ts";
+import { countGenreWarnings, proposeArtist, type LineupNameMatch, type SearchQueueState } from "../artist-matches.ts";
 import type { QueueState } from "../background-queue.ts";
 import type { AdminFestival } from "../festivals.ts";
 import { hasLongLookBack, longestLookBack, type PredictedSongs, type PredictionQueueState } from "../predicted-songs.ts";
@@ -8,6 +8,7 @@ import type { PredictionSettings } from "../settings.ts";
 import type { StoredSpotifyArtist } from "../spotify-artists.ts";
 import { spotifyArtistAddress } from "../spotify.ts";
 import { artistChoices, artistFacts, genreWarning } from "./artist-choices.ts";
+import { genresChangedNotice } from "./expected-genres-page.ts";
 import { count, formatDateAndTime } from "./format.ts";
 import { layout } from "./layout.ts";
 
@@ -28,6 +29,8 @@ export interface ArtistMatchesPageState {
   predictionSettings: PredictionSettings;
   // The lineup name IDs that the last lineup change added (user story 48).
   newNames: ReadonlySet<number>;
+  // The admin changed the expected genres on Change the expected genres (#31).
+  genresChanged?: boolean;
 }
 
 export function artistMatchesPage(user: User, state: ArtistMatchesPageState) {
@@ -42,12 +45,16 @@ export function artistMatchesPage(user: User, state: ArtistMatchesPageState) {
     body: html`
       <p class="back-link"><a href="/admin/festivals">Manage festivals</a></p>
       <h1>Artist matches for <span data-external-text>${title}</span></h1>
+      ${state.genresChanged ? genresChangedNotice(festival, countGenreWarnings(names, festival.expectedGenres)) : ""}
       ${saved?.match ? savedNotice(saved, festival) : ""}
       ${spotifySaved?.match?.kind === "artist" ? spotifySavedNotice(spotifySaved, spotifyArtists.get(spotifySaved.match.artist.id)) : ""}
       <dl class="facts">
         <div>
           <dt>Expected genres</dt>
-          <dd data-external-text>${festival.expectedGenres.join(", ")}</dd>
+          <dd>
+            <span data-external-text>${festival.expectedGenres.join(", ")}</span>
+            <span class="fact-action"><a href="/admin/festivals/${festival.id}/expected-genres?from=artist-matches">Change the expected genres</a></span>
+          </dd>
         </div>
       </dl>
       ${festival.lineupUpdatedAt === undefined
