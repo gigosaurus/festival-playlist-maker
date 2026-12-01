@@ -52,6 +52,13 @@ const control = new Hono()
     app = newApp();
     return context.body(null, 204);
   })
+  // Stops the application and starts it again with the same database file and clock.
+  .post("/__test/restart", (context) => {
+    database.close();
+    database = openDatabase(join(directory, `test-${databaseNumber}.sqlite`));
+    app = newApp();
+    return context.body(null, 204);
+  })
   .get("/__test/sleeps", (context) => context.json(clock.sleeps))
   .get("/__test/clock", (context) => context.json({ now: clock.now().toISOString() }))
   .post("/__test/clock", async (context) => {
