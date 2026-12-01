@@ -30,6 +30,14 @@ Add the redirect URI to the Spotify developer app, at *Settings → Basic Inform
 
 Open the application at the same host as the redirect URI. If the host is different, the log in fails, because the browser keeps the log in values for each host.
 
+### Stay logged in
+
+A session stays for 365 days after the last visit. The browser keeps the session cookie for each host, and the database keeps the session. If the browser goes to a different host or the server uses a different database, the Log in page shows. Each log in then replaces the session cookie, so the session in the first database is also lost. To prevent this:
+
+- Always open `http://127.0.0.1:3000`. Do not open `http://localhost:3000`. These are two different hosts, and each has its own cookies.
+- Before you start the application in a different git worktree, copy the database file of your main checkout to the `data/` directory of the worktree. The copy has your session, so you stay logged in.
+- Do not use a different `PORT` to keep the sessions apart. The browser sends the same cookies to each port of a host.
+
 The Spotify account that owns the developer app has the admin role. Add each other user to the app in the Spotify Developer Dashboard, at *User Management*. Spotify needs the name and the email address of the Spotify account of each user.
 
 The application does not use the client secret (ADR-0001). Do not put the client secret in the .env file or in the repository.

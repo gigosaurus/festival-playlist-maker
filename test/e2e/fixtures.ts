@@ -22,6 +22,8 @@ import {
 export interface TestServer {
   setTime(now: Date): Promise<void>;
   time(): Promise<Date>;
+  // Stops the application and starts it again with the same database.
+  restart(): Promise<void>;
   respondTo(method: string, url: string, response: RecordedResponse): Promise<void>;
   sentHttpRequests(): Promise<{ method: string; url: string; body?: string }[]>;
   // Each pause that the application asked the fake clock for, in milliseconds.
@@ -133,6 +135,7 @@ export const test = base.extend<{
     await use({
       setTime: (now) => expectOk(request.post("/__test/clock", { data: { now: now.toISOString() } })),
       time: async () => new Date((await (await request.get("/__test/clock")).json()).now),
+      restart: () => expectOk(request.post("/__test/restart")),
       respondTo: (method, url, response) =>
         expectOk(request.post("/__test/http-responses", { data: { method, url, response } })),
       sentHttpRequests: async () => (await request.get("/__test/http-requests")).json(),

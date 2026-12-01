@@ -75,6 +75,31 @@ test("the session stays after the browser closes and opens again", async ({ page
   await reopened.close();
 });
 
+// #30: the user stays logged in across a server restart and on each later day. Each
+// renewal sends the session cookie again, with a lifetime of 365 days. The fake clock
+// does not change the browser clock, so the test reads the Set-Cookie header.
+test("the session stays after a server restart and after 1, 2 and 364 days", async ({ page, logIn, testServer }) => {
+  const day = 24 * 60 * 60 * 1000;
+  await logIn();
+  const loggedInAt = await testServer.time();
+
+  await testServer.restart();
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Festivals");
+
+  for (const days of [1, 2, 364]) {
+    await testServer.setTime(new Date(loggedInAt.getTime() + days * day));
+    await testServer.restart();
+    const response = await page.request.get("/", { maxRedirects: 0 });
+    await page.goto("/");
+
+    await expect(page.getByRole("heading", { level: 1 }), `after ${days} days`).toHaveText("Festivals");
+    expect(response.headers()["set-cookie"], `after ${days} days`).toMatch(
+      new RegExp(`^session=[^;]+; Max-Age=${(365 * day) / 1000}; Path=/; HttpOnly; SameSite=Lax$`),
+    );
+  }
+});
+
 test("log out ends the session, and the next request needs a new log in", async ({ page, logIn, browser, baseURL }) => {
   await logIn();
   const cookie = (await page.context().cookies()).find((each) => each.name === "session")!;

@@ -107,7 +107,7 @@ Copy this record for the next audit. Change only the results that the new change
 | FN-03 | Not applicable | No form with input fields. |
 | FN-04 | Pass | Permission-restricted: a person who is not logged in goes to Log in, and a user who is not the admin gets "Only the admin can open this page" (page tests). Error: not on the allowlist, cancelled and failed (page tests). Empty: Festivals page (page test). Loading is not applicable, because the server renders each page. #9 adds the festival list. |
 | FN-05 | Not applicable | No search, filters, sorting or pagination. |
-| FN-06 | Pass | The session stays for one year after the last use. A page test closes the browser context and opens a new one with the stored cookies. A module test opens the same database file again. The interface does not tell the user a period. |
+| FN-06 | Pass | The session stays for one year after the last use. A page test closes the browser context and opens a new one with the stored cookies. A module test opens the same database file again. A page test (#30) starts the server again and opens a page after 1, 2 and 364 days. Each renewal sends the session cookie with a lifetime of 365 days. The interface does not tell the user a period. |
 
 ### Responsive and accessible behaviour
 
@@ -163,6 +163,7 @@ Copy this record for the next audit. Change only the results that the new change
 | Log in with the fake Spotify. The Festivals page shows with the display name and "Log out". | Pass |
 | Open a bookmark (`/no-such-page?from=bookmark`) with no session, then log in. The bookmark address opens. | Pass |
 | Close the browser context and open a new one with the stored cookies. The user is still logged in. | Pass |
+| Start the server again, then open a page after 1, 2 and 364 days (#30). The user is still logged in. Each renewal sends the session cookie with a lifetime of 365 days. | Pass |
 | Select "Log out". The Log in page opens. A copy of the old cookie does not open a session. | Pass |
 | Log in as a person who is not on the allowlist. The notice gives the cause and tells the person to ask the admin. No session starts. | Pass |
 | Cancel at the fake Spotify. The cancelled notice shows. | Pass |
