@@ -2,7 +2,7 @@ import { comparableName } from "./artist-matches.ts";
 import { createBackgroundQueue, type QueueState } from "./background-queue.ts";
 import type { Clock } from "./clock.ts";
 import type { Database } from "./database.ts";
-import type { Album, FestivalDays, MusicBrainz } from "./musicbrainz.ts";
+import type { Album, Coordinates, FestivalDays, MusicBrainz } from "./musicbrainz.ts";
 import type { PredictionSettings } from "./settings.ts";
 import type { SetlistFm, SetlistPageResult, Show } from "./setlist-fm.ts";
 import { findSpotifyArtist } from "./spotify-artists.ts";
@@ -317,7 +317,7 @@ export function createSongPrediction({ database, setlistFm, musicBrainz, spotify
   }
 
   // Marks each show that counts as a festival set or not (#13). A show is a
-  // festival set when its date is in a MusicBrainz festival of the artist, or
+  // festival set when a MusicBrainz festival of the artist is at the show (`atFestival`), or
   // when setlist.fm has `festivalSetArtists` or more artists at the venue on the date.
   // A festival set from MusicBrainz is stored for its venue and date, so that the
   // other artists at the festival use it. For the other shows, the application
@@ -338,7 +338,7 @@ export function createSongPrediction({ database, setlistFm, musicBrainz, spotify
         continue;
       }
       const albumFocused = isAlbumFocused(show, albums, period);
-      if (inFestival(show.date, festivals)) {
+      if (atFestival(show, festivals, period)) {
         if (show.venueId !== undefined) saveVenueDate(database, show.venueId, show.date, { festivalSet: true, checkedAt: clock.now() });
         checked.push({ ...show, festivalSet: true, albumFocused });
         continue;
@@ -451,7 +451,7 @@ export interface PredictedSongQueue {
 // One calculation sends 1 or more setlist.fm requests for the setlists, 1 or more
 // MusicBrainz requests for the festivals, 1 or more MusicBrainz requests for the
 // albums and 1 more for each album of the period, 1 setlist.fm request for each venue and
-// date without a final result and without a MusicBrainz festival, and a maximum of
+// date without a final result and not at a MusicBrainz festival, and a maximum of
 // `spotifySearches` Spotify requests. With stored venue-and-date results, it takes approximately 10
 // to 30 seconds. The first calculation of an artist with many shows takes longer.
 export function createPredictedSongQueue(
@@ -505,10 +505,34 @@ function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
 
-// True when the date is a day of one of the festivals.
-export function inFestival(date: Date, festivals: FestivalDays[]): boolean {
-  const day = isoDate(date);
-  return festivals.some(({ begin, end }) => begin <= day && day <= end);
+// True when one of the MusicBrainz festivals of the artist is at the show (#38): the
+// date of the show is a day of the festival, and the city of the venue is near the
+// place of the festival. When the festival or the show has no coordinates, only a
+// festival of 1 day is at the show. A festival of several days without a place is not
+// sufficient, because the artist often plays other shows in those days.
+export function atFestival(
+  show: Pick<Show, "date" | "city">,
+  festivals: FestivalDays[],
+  settings: Pick<PredictionSettings, "festivalDistanceKilometres">,
+): boolean {
+  const day = isoDate(show.date);
+  return festivals.some(({ begin, end, place }) => {
+    if (day < begin || end < day) return false;
+    if (place === undefined || show.city === undefined) return begin === end;
+    return distanceKilometres(place, show.city) <= settings.festivalDistanceKilometres;
+  });
+}
+
+const earthRadiusKilometres = 6371;
+
+// The great-circle distance between two points (the haversine formula).
+export function distanceKilometres(from: Coordinates, to: Coordinates): number {
+  const radians = (degrees: number) => (degrees * Math.PI) / 180;
+  const latitudeChange = radians(to.latitude - from.latitude);
+  const longitudeChange = radians(to.longitude - from.longitude);
+  const a =
+    Math.sin(latitudeChange / 2) ** 2 + Math.cos(radians(from.latitude)) * Math.cos(radians(to.latitude)) * Math.sin(longitudeChange / 2) ** 2;
+  return 2 * earthRadiusKilometres * Math.asin(Math.min(1, Math.sqrt(a)));
 }
 
 function addMonths(date: Date, months: number): Date {

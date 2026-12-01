@@ -48,6 +48,27 @@ test("openDatabase migrates a database file that has an earlier schema version",
   assert.equal(schemaVersion(migrated), latest);
 });
 
+test("the migration for #38 removes the stored festival sets, and keeps the other venue-and-date results", (t) => {
+  const path = temporaryDatabasePath(t);
+  const current = openDatabase(path);
+  const latest = schemaVersion(current);
+  current.close();
+
+  const earlier = new DatabaseSync(path);
+  earlier.exec(`PRAGMA user_version = ${latest - 1}`);
+  const insert = earlier.prepare("INSERT INTO venue_date (venue_id, date, festival_set, checked_at) VALUES (?, ?, ?, ?)");
+  insert.run("63d0f2d3", "2022-07-11", 1, "2026-11-20T10:00:00.000Z");
+  insert.run("23d63cc7", "2026-05-02", 0, "2026-11-20T10:00:00.000Z");
+  earlier.close();
+
+  const migrated = openDatabase(path);
+  t.after(() => migrated.close());
+  assert.deepEqual(
+    migrated.prepare("SELECT venue_id, festival_set FROM venue_date").all().map((row) => ({ ...row })),
+    [{ venue_id: "23d63cc7", festival_set: 0 }],
+  );
+});
+
 test("openDatabase refuses a database file from a newer application version", (t) => {
   const path = temporaryDatabasePath(t);
   const newer = new DatabaseSync(path);

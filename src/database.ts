@@ -176,6 +176,11 @@ const migrations: readonly string[] = [
   // of the Slam Dunk app response. NULL when the source gives no version. A change of
   // the lineup source makes it NULL.
   `ALTER TABLE festival ADD COLUMN lineup_version TEXT`,
+  // Before #38, a MusicBrainz festival of several days made each show of the artist in
+  // those days a festival set, also at a different venue, and the result was stored for
+  // the venue and date. The stored festival sets cannot show where they came from, so
+  // they are removed. The next calculation checks these venues and dates again.
+  `DELETE FROM venue_date WHERE festival_set = 1`,
 ];
 
 export function openDatabase(path: string): Database {

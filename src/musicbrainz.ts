@@ -43,7 +43,7 @@ export const maximumEventPages = 5;
 
 // The events of an artist, for example the festival days where the artist played (#13).
 export function musicbrainzEventsUrl(id: string, offset: number): string {
-  return `${musicbrainzOrigin}/ws/2/event?artist=${encodeURIComponent(id)}&limit=${eventsPerPage}&offset=${offset}&fmt=json`;
+  return `${musicbrainzOrigin}/ws/2/event?artist=${encodeURIComponent(id)}&limit=${eventsPerPage}&offset=${offset}&inc=place-rels&fmt=json`;
 }
 
 // The maximum number of release groups on one page of a release group browse request.
@@ -97,9 +97,18 @@ export type ArtistSearchResult = { outcome: "found"; artists: MusicBrainzArtist[
 export type SpotifyLinksResult = { outcome: "found"; spotifyIds: string[] } | { outcome: "failed"; cause: string };
 
 // A festival event: the first and the last day, as YYYY-MM-DD. A festival day has the same first and last day.
+// `place`: the coordinates of the place that the event was held at (#38). An event
+// without a place with coordinates has none.
 export interface FestivalDays {
   begin: string;
   end: string;
+  place?: Coordinates;
+}
+
+// A point on the earth, in degrees.
+export interface Coordinates {
+  latitude: number;
+  longitude: number;
 }
 
 export type FestivalDaysResult = { outcome: "found"; festivals: FestivalDays[] } | { outcome: "failed"; cause: string };
@@ -119,7 +128,7 @@ export interface MusicBrainz {
   // The Spotify artist IDs of the current Spotify links of a MusicBrainz artist.
   // Usually there is one link or none.
   spotifyLinks(musicbrainzId: string): Promise<SpotifyLinksResult>;
-  // The days of the events of type "Festival" that have a link to the artist.
+  // The days and the places of the events of type "Festival" that have a link to the artist.
   // An event without a full first date is not in the result.
   festivalDays(musicbrainzId: string): Promise<FestivalDaysResult>;
   // The studio albums of the artist that were first released on `since` (YYYY-MM-DD) or later.
@@ -197,7 +206,10 @@ export function createMusicBrainz(httpClient: HttpClient): MusicBrainz {
           const begin = fullDate(event["life-span"].begin);
           if (begin === undefined) continue;
           const end = fullDate(event["life-span"].end);
-          festivals.push({ begin, end: end !== undefined && end >= begin ? end : begin });
+          const festival: FestivalDays = { begin, end: end !== undefined && end >= begin ? end : begin };
+          const place = placeOf(event);
+          if (place !== undefined) festival.place = place;
+          festivals.push(festival);
         }
         const total = typeof body["event-count"] === "number" ? body["event-count"] : 0;
         if ((page + 1) * eventsPerPage >= total) break;
@@ -240,6 +252,30 @@ export function createMusicBrainz(httpClient: HttpClient): MusicBrainz {
 }
 
 // The release with the earliest date. A release without a date is last.
+// The coordinates of the place that the event was held at: { "relations": [{ "type": "held at",
+// "place": { "coordinates": { "latitude": 45.4, "longitude": -75.7 } } }] }. An event with
+// no place, with a place without coordinates, or with places in different locations has none.
+function placeOf(event: Record<string, unknown>): Coordinates | undefined {
+  const places: Coordinates[] = [];
+  for (const relation of Array.isArray(event.relations) ? event.relations : []) {
+    if (!isRecord(relation) || relation.type !== "held at" || !isRecord(relation.place)) continue;
+    const coordinates = readCoordinates(relation.place.coordinates);
+    if (coordinates === undefined) return undefined;
+    places.push(coordinates);
+  }
+  const [first, ...others] = places;
+  if (first === undefined || others.some(({ latitude, longitude }) => latitude !== first.latitude || longitude !== first.longitude)) return undefined;
+  return first;
+}
+
+function readCoordinates(value: unknown): Coordinates | undefined {
+  if (!isRecord(value)) return undefined;
+  const latitude = Number(value.latitude);
+  const longitude = Number(value.longitude);
+  if (value.latitude === null || value.longitude === null || !Number.isFinite(latitude) || !Number.isFinite(longitude)) return undefined;
+  return { latitude, longitude };
+}
+
 function firstRelease(releases: Record<string, unknown>[]): Record<string, unknown> | undefined {
   const dateOf = (release: Record<string, unknown>) => firstDay(release.date) ?? "9999-99-99";
   return [...releases].sort((a, b) => dateOf(a).localeCompare(dateOf(b)))[0];

@@ -1,1356 +1,4534 @@
 {
- "event-offset": 0,
- "event-count": 90,
  "events": [
   {
+   "type": "Concert",
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "disambiguation": "",
    "setlist": "",
-   "time": "",
-   "name": "Post Human European Tour - Basel",
-   "type": "Concert",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "coordinates": {
+       "latitude": 47.539722,
+       "longitude": 7.618611
+      },
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Basel",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Basel",
+       "id": "264779d6-59a8-4fb6-8c43-5f39ce67ccd1"
+      },
+      "address": "Brüglingerstr. 19-21, 4052 Basel",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "id": "d5d71819-237a-4508-b27e-4111145cd33f",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "St. Jakobshalle"
+     }
+    }
+   ],
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
-    "ended": true,
+    "begin": "2023-02-21",
     "end": "2023-02-21",
-    "begin": "2023-02-21"
+    "ended": true
    },
+   "name": "Post Human European Tour - Basel",
+   "time": "",
    "id": "0978248a-7839-45a3-9f6b-302f02cfa8c0"
   },
   {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "place": {
+      "name": "Hanns‐Martin‐Schleyer‐Halle",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "id": "330d5f80-ec01-4053-94a9-01a15dc615c0",
+      "area": {
+       "id": "8fe055d7-2c10-48a5-929a-1d1c50b648c1",
+       "name": "Stuttgart",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Stuttgart",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "address": "Mercedesstraße 50, 70372 Stuttgart",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "coordinates": {
+       "longitude": 9.226055,
+       "latitude": 48.79489
+      }
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "name": "Post Human European Tour - Stuttgart",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
     "ended": true,
-    "end": "2023-02-22",
-    "begin": "2023-02-22"
+    "begin": "2023-02-22",
+    "end": "2023-02-22"
    },
    "id": "09d06805-6ee5-405e-ae2f-219a263df236",
-   "name": "Post Human European Tour - Stuttgart",
-   "setlist": "",
    "time": ""
   },
   {
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "life-span": {
+    "ended": true,
+    "begin": "2023-02-19",
+    "end": "2023-02-19"
+   },
    "name": "Post Human European Tour - Barcelona",
+   "time": "",
    "id": "0b7b6a62-376a-45c7-be8e-a0e1a8b6223d",
    "type": "Concert",
-   "life-span": {
-    "ended": true,
-    "end": "2023-02-19",
-    "begin": "2023-02-19"
-   },
-   "time": "",
-   "setlist": "",
+   "cancelled": false,
    "disambiguation": "",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "cancelled": false
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "coordinates": null,
+      "address": "Passeig Olimpic, 5-7, Sants-Montjuïc, Barcelona 08038",
+      "disambiguation": "",
+      "type": "Venue",
+      "area": {
+       "sort-name": "Barcelona",
+       "type": "City",
+       "disambiguation": "",
+       "id": "12c3b82e-fcab-4219-9bd5-792089d8280e",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Barcelona"
+      },
+      "id": "1ea094ae-6a62-4112-950a-9d2432fc4505",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Sant Jordi Club"
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ]
   },
   {
+   "relations": [
+    {
+     "place": {
+      "coordinates": {
+       "latitude": 33.520656,
+       "longitude": -86.791306
+      },
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Birmingham",
+       "id": "8995a377-da74-40b6-ab76-b1f2d6eed01f",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Birmingham"
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": "1st Ave. at 32nd St. Birmingham, Alabama",
+      "id": "a0f1179d-8d88-4736-8e21-d895d72390ac",
+      "name": "Sloss Furnaces",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
    "setlist": "",
+   "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false,
    "time": "",
+   "id": "0cf0d0cf-5d18-4db2-85bd-474bda1769a9",
    "life-span": {
     "ended": true,
-    "begin": "2026-10-11",
-    "end": "2026-10-11"
+    "end": "2026-10-11",
+    "begin": "2026-10-11"
    },
-   "type": "Festival",
-   "id": "0cf0d0cf-5d18-4db2-85bd-474bda1769a9",
-   "name": "Furnace Fest 26 Day 2",
-   "cancelled": false,
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": ""
+   "name": "Furnace Fest 26 Day 2"
   },
   {
-   "setlist": "",
-   "time": "11:00",
-   "name": "Sick New World 2024: Gold Stage",
-   "type": "Festival",
-   "life-span": {
-    "end": "2024-04-27",
-    "begin": "2024-04-27",
-    "ended": true
-   },
    "id": "0e581b8a-80ae-4113-8383-b1698174b54b",
-   "cancelled": false,
+   "time": "11:00",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "end": "2024-04-27",
+    "begin": "2024-04-27"
+   },
+   "name": "Sick New World 2024: Gold Stage",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "coordinates": null,
+      "area": {
+       "id": "cd22d0ba-c79b-45b3-a8e0-617b240df5f0",
+       "name": "Las Vegas",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Las Vegas",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "disambiguation": "Sick New World festival stage",
+      "type": "Festival stage",
+      "address": "",
+      "id": "edd27cd7-c51a-4a9f-a9c1-cb903eab1d2e",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Gold Stage"
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "setlist": "",
+   "cancelled": false,
+   "type": "Festival",
    "disambiguation": ""
   },
   {
-   "name": "Nova Rock Festival 2024, Day 4: Blue Stage",
-   "type": "Festival",
+   "time": "",
+   "id": "13f338f0-b495-4fcb-a1ff-e5580cc77040",
    "life-span": {
     "begin": "2024-06-16",
     "end": "2024-06-16",
     "ended": true
    },
-   "id": "13f338f0-b495-4fcb-a1ff-e5580cc77040",
-   "setlist": "",
-   "time": "",
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
-  },
-  {
-   "cancelled": false,
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
+   "name": "Nova Rock Festival 2024, Day 4: Blue Stage",
    "setlist": "",
-   "time": "",
-   "name": "Hurricane Festival 2024, Day 4: Forest Stage",
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "id": "c33eeb20-2d98-4941-b27d-39cc7b7bf362",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Blue Stage",
+      "coordinates": null,
+      "area": {
+       "id": "af654270-5682-4874-bf0e-646cce7496cb",
+       "name": "Nickelsdorf",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Nickelsdorf",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": ""
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null
+    }
+   ],
+   "disambiguation": "",
    "type": "Festival",
-   "life-span": {
-    "end": "2024-06-23",
-    "begin": "2024-06-23",
-    "ended": true
-   },
-   "id": "17057ade-9314-460b-b445-06788a2e8315"
-  },
-  {
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
-   "life-span": {
-    "end": "2023-02-02",
-    "begin": "2023-02-02",
-    "ended": true
-   },
-   "type": "Concert",
-   "id": "1a5c0476-eee2-418b-aa5d-c7a454a45c1b",
-   "name": "Post Human European Tour - Hannover"
-  },
-  {
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
-   "life-span": {
-    "begin": "2026-06-18",
-    "end": "2026-06-18",
-    "ended": true
-   },
-   "type": "Festival",
-   "id": "1afa6c0b-dcb2-4528-a0da-b6728ff5ee99",
-   "name": "Hellfest 2026, Thursday: Mainstage 1"
-  },
-  {
-   "id": "2413884a-9a3d-4c41-82a6-e19fd4b99403",
-   "life-span": {
-    "begin": "2019-10-28",
-    "end": "2019-10-28",
-    "ended": true
-   },
-   "type": "Concert",
-   "name": "Threesome Tour: Tampa",
-   "time": "",
-   "setlist": "",
-   "disambiguation": "",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "cancelled": false
   },
   {
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "name": "Forest Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "d2781d92-34aa-4da7-85c5-b06486ca8277",
+      "area": {
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Scheeßel",
+       "id": "c2b3c96e-629e-4fc7-866f-26d6bbe48a9d",
+       "disambiguation": "",
+       "type": "Municipality",
+       "sort-name": "Scheeßel"
+      },
+      "address": "",
+      "disambiguation": "Hurricane festival stage",
+      "type": "Festival stage",
+      "coordinates": null
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
    "cancelled": false,
-   "id": "251a8b4d-e591-4e44-83e2-81ce7d03d03f",
    "type": "Festival",
+   "disambiguation": "",
+   "time": "",
+   "id": "17057ade-9314-460b-b445-06788a2e8315",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Hurricane Festival 2024, Day 4: Forest Stage",
    "life-span": {
     "ended": true,
-    "begin": "2016-05-08",
-    "end": "2016-05-08"
-   },
-   "name": "Carolina Rebellion 2016, Day 3: Rebellion Stage",
+    "end": "2024-06-23",
+    "begin": "2024-06-23"
+   }
+  },
+  {
+   "id": "1a5c0476-eee2-418b-aa5d-c7a454a45c1b",
    "time": "",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Hannover",
+   "life-span": {
+    "ended": true,
+    "end": "2023-02-02",
+    "begin": "2023-02-02"
+   },
+   "setlist": "",
+   "relations": [
+    {
+     "place": {
+      "coordinates": {
+       "latitude": 52.357,
+       "longitude": 9.730111
+      },
+      "disambiguation": "",
+      "type": "Indoor arena",
+      "address": "Ferdinand-Wilhelm-Fricke-Weg 8, 30169 Hannover",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Hannover",
+       "id": "eca79b55-a6c4-4078-a383-8353271ee81e",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Hannover"
+      },
+      "id": "c4c49e1e-6b15-4d23-b6ba-9633a4ac37f3",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "Swiss Life Hall"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": ""
+  },
+  {
+   "relations": [
+    {
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "place": {
+      "coordinates": null,
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Clisson",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Clisson",
+       "id": "1b484afb-e9cc-4d86-affb-52f0773e802a"
+      },
+      "type": "Festival stage",
+      "disambiguation": "Hellfest stage",
+      "address": "",
+      "id": "52988e8e-bc2b-446b-80eb-d2ff536d0731",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Mainstage 1"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false
+    }
+   ],
+   "setlist": "",
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "time": "",
+   "id": "1afa6c0b-dcb2-4528-a0da-b6728ff5ee99",
+   "name": "Hellfest 2026, Thursday: Mainstage 1",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "begin": "2026-06-18",
+    "end": "2026-06-18"
+   }
+  },
+  {
+   "life-span": {
+    "ended": true,
+    "end": "2019-10-28",
+    "begin": "2019-10-28"
+   },
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Threesome Tour: Tampa",
+   "id": "2413884a-9a3d-4c41-82a6-e19fd4b99403",
+   "time": "",
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "place": {
+      "address": "",
+      "type": "Amphitheatre",
+      "disambiguation": "",
+      "area": {
+       "sort-name": "Ybor City",
+       "type": "District",
+       "disambiguation": "",
+       "id": "0a0ab7df-8f45-4dad-bcd1-14ac892bfd05",
+       "name": "Ybor City",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f"
+      },
+      "coordinates": null,
+      "name": "Cuban Club Courtyard",
+      "type-id": "b324851c-7a9b-45d8-b323-f9e866d816d2",
+      "id": "1c8d3211-663e-4299-bad5-ac04eb260236"
+     },
+     "attribute-ids": {}
+    }
+   ],
    "setlist": ""
   },
   {
-   "time": "",
-   "setlist": "",
-   "name": "Post Human European Tour - Antwerp",
-   "id": "2600f423-6a0b-4e92-88e7-c2171070f23d",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Carolina Rebellion 2016, Day 3: Rebellion Stage",
    "life-span": {
     "ended": true,
-    "begin": "2023-02-28",
-    "end": "2023-02-28"
+    "end": "2016-05-08",
+    "begin": "2016-05-08"
    },
-   "type": "Concert",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "id": "251a8b4d-e591-4e44-83e2-81ce7d03d03f",
+   "time": "",
+   "type": "Festival",
    "cancelled": false,
-   "disambiguation": ""
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "id": "ca2d493c-c25e-4858-84d6-4384fd371529",
+      "name": "Rebellion Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "coordinates": null,
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Concord",
+       "name": "Concord",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "a26f2355-2bcf-4e57-8d16-7653d53f01bf"
+      },
+      "address": "",
+      "type": "Venue",
+      "disambiguation": "Carolina Rebellion festival stage"
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null
+    }
+   ]
   },
   {
-   "name": "Post Human European Tour - Amsterdam",
-   "id": "26222962-f73d-41a0-9a38-419e918cc79b",
+   "id": "2600f423-6a0b-4e92-88e7-c2171070f23d",
+   "time": "",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
-    "begin": "2023-02-24",
-    "end": "2023-02-24",
+    "end": "2023-02-28",
+    "begin": "2023-02-28",
     "ended": true
    },
-   "type": "Concert",
-   "time": "",
+   "name": "Post Human European Tour - Antwerp",
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "area": {
+       "id": "d96e1806-ac20-4ce5-9957-7f8d0062a7e5",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "name": "Merksem",
+       "sort-name": "Merksem",
+       "disambiguation": "",
+       "type": "District"
+      },
+      "address": "Schijnpoortweg 119, 2170 Merksem, Belgium",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 51.230314,
+       "longitude": 4.442336
+      },
+      "name": "Lotto Arena",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "id": "523b22d8-9913-4a3c-b671-f701341460fe"
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
    "setlist": "",
+   "type": "Concert",
    "disambiguation": "",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "cancelled": false
   },
   {
-   "time": "",
-   "setlist": "# BleauLive Theater\r\n@ Spritbox\r\n* Cellar Door\r\n* Jaded\r\n* Angel Eyes\r\n* The Void\r\n* Rule of Nines\r\n* Hurt You\r\n* Yellowjacket\r\n* Circle With Me\r\n* Holy Roller\r\n@ Bring Me the Horizon\r\n* DArkSide\r\n* Empire (Let Them Sing)\r\n* MANTRA\r\n* Teardrops\r\n* AmEN!\r\n* Kool-Aid\r\n* The Best Is Yet to Come\r\n* Shadow Moses\r\n* Obey\r\n* DiE4u\r\n* Itch for the Cure (When Will We Be Free?)\r\n* Kingslayer\r\n* sTraNgeRs (Acoustic)\r\n* Diamonds Aren't Forever\r\n* Parasite Eve\r\n* Antivist (with audience member Sofia)\r\n* Drown\r\n* Can You Feel My Heart\r\n# Encore:\r\n* Doomed\r\n* LosT\r\n* Throne\r\n\r\n# Brooklyn Bowl Las Vegas\r\n@ Nitzer Ebb\r\n* Control I'm Here\r\n* Hearts and Minds\r\n* Blood Money\r\n* For Fun\r\n* Lightning Man\r\n* Captivate\r\n* Once You Say\r\n* Come Alive\r\n* Join in the Chant\r\n* Down on Your Knees\r\n* Let Your Body Learn\r\n* Murderous\r\n# Encore:\r\n* Violent Playground\r\n* I Give to You\r\n@ Front 242\r\n* First In/First Out\r\n* Take One\r\n* Don't Crash\r\n* Funkahdafi\r\n* Generator\r\n* Quite Unusual\r\n* Soul Manager\r\n* Commando Mix\r\n* Red Team\r\n* Deeply Asleep\r\n* Operating Tracks\r\n* Tragedy >For You<\r\n* Fix It\r\n* Headhunter\r\n* W.Y.H.I.W.Y.G. / U-Men\r\n* Moldavia\r\n# Encore:\r\n* No Shuffle\r\n* Welcome to Paradise\r\n\r\n# House of Blues\r\n@ Amira Elfeky\r\n\r\n@ Chevelle\r\n* Verruckt\r\n* An Island\r\n* Door to Door Cannibals\r\n* Self Destructor\r\n* Vitamin R (Leading Us Along)\r\n* Young Wicked\r\n* Take Out the Gunman\r\n* Joyride (Omen)\r\n* Face to the Floor\r\n* The Clincher\r\n* Jars\r\n* Forfeit\r\n* Send the Pain Below\r\n* Piistol Star (Gravity Heals)\r\n* Hats Off to the Bull\r\n* The Red (Solo)\r\n* Comfortable Liar\r\n* I Get It\r\n* Mars Simula",
-   "name": "Sick New World: Sideshows 2024, Day 1",
-   "id": "2710bf99-4e9c-4935-995d-c7fa0f9dcb21",
-   "type": "Festival",
-   "life-span": {
-    "end": "2024-04-25",
-    "begin": "2024-04-25",
-    "ended": true
-   },
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": "",
    "setlist": "",
+   "relations": [
+    {
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "attribute-ids": {},
+     "place": {
+      "coordinates": {
+       "latitude": 52.313447,
+       "longitude": 4.937191
+      },
+      "address": "De Passage 100, 1101 Amsterdam Zuid-Oost, Netherlands",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "area": {
+       "disambiguation": "",
+       "type": "District",
+       "sort-name": "Amsterdam-Zuidoost",
+       "name": "Amsterdam-Zuidoost",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "id": "f1ec90a3-4e6d-432e-aa90-b3abe993e36f"
+      },
+      "id": "fac559b8-6f91-4b90-b498-48b41db112b9",
+      "name": "Ziggo Dome",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024"
+     },
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
    "time": "",
+   "id": "26222962-f73d-41a0-9a38-419e918cc79b",
    "life-span": {
     "ended": true,
-    "end": "2008-01-27",
-    "begin": "2008-01-27"
+    "end": "2023-02-24",
+    "begin": "2023-02-24"
    },
-   "type": "Concert",
-   "id": "2ba7cc24-5e3a-419b-9ee3-5f54fb0495b5",
-   "name": "Despised Icon / Misery Index / Beneath the Massacare / Man Must Die / Maroon / Bring Me the Horizon / Blessed by a Broken Heart / Architects / Baroness / Kylesa / Moker at Muziekodroom"
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Amsterdam"
   },
   {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "setlist": "# BleauLive Theater\r\n@ Spritbox\r\n* Cellar Door\r\n* Jaded\r\n* Angel Eyes\r\n* The Void\r\n* Rule of Nines\r\n* Hurt You\r\n* Yellowjacket\r\n* Circle With Me\r\n* Holy Roller\r\n@ Bring Me the Horizon\r\n* DArkSide\r\n* Empire (Let Them Sing)\r\n* MANTRA\r\n* Teardrops\r\n* AmEN!\r\n* Kool-Aid\r\n* The Best Is Yet to Come\r\n* Shadow Moses\r\n* Obey\r\n* DiE4u\r\n* Itch for the Cure (When Will We Be Free?)\r\n* Kingslayer\r\n* sTraNgeRs (Acoustic)\r\n* Diamonds Aren't Forever\r\n* Parasite Eve\r\n* Antivist (with audience member Sofia)\r\n* Drown\r\n* Can You Feel My Heart\r\n# Encore:\r\n* Doomed\r\n* LosT\r\n* Throne\r\n\r\n# Brooklyn Bowl Las Vegas\r\n@ Nitzer Ebb\r\n* Control I'm Here\r\n* Hearts and Minds\r\n* Blood Money\r\n* For Fun\r\n* Lightning Man\r\n* Captivate\r\n* Once You Say\r\n* Come Alive\r\n* Join in the Chant\r\n* Down on Your Knees\r\n* Let Your Body Learn\r\n* Murderous\r\n# Encore:\r\n* Violent Playground\r\n* I Give to You\r\n@ Front 242\r\n* First In/First Out\r\n* Take One\r\n* Don't Crash\r\n* Funkahdafi\r\n* Generator\r\n* Quite Unusual\r\n* Soul Manager\r\n* Commando Mix\r\n* Red Team\r\n* Deeply Asleep\r\n* Operating Tracks\r\n* Tragedy >For You<\r\n* Fix It\r\n* Headhunter\r\n* W.Y.H.I.W.Y.G. / U-Men\r\n* Moldavia\r\n# Encore:\r\n* No Shuffle\r\n* Welcome to Paradise\r\n\r\n# House of Blues\r\n@ Amira Elfeky\r\n\r\n@ Chevelle\r\n* Verruckt\r\n* An Island\r\n* Door to Door Cannibals\r\n* Self Destructor\r\n* Vitamin R (Leading Us Along)\r\n* Young Wicked\r\n* Take Out the Gunman\r\n* Joyride (Omen)\r\n* Face to the Floor\r\n* The Clincher\r\n* Jars\r\n* Forfeit\r\n* Send the Pain Below\r\n* Piistol Star (Gravity Heals)\r\n* Hats Off to the Bull\r\n* The Red (Solo)\r\n* Comfortable Liar\r\n* I Get It\r\n* Mars Simula",
+   "relations": [
+    {
+     "place": {
+      "coordinates": null,
+      "type": "Concert hall / Theatre",
+      "disambiguation": "",
+      "address": "",
+      "area": {
+       "sort-name": "Winchester",
+       "disambiguation": "",
+       "type": "City",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Winchester"
+      },
+      "id": "7e92d163-d7b0-46b0-8186-40848aa75070",
+      "name": "BleauLive Theater",
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111"
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    },
+    {
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "attribute-ids": {},
+     "place": {
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Brooklyn Bowl Las Vegas",
+      "id": "96412a5a-5f3b-440b-8c09-20a896eadefb",
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "3545 S. Las Vegas Blvd, Paradise, NV 89109",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Paradise",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Paradise",
+       "id": "331557b4-333d-44cd-98a0-3f3cc3618e2b"
+      },
+      "coordinates": {
+       "latitude": 36.117561,
+       "longitude": -115.170609
+      }
+     },
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {}
+    },
+    {
+     "attribute-ids": {},
+     "place": {
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "3950 Las Vegas Blvd. S., Las Vegas, Nevada 89119",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Paradise",
+       "id": "331557b4-333d-44cd-98a0-3f3cc3618e2b",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Paradise"
+      },
+      "coordinates": {
+       "longitude": -115.174722,
+       "latitude": 36.091667
+      },
+      "name": "House of Blues",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "3173e8e5-cced-4765-ad72-55320cb683f4"
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Sick New World: Sideshows 2024, Day 1",
+   "life-span": {
+    "begin": "2024-04-25",
+    "end": "2024-04-25",
+    "ended": true
+   },
+   "id": "2710bf99-4e9c-4935-995d-c7fa0f9dcb21",
+   "time": ""
+  },
+  {
+   "cancelled": false,
+   "type": "Concert",
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "id": "c4357925-389f-4ec3-919e-78495574b70e",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Muziekodroom",
+      "coordinates": {
+       "longitude": 5.352533,
+       "latitude": 50.940372
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": "Bootstraat 9, 3500 Hasselt, Belgium",
+      "area": {
+       "sort-name": "Hasselt",
+       "type": "City",
+       "disambiguation": "",
+       "id": "56beda2e-dcd5-47e8-ac57-dbe72cf0fbb4",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Hasselt"
+      }
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "life-span": {
+    "begin": "2008-01-27",
+    "end": "2008-01-27",
+    "ended": true
+   },
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Despised Icon / Misery Index / Beneath the Massacare / Man Must Die / Maroon / Bring Me the Horizon / Blessed by a Broken Heart / Architects / Baroness / Kylesa / Moker at Muziekodroom",
+   "id": "2ba7cc24-5e3a-419b-9ee3-5f54fb0495b5",
+   "time": ""
+  },
+  {
+   "time": "",
+   "id": "31dfc370-4e7d-4614-b0ec-036590a312ae",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "ended": true,
     "end": "2022-08-28",
     "begin": "2022-08-26"
    },
-   "id": "31dfc370-4e7d-4614-b0ec-036590a312ae",
    "name": "Reading Festival 2022",
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "id": "fe133456-63a0-488b-b24e-5543890bf2c0",
+      "name": "Little John’s Farm",
+      "type-id": null,
+      "coordinates": {
+       "latitude": 51.467222,
+       "longitude": -1.011944
+      },
+      "area": {
+       "id": "9f11c5cc-b4b5-4589-8476-bc863930caa7",
+       "iso-3166-2-codes": [
+        "GB-RDG"
+       ],
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Reading",
+       "sort-name": "Reading",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "type": null,
+      "disambiguation": "Reading Festival location",
+      "address": "Richfield Avenue"
+     },
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ],
    "setlist": "",
-   "time": ""
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": ""
   },
   {
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "end": "2027-06-06",
-    "begin": "2027-06-04"
-   },
+   "time": "",
    "id": "335aa765-897a-4c70-9d7d-83e72475b7e4",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "begin": "2027-06-04",
+    "end": "2027-06-06",
+    "ended": true
+   },
    "name": "Rock am Ring 2027",
    "setlist": "",
-   "time": "",
-   "disambiguation": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "attribute-ids": {},
+     "place": {
+      "address": "Nürburgring Boulevard 1, 53520 Nürburg",
+      "type": "Other",
+      "disambiguation": "",
+      "area": {
+       "sort-name": "Nürburg",
+       "type": "Municipality",
+       "disambiguation": "",
+       "id": "6aa10c09-024d-4bbe-8478-99a66ac39d30",
+       "name": "Nürburg",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20"
+      },
+      "coordinates": {
+       "longitude": 6.9475,
+       "latitude": 50.33556
+      },
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "name": "Nürburgring",
+      "id": "7643f13a-dcda-4db4-8196-3ffcc1b99ab7"
+     }
+    }
+   ],
+   "type": "Festival",
    "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+   "disambiguation": ""
   },
   {
-   "name": "Sweden Rock Festival 2026, Saturday: Festival Stage",
-   "id": "3684b0a0-482e-4646-9c42-97be0e43d353",
+   "setlist": "",
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "address": "",
+      "type": "Venue",
+      "disambiguation": "Sweden Rock Festival stage",
+      "area": {
+       "sort-name": "Sölvesborg",
+       "type": "City",
+       "disambiguation": "",
+       "id": "89df2e96-22af-4269-a60d-dd265b705d29",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Sölvesborg"
+      },
+      "coordinates": {
+       "latitude": 56.1213,
+       "longitude": 14.6783
+      },
+      "name": "Festival Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "fd437cdd-9f7f-47ae-88d1-d3e9fa52b998"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
    "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false,
+   "time": "",
+   "id": "3684b0a0-482e-4646-9c42-97be0e43d353",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Sweden Rock Festival 2026, Saturday: Festival Stage",
    "life-span": {
     "ended": true,
     "begin": "2026-06-06",
     "end": "2026-06-06"
-   },
-   "time": "",
-   "setlist": "",
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false
+   }
   },
   {
-   "name": "Wacken Open Air 2014, Day 3: Double Main Stage",
-   "id": "3a8bdd3b-ba47-4c1f-826d-37779a90aeb5",
-   "type": "Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
-    "begin": "2014-08-01",
     "end": "2014-08-01",
+    "begin": "2014-08-01",
     "ended": true
    },
+   "name": "Wacken Open Air 2014, Day 3: Double Main Stage",
    "time": "",
-   "setlist": "",
+   "id": "3a8bdd3b-ba47-4c1f-826d-37779a90aeb5",
+   "type": "Festival",
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false
+   "cancelled": false,
+   "relations": [
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "disambiguation": "",
+       "type": "Municipality",
+       "sort-name": "Wacken",
+       "name": "Wacken",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "id": "abdefdfc-289e-4a93-ae76-dfcedb2a894d"
+      },
+      "type": "Festival stage",
+      "disambiguation": "",
+      "address": "",
+      "coordinates": {
+       "latitude": 54.030789,
+       "longitude": 9.374599
+      },
+      "name": "Double Main Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "326d9b10-ca56-4267-bc99-453b366818bc"
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
+   "setlist": ""
   },
   {
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "name": "Sick New World: Sideshows 2024, Day 2",
-   "id": "3b1d7a12-0694-4785-9d0b-fbb4ae8fd83e",
    "life-span": {
     "ended": true,
     "end": "2024-04-26",
     "begin": "2024-04-26"
    },
-   "type": "Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Sick New World: Sideshows 2024, Day 2",
+   "id": "3b1d7a12-0694-4785-9d0b-fbb4ae8fd83e",
    "time": "",
-   "setlist": ""
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "name": "BleauLive Theater",
+      "id": "7e92d163-d7b0-46b0-8186-40848aa75070",
+      "area": {
+       "sort-name": "Winchester",
+       "disambiguation": "",
+       "type": "City",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Winchester"
+      },
+      "address": "",
+      "disambiguation": "",
+      "type": "Concert hall / Theatre",
+      "coordinates": null
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    },
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Brooklyn Bowl Las Vegas",
+      "id": "96412a5a-5f3b-440b-8c09-20a896eadefb",
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "3545 S. Las Vegas Blvd, Paradise, NV 89109",
+      "area": {
+       "sort-name": "Paradise",
+       "type": "City",
+       "disambiguation": "",
+       "id": "331557b4-333d-44cd-98a0-3f3cc3618e2b",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Paradise"
+      },
+      "coordinates": {
+       "latitude": 36.117561,
+       "longitude": -115.170609
+      }
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": []
+    },
+    {
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "attribute-ids": {},
+     "place": {
+      "name": "Pearl Concert Theater at Palms Casino Resort",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "a7d54083-59e8-43f3-bd19-0c52b90a3345",
+      "area": {
+       "name": "Paradise",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "331557b4-333d-44cd-98a0-3f3cc3618e2b",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Paradise"
+      },
+      "address": "4321 W Flamingo Rd, Las Vegas, NV 89103",
+      "type": "Venue",
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 36.114483,
+       "longitude": -115.194814
+      }
+     },
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ]
   },
   {
-   "setlist": "",
    "time": "",
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "begin": "2014-08-01",
-    "end": "2014-08-01"
-   },
    "id": "3d020013-264f-4340-a2a5-43a282bf03d9",
    "name": "Wacken Open Air 2014, Friday: Black Stage",
-   "cancelled": false,
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "end": "2014-08-01",
+    "begin": "2014-08-01"
+   },
+   "setlist": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Black Stage",
+      "id": "90bee22d-1cd1-440c-83f7-f298a694b602",
+      "address": "",
+      "type": "Festival stage",
+      "disambiguation": "Wacken Open Air festival stage",
+      "area": {
+       "type": "Municipality",
+       "disambiguation": "",
+       "sort-name": "Wacken",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Wacken",
+       "id": "abdefdfc-289e-4a93-ae76-dfcedb2a894d"
+      },
+      "coordinates": null
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": false
+  },
+  {
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Resurrection Fest XI, Day 1: Main Stage",
+   "life-span": {
+    "begin": "2016-07-07",
+    "end": "2016-07-07",
+    "ended": true
+   },
+   "time": "",
+   "id": "403b67af-b1f9-4350-b139-e5524ff60169",
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "name": "Main Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "8ede0ad6-c157-4df4-a477-c72ea2eb0fb6",
+      "type": "Festival stage",
+      "disambiguation": "Resurrection Fest stage",
+      "address": "",
+      "area": {
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Viveiro",
+       "id": "0b127c18-fa41-4021-bf5c-6fd2e6d71b39",
+       "type": "Municipality",
+       "disambiguation": "",
+       "sort-name": "Viveiro"
+      },
+      "coordinates": null
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ]
+  },
+  {
+   "relations": [
+    {
+     "place": {
+      "coordinates": null,
+      "area": {
+       "sort-name": "Las Vegas",
+       "disambiguation": "",
+       "type": "City",
+       "id": "cd22d0ba-c79b-45b3-a8e0-617b240df5f0",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Las Vegas"
+      },
+      "address": "",
+      "disambiguation": "Las Rageous",
+      "type": "Festival stage",
+      "id": "5a05a79a-84ca-491f-8951-d3cc5e623ac7",
+      "name": "Stage U",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
+   "id": "43329de3-9b5a-440d-8b61-b2c73c97b8a4",
+   "life-span": {
+    "end": "2019-10-18",
+    "begin": "2019-10-18",
+    "ended": true
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Las Rageous 2019, Day 1: Stage U"
+  },
+  {
+   "id": "44c1bb32-e538-4cc0-9573-051765e33b9b",
+   "time": "11:00",
+   "name": "When We Were Young 2022, Day 2: Black Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "end": "2022-10-23",
+    "begin": "2022-10-23"
+   },
+   "setlist": "",
+   "relations": [
+    {
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "place": {
+      "id": "ba170078-fb4f-49fe-9365-455e3c9194d7",
+      "name": "Black Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "coordinates": null,
+      "area": {
+       "name": "Winchester",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Winchester"
+      },
+      "type": "Festival stage",
+      "disambiguation": "When We Were Young festival stage",
+      "address": ""
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false
+    }
+   ],
+   "cancelled": false,
+   "type": "Festival",
    "disambiguation": ""
   },
   {
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "id": "403b67af-b1f9-4350-b139-e5524ff60169",
-   "life-span": {
-    "ended": true,
-    "end": "2016-07-07",
-    "begin": "2016-07-07"
-   },
    "type": "Festival",
-   "name": "Resurrection Fest XI, Day 1: Main Stage",
-   "time": "",
-   "setlist": ""
-  },
-  {
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "cancelled": false,
-   "name": "Las Rageous 2019, Day 1: Stage U",
-   "id": "43329de3-9b5a-440d-8b61-b2c73c97b8a4",
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "end": "2019-10-18",
-    "begin": "2019-10-18"
-   },
-   "time": "",
-   "setlist": ""
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "11:00",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "South Stage",
+      "id": "6e706a7b-dd49-4d7e-bc8e-e8ea76ae6c0c",
+      "disambiguation": "Graspop Metal Meeting stage",
+      "type": "Festival stage",
+      "address": "",
+      "area": {
+       "disambiguation": "",
+       "type": "Municipality",
+       "sort-name": "Dessel",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Dessel",
+       "id": "885315b8-e006-4bb3-99f3-533529c32839"
+      },
+      "coordinates": null
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ],
    "setlist": "",
-   "name": "When We Were Young 2022, Day 2: Black Stage",
-   "id": "44c1bb32-e538-4cc0-9573-051765e33b9b",
-   "life-span": {
-    "begin": "2022-10-23",
-    "end": "2022-10-23",
-    "ended": true
-   },
-   "type": "Festival"
-  },
-  {
-   "type": "Festival",
-   "life-span": {
-    "begin": "2024-06-22",
-    "end": "2024-06-22",
-    "ended": true
-   },
-   "id": "44f9d70e-02e7-4c5a-8572-68ec934f366c",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "name": "Graspop Metal Meeting 2024, Day 3: South Stage",
-   "setlist": "",
+   "life-span": {
+    "ended": true,
+    "begin": "2024-06-22",
+    "end": "2024-06-22"
+   },
    "time": "",
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+   "id": "44f9d70e-02e7-4c5a-8572-68ec934f366c"
   },
   {
-   "disambiguation": "",
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "type": "Concert",
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "place": {
+      "id": "ec9b906b-c6f2-4584-9577-bd05d0ccc5ac",
+      "name": "The Criterion",
+      "type-id": "d7a75895-e1a4-44e7-b76e-80a3913b13c8",
+      "coordinates": {
+       "latitude": 35.466084,
+       "longitude": -97.504089
+      },
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Oklahoma City",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Oklahoma City",
+       "id": "ca61e235-0f31-4c0e-8963-8232222ef6a8"
+      },
+      "address": "500 E Sheridan Ave, Oklahoma City, OK 73104",
+      "disambiguation": "",
+      "type": "Club"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
    "life-span": {
     "ended": true,
     "begin": "2019-10-21",
     "end": "2019-10-21"
    },
-   "type": "Concert",
-   "id": "50fb316d-2825-44fa-a838-b94b868e5071",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "name": "Threesome Tour: Oklahoma City",
-   "setlist": "",
+   "id": "50fb316d-2825-44fa-a838-b94b868e5071",
    "time": ""
   },
   {
    "name": "Tuska 2026, Day 3: Karhu Main Stage",
-   "id": "52df95fd-666c-4662-a99f-9a19bc2ddb56",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
-    "ended": true,
     "begin": "2026-06-28",
-    "end": "2026-06-28"
+    "end": "2026-06-28",
+    "ended": true
    },
-   "type": "Festival",
+   "id": "52df95fd-666c-4662-a99f-9a19bc2ddb56",
    "time": "",
-   "setlist": "",
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false
+   "type": "Festival",
+   "cancelled": false,
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "coordinates": null,
+      "address": "",
+      "type": "Festival stage",
+      "disambiguation": "Tuska stage",
+      "area": {
+       "sort-name": "Helsinki",
+       "disambiguation": "",
+       "type": "City",
+       "id": "39d62198-1e76-4de4-b079-e86e3a393bbc",
+       "name": "Helsinki",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "75b2ac6a-daee-4e1a-835d-6f6ab9ed7eb1",
+      "name": "Karhu Main Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424"
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ]
   },
   {
-   "cancelled": false,
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
+   "name": "Rock im Park 2025, Day 3: Utopia Stage",
    "life-span": {
-    "ended": true,
+    "end": "2025-06-08",
     "begin": "2025-06-08",
-    "end": "2025-06-08"
+    "ended": true
    },
-   "type": "Festival",
    "id": "57dd47ee-8c17-47c8-92cd-c8c27be80d84",
-   "name": "Rock im Park 2025, Day 3: Utopia Stage"
-  },
-  {
-   "setlist": "",
    "time": "",
-   "life-span": {
-    "begin": "2016-06-18",
-    "end": "2016-06-18",
-    "ended": true
-   },
    "type": "Festival",
-   "id": "5ead6c82-8313-46d2-a661-e37df78c03a9",
-   "name": "Hellfest 2016, Day 2: Main Stage 2",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": ""
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": true,
    "disambiguation": "",
-   "time": "11:00",
+   "cancelled": false,
    "setlist": "",
-   "id": "5ee7491a-d6f4-451b-be16-7f7504218209",
-   "life-span": {
-    "end": "2022-10-22",
-    "begin": "2022-10-22",
-    "ended": true
-   },
-   "type": "Festival",
-   "name": "When We Were Young 2022, Day 1: Black Stage"
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "type": "Festival stage",
+      "disambiguation": "Rock im Park festival stage",
+      "address": "",
+      "area": {
+       "id": "9b9dd8cc-0ed0-4b29-8b50-90c1a61e16ae",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Nürnberg",
+       "sort-name": "Nürnberg",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "coordinates": null,
+      "name": "Utopia Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "3b13f004-79e1-44cf-94dd-ba8444f8522f"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ]
   },
   {
-   "disambiguation": "",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "cancelled": false,
-   "name": "Post Human European Tour - Gliwice",
-   "id": "5f003584-d171-4eb9-86fc-30c6a0979ee7",
+   "type": "Festival",
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "name": "Mainstage 2",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "933ab3e9-9748-45e9-a0c6-d8cd5f7e16ce",
+      "disambiguation": "Hellfest stage",
+      "type": "Festival stage",
+      "address": "",
+      "area": {
+       "name": "Clisson",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "1b484afb-e9cc-4d86-affb-52f0773e802a",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Clisson"
+      },
+      "coordinates": null
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ],
    "life-span": {
     "ended": true,
-    "begin": "2023-02-06",
-    "end": "2023-02-06"
+    "begin": "2016-06-18",
+    "end": "2016-06-18"
    },
-   "type": "Concert",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Hellfest 2016, Day 2: Main Stage 2",
    "time": "",
+   "id": "5ead6c82-8313-46d2-a661-e37df78c03a9"
+  },
+  {
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "area": {
+       "sort-name": "Winchester",
+       "type": "City",
+       "disambiguation": "",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Winchester"
+      },
+      "disambiguation": "When We Were Young festival stage",
+      "type": "Festival stage",
+      "address": "",
+      "coordinates": null,
+      "name": "Black Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "ba170078-fb4f-49fe-9365-455e3c9194d7"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": true,
+   "time": "11:00",
+   "id": "5ee7491a-d6f4-451b-be16-7f7504218209",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "When We Were Young 2022, Day 1: Black Stage",
+   "life-span": {
+    "begin": "2022-10-22",
+    "end": "2022-10-22",
+    "ended": true
+   }
+  },
+  {
+   "setlist": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "name": "Arena Gliwice",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "id": "d4716f06-3740-4122-911c-515bd5c60c32",
+      "address": "Akademicka 50, 44-100 Gliwice",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Gliwice",
+       "id": "92c4205c-f66f-4b28-bd4e-4d81219dec02",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Gliwice"
+      },
+      "coordinates": {
+       "latitude": 50.285722,
+       "longitude": 18.686028
+      }
+     }
+    }
+   ],
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "id": "5f003584-d171-4eb9-86fc-30c6a0979ee7",
+   "time": "",
+   "life-span": {
+    "end": "2023-02-06",
+    "begin": "2023-02-06",
+    "ended": true
+   },
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Gliwice"
+  },
+  {
+   "disambiguation": "",
+   "type": "Concert",
+   "cancelled": false,
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "Mitsubishi Electric Halle",
+      "id": "c250a79e-da32-4c07-a93f-cbddaab51288",
+      "area": {
+       "id": "03e75281-c3a3-454a-8d78-c85a5415c49e",
+       "name": "Düsseldorf",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Düsseldorf",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "address": "Siegburger Str. 15, 40591 Düsseldorf",
+      "coordinates": {
+       "longitude": 6.808611,
+       "latitude": 51.206389
+      }
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "life-span": {
+    "begin": "2023-02-26",
+    "end": "2023-02-26",
+    "ended": true
+   },
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Düsseldorf",
+   "time": "",
+   "id": "6153c389-772b-4c15-974f-86228d69c334"
+  },
+  {
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2019-05-25",
+    "begin": "2019-05-25",
+    "ended": true
+   },
+   "name": "BBC Radio 1’s Big Weekend 2019, Day 2: The 1 for New Music Stage",
+   "time": "",
+   "id": "61ef4b5c-04e8-4865-93bb-aaefe64fb9ff",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "relations": [
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "name": "Stewart Park",
+      "type-id": "9c482e19-7975-4d38-bfca-ef00ba919c92",
+      "id": "34962eba-52f1-4677-a88a-286380442a05",
+      "area": {
+       "id": "dfb35ed0-820a-4b65-8610-cbcf7d89ca9a",
+       "iso-3166-2-codes": [
+        "GB-MDB"
+       ],
+       "name": "Middlesbrough",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "sort-name": "Middlesbrough",
+       "type": "Subdivision",
+       "disambiguation": ""
+      },
+      "type": "Park",
+      "disambiguation": "Middlesbrough",
+      "address": "The Grove, Marton-in-Cleveland, Middlesbrough TS7 8AR",
+      "coordinates": {
+       "latitude": 54.539808,
+       "longitude": -1.20369
+      }
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
    "setlist": ""
   },
   {
-   "type": "Concert",
-   "life-span": {
-    "end": "2023-02-26",
-    "begin": "2023-02-26",
-    "ended": true
-   },
-   "id": "6153c389-772b-4c15-974f-86228d69c334",
-   "name": "Post Human European Tour - Düsseldorf",
-   "setlist": "",
-   "time": "",
-   "disambiguation": "",
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
-  },
-  {
-   "time": "",
-   "setlist": "",
-   "id": "61ef4b5c-04e8-4865-93bb-aaefe64fb9ff",
-   "life-span": {
-    "begin": "2019-05-25",
-    "end": "2019-05-25",
-    "ended": true
-   },
    "type": "Festival",
-   "name": "BBC Radio 1’s Big Weekend 2019, Day 2: The 1 for New Music Stage",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
    "disambiguation": "",
-   "cancelled": false,
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "sort-name": "Nürburg",
+       "disambiguation": "",
+       "type": "Municipality",
+       "id": "6aa10c09-024d-4bbe-8478-99a66ac39d30",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Nürburg"
+      },
+      "type": "Festival stage",
+      "disambiguation": "Rock am Ring festival stage",
+      "address": "",
+      "coordinates": null,
+      "name": "Utopia Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "117cfa9c-e5ea-4260-9e89-73abc3e26460"
+     },
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "setlist": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "type": "Festival",
    "life-span": {
-    "ended": true,
+    "end": "2025-06-06",
     "begin": "2025-06-06",
-    "end": "2025-06-06"
+    "ended": true
    },
-   "id": "62066287-76b6-4a3c-978d-a23816b83918",
    "name": "Rock am Ring 2025, Day 1: Utopia Stage",
-   "setlist": "",
-   "time": ""
+   "time": "",
+   "id": "62066287-76b6-4a3c-978d-a23816b83918"
   },
   {
    "disambiguation": "",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "type": "Concert",
    "cancelled": false,
-   "id": "6328fd45-e16a-4b15-bfa3-939d6983ccf9",
+   "setlist": "",
+   "relations": [
+    {
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "place": {
+      "coordinates": {
+       "latitude": 38.768531,
+       "longitude": -9.094031
+      },
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "address": "Rossio Olivais 2.13.01A, 1990-231",
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Lisboa",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Lisboa",
+       "id": "9aee8c1a-c7d5-4713-af71-c022bccf50b4"
+      },
+      "id": "9dd7cad9-7ad0-453c-b287-c1868e089f44",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "MEO Arena"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false
+    }
+   ],
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
     "ended": true,
-    "end": "2023-02-15",
-    "begin": "2023-02-15"
+    "begin": "2023-02-15",
+    "end": "2023-02-15"
    },
-   "type": "Concert",
    "name": "Post Human European Tour - Lisbon",
    "time": "",
-   "setlist": ""
+   "id": "6328fd45-e16a-4b15-bfa3-939d6983ccf9"
   },
   {
-   "disambiguation": "",
-   "cancelled": false,
+   "id": "639c4cf1-7d82-4ca1-a2cb-767446f32935",
+   "time": "",
    "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "name": "Threesome Tour: Portland",
    "life-span": {
     "ended": true,
     "begin": "2019-10-14",
     "end": "2019-10-14"
    },
-   "type": "Concert",
-   "id": "639c4cf1-7d82-4ca1-a2cb-767446f32935",
+   "name": "Threesome Tour: Portland",
    "setlist": "",
-   "time": ""
+   "relations": [
+    {
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "attribute-ids": {},
+     "place": {
+      "id": "bf908e38-7a99-414b-8fd9-2b0665846092",
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "name": "Alaska Airlines’ Theater of the Clouds",
+      "coordinates": null,
+      "area": {
+       "id": "2b748d6e-bc1c-4434-9f7b-ecd6332bc557",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Portland",
+       "sort-name": "Portland",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "address": "",
+      "type": "Concert hall / Theatre",
+      "disambiguation": ""
+     },
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null
+    }
+   ],
+   "type": "Concert",
+   "disambiguation": "",
+   "cancelled": false
   },
   {
    "type-id": null,
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "",
-   "setlist": "",
    "name": "Louder Than Life 2022, Day 1: Loudmouth Stage",
-   "id": "64617055-4242-416f-b19c-0ca80322fd32",
-   "type": null,
    "life-span": {
-    "ended": true,
     "begin": "2022-09-22",
-    "end": "2022-09-22"
-   }
-  },
-  {
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "setlist": "# 1º\r\n@ Sepultura\r\n# 2º\r\n@ mgk\r\n# 3º\r\n@ Bring Me the Horizon\r\n# 4º\r\n@ Avenged Sevenfold",
-   "time": "",
-   "life-span": {
-    "begin": "2026-09-05",
-    "end": "2026-09-05",
+    "end": "2022-09-22",
     "ended": true
    },
+   "time": "",
+   "id": "64617055-4242-416f-b19c-0ca80322fd32",
+   "cancelled": false,
+   "type": null,
+   "disambiguation": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "id": "00dec1f2-7351-413c-b3c7-b2b095c61637",
+      "name": "Loudmouth Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "coordinates": null,
+      "area": {
+       "name": "Louisville",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "b21e4552-050d-4c0c-ac5a-031108eb0c47",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Louisville"
+      },
+      "disambiguation": "Louder Than Life festival stage",
+      "type": "Venue",
+      "address": ""
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
+   "setlist": ""
+  },
+  {
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "place": {
+      "id": "e18be98c-0249-4257-8746-0f22f95093b8",
+      "name": "Palco Mundo",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "coordinates": null,
+      "address": "",
+      "disambiguation": "Rock in Rio festival stage",
+      "type": "Venue",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Rio de Janeiro",
+       "id": "9443d4f5-668c-4f30-96bd-6caf831de30f",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Rio de Janeiro"
+      }
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
+   "setlist": "# 1º\r\n@ Sepultura\r\n# 2º\r\n@ mgk\r\n# 3º\r\n@ Bring Me the Horizon\r\n# 4º\r\n@ Avenged Sevenfold",
    "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
    "id": "65f4f8cf-73ee-4e57-adf8-56334abc7b44",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2026-09-05",
+    "begin": "2026-09-05",
+    "ended": true
+   },
    "name": "Rock in Rio 11, Day 2: Palco Mundo"
   },
   {
    "time": "",
-   "setlist": "",
-   "name": "Rock am Ring 2011, Saturday: Alternastage",
    "id": "674dc70b-7b84-4119-b967-4fec25bff4db",
+   "name": "Rock am Ring 2011, Saturday: Alternastage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "ended": true,
-    "begin": "2011-06-04",
-    "end": "2011-06-04"
+    "end": "2011-06-04",
+    "begin": "2011-06-04"
    },
-   "type": "Festival",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "place": {
+      "id": "74c9d4e6-1a54-4603-924d-dbaae0ad9e5f",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Alternastage",
+      "coordinates": null,
+      "type": "Venue",
+      "disambiguation": "Rock am Ring festival stage",
+      "address": "",
+      "area": {
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Nürburg",
+       "id": "6aa10c09-024d-4bbe-8478-99a66ac39d30",
+       "disambiguation": "",
+       "type": "Municipality",
+       "sort-name": "Nürburg"
+      }
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "setlist": "",
    "cancelled": false,
+   "type": "Festival",
    "disambiguation": ""
   },
   {
-   "disambiguation": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "coordinates": null,
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "Longbridge Rd, Trafford Park, Stretford, Manchester M17 1SN",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Manchester",
+       "name": "Manchester",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "852531bf-3410-401f-b432-9c3157a386b9",
+       "iso-3166-2-codes": [
+        "GB-MAN"
+       ]
+      },
+      "id": "71a840a5-3ae5-4c31-800e-4635431d06d1",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "B.E.C. Arena"
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "setlist": "",
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "type": "Concert",
+   "disambiguation": "",
+   "id": "67d7c7c1-67ea-4e01-a3b3-11381ef1eefb",
+   "time": "",
    "life-span": {
     "ended": true,
-    "end": "2026-07-10",
-    "begin": "2026-07-10"
+    "begin": "2026-07-10",
+    "end": "2026-07-10"
    },
-   "id": "67d7c7c1-67ea-4e01-a3b3-11381ef1eefb",
-   "name": "Outbreak Presents: Count Your Blessings | Repented",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Outbreak Presents: Count Your Blessings | Repented"
+  },
+  {
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": false,
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "attribute-ids": {},
+     "place": {
+      "coordinates": {
+       "latitude": 51.467222,
+       "longitude": -1.011944
+      },
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Reading",
+       "iso-3166-2-codes": [
+        "GB-RDG"
+       ],
+       "id": "9f11c5cc-b4b5-4589-8476-bc863930caa7",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Reading"
+      },
+      "address": "Richfield Avenue",
+      "type": null,
+      "disambiguation": "Reading Festival location",
+      "id": "fe133456-63a0-488b-b24e-5543890bf2c0",
+      "type-id": null,
+      "name": "Little John’s Farm"
+     }
+    }
+   ],
    "setlist": "",
+   "name": "Reading Festival 2011, day 1: Main Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "begin": "2011-08-26",
+    "end": "2011-08-26"
+   },
+   "id": "6cd140e3-3b05-4209-9aa1-ab57d0b7a6fa",
    "time": ""
   },
   {
+   "setlist": "",
+   "relations": [
+    {
+     "place": {
+      "coordinates": null,
+      "disambiguation": "Rock for People stage",
+      "type": "Festival stage",
+      "address": "",
+      "area": {
+       "name": "Hradec Králové",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "d847170a-501e-4503-8e52-c1302f3bd1d5",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Hradec Králové"
+      },
+      "id": "a07aaf40-8ceb-4ae5-8695-11971dfe63e5",
+      "name": "Mastercard Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "type": "Festival",
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "cancelled": false,
-   "id": "6cd140e3-3b05-4209-9aa1-ab57d0b7a6fa",
+   "id": "6e347449-7c7e-4baa-a4b0-afc260e0077b",
+   "time": "",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2026-06-12",
+    "begin": "2026-06-12",
+    "ended": true
+   },
+   "name": "Rock for People 2026, Day 3: Mastercard stage"
+  },
+  {
+   "disambiguation": "2015",
+   "type": "Festival",
+   "cancelled": false,
+   "setlist": "",
+   "relations": [
+    {
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "attribute-ids": {},
+     "place": {
+      "id": "fe133456-63a0-488b-b24e-5543890bf2c0",
+      "name": "Little John’s Farm",
+      "type-id": null,
+      "coordinates": {
+       "latitude": 51.467222,
+       "longitude": -1.011944
+      },
+      "address": "Richfield Avenue",
+      "disambiguation": "Reading Festival location",
+      "type": null,
+      "area": {
+       "sort-name": "Reading",
+       "disambiguation": "",
+       "type": "City",
+       "iso-3166-2-codes": [
+        "GB-RDG"
+       ],
+       "id": "9f11c5cc-b4b5-4589-8476-bc863930caa7",
+       "name": "Reading",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      }
+     },
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null
+    }
+   ],
+   "name": "Reading Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "ended": true,
-    "end": "2011-08-26",
-    "begin": "2011-08-26"
+    "end": "2015-08-28",
+    "begin": "2015-08-26"
    },
-   "type": "Festival",
-   "name": "Reading Festival 2011, day 1: Main Stage",
+   "id": "718a010f-791f-46f7-b492-c18ba33e8e91",
+   "time": ""
+  },
+  {
+   "name": "Post Human European Tour - Vienna",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "life-span": {
+    "ended": true,
+    "end": "2023-02-09",
+    "begin": "2023-02-09"
+   },
    "time": "",
+   "id": "71e561de-24cf-40e7-9d50-51fa6e4d3666",
+   "disambiguation": "",
+   "type": "Concert",
+   "cancelled": false,
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "coordinates": {
+       "latitude": 48.201944,
+       "longitude": 16.332778
+      },
+      "area": {
+       "sort-name": "Rudolfsheim-Fünfhaus",
+       "type": "District",
+       "disambiguation": "",
+       "id": "2d7b0f89-0f45-4474-b3bd-f77621611b32",
+       "name": "Rudolfsheim-Fünfhaus",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f"
+      },
+      "address": "Vogelweidplatz 14, 1150 Wien, Austria",
+      "disambiguation": "complex; use ONLY if no more specific venue info is available",
+      "type": "Other",
+      "id": "484326b0-8793-41c5-a4cb-861084567c73",
+      "name": "Wiener Stadthalle",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970"
+     },
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ],
    "setlist": ""
   },
   {
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
-   "name": "Rock for People 2026, Day 3: Mastercard stage",
-   "type": "Festival",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Munich",
    "life-span": {
-    "ended": true,
-    "begin": "2026-06-12",
-    "end": "2026-06-12"
-   },
-   "id": "6e347449-7c7e-4baa-a4b0-afc260e0077b"
-  },
-  {
-   "id": "718a010f-791f-46f7-b492-c18ba33e8e91",
-   "type": "Festival",
-   "life-span": {
-    "end": "2015-08-28",
-    "begin": "2015-08-26",
+    "begin": "2023-02-10",
+    "end": "2023-02-10",
     "ended": true
    },
-   "name": "Reading Festival",
    "time": "",
-   "setlist": "",
-   "disambiguation": "2015",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false
-  },
-  {
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
-   "name": "Post Human European Tour - Vienna",
-   "life-span": {
-    "ended": true,
-    "begin": "2023-02-09",
-    "end": "2023-02-09"
-   },
-   "type": "Concert",
-   "id": "71e561de-24cf-40e7-9d50-51fa6e4d3666"
-  },
-  {
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "",
-   "setlist": "",
    "id": "720faa99-13c5-43f8-8c4c-a0a023df8389",
-   "life-span": {
-    "ended": true,
-    "begin": "2023-02-10",
-    "end": "2023-02-10"
-   },
+   "cancelled": false,
    "type": "Concert",
-   "name": "Post Human European Tour - Munich"
+   "disambiguation": "",
+   "relations": [
+    {
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "place": {
+      "coordinates": {
+       "latitude": 48.194776,
+       "longitude": 11.608358
+      },
+      "address": "Lilienthalallee 29, 80939 München, Germany",
+      "type": "Club",
+      "disambiguation": "",
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "München",
+       "name": "München",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "89bbbab6-72de-43eb-81ba-e620ab207008"
+      },
+      "id": "59108404-20e0-4698-88cc-c72d96bc4af4",
+      "type-id": "d7a75895-e1a4-44e7-b76e-80a3913b13c8",
+      "name": "Zenith"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false
+    }
+   ],
+   "setlist": ""
   },
   {
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "type": "Festival stage",
+      "disambiguation": "Pukkelpop Festival Stage",
+      "address": "",
+      "area": {
+       "type": "Subdivision",
+       "disambiguation": "",
+       "sort-name": "Limburg",
+       "name": "Limburg",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "iso-3166-2-codes": [
+        "BE-VLI"
+       ],
+       "id": "0a9f19dd-9453-4b94-bc6a-6116404fa8bb"
+      },
+      "coordinates": null,
+      "name": "The Shelter",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "fc9f91d3-1e5d-43f7-91ac-33413a4d9aff"
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ],
+   "type": "Festival",
    "disambiguation": "",
    "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "name": "Pukkelpop 2011, Thursday: The Shelter",
-   "type": "Festival",
+   "time": "",
+   "id": "7296af7f-61f0-4854-8427-302bbef2e4e9",
    "life-span": {
     "ended": true,
     "end": "2011-08-18",
     "begin": "2011-08-18"
    },
-   "id": "7296af7f-61f0-4854-8427-302bbef2e4e9",
-   "setlist": "",
-   "time": ""
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Pukkelpop 2011, Thursday: The Shelter"
   },
   {
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
    "id": "7921612c-2a0d-4eab-94dc-fe77715d0b9f",
+   "time": "",
    "life-span": {
     "begin": "2022-08-26",
     "end": "2022-08-28",
     "ended": true
    },
-   "type": "Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "name": "Leeds Festival 2022",
-   "time": "",
-   "setlist": ""
-  },
-  {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "type": "Concert",
-   "life-span": {
-    "ended": true,
-    "begin": "2019-10-19",
-    "end": "2019-10-19"
-   },
-   "id": "7a22d543-91b6-44e5-b9a3-1cfd56147adf",
-   "name": "Threesome Tour: San Diego",
-   "setlist": "",
-   "time": ""
-  },
-  {
-   "setlist": "",
-   "time": "11:00",
-   "name": "When We Were Young 2022, Day 3: Black Stage",
-   "life-span": {
-    "end": "2022-10-29",
-    "begin": "2022-10-29",
-    "ended": true
-   },
-   "type": "Festival",
-   "id": "7bd561d6-06f8-4876-bea9-d645cc634507",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": ""
-  },
-  {
-   "time": "",
-   "setlist": "",
-   "id": "7dedb866-f0e9-4357-b73f-4df1c2a5d9b7",
-   "life-span": {
-    "end": "2024-06-27",
-    "begin": "2024-06-27",
-    "ended": true
-   },
-   "type": "Festival",
-   "name": "Resurrection Fest 2024, Day 2: Main Stage",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
-   "time": "",
-   "setlist": "",
-   "name": "Post Human European Tour - Madrid",
-   "id": "7f4e8ad9-165d-4b48-9823-8197939a1c1d",
-   "type": "Concert",
-   "life-span": {
-    "ended": true,
-    "end": "2023-02-18",
-    "begin": "2023-02-18"
-   },
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "11:00",
-   "setlist": "",
-   "id": "8221f879-fef9-47a6-9e35-68a70e459958",
-   "life-span": {
-    "end": "2019-06-30",
-    "begin": "2019-06-30",
-    "ended": true
-   },
-   "type": "Festival",
-   "name": "Glastonbury Festival 2019, Sunday: Other Stage"
-  },
-  {
-   "name": "Download Festival 2009, Day 1: 2nd Stage",
-   "id": "83693929-c2c8-4568-81ef-a366fe747c0d",
-   "type": "Festival",
-   "life-span": {
-    "end": "2009-06-12",
-    "begin": "2009-06-12",
-    "ended": true
-   },
-   "time": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "coordinates": {
+       "latitude": 53.870278,
+       "longitude": -1.380278
+      },
+      "area": {
+       "name": "Bramham",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "id": "4f2245d0-5fb4-4598-9d83-ae5ac80a20b7",
+       "type": "District",
+       "disambiguation": "",
+       "sort-name": "Bramham"
+      },
+      "address": "Bramham Park, Wetherby, West Yorkshire, LS23 6ND",
+      "type": "Other",
+      "disambiguation": "",
+      "id": "feb7c6a9-c377-463f-8e88-54ae8220a66c",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "name": "Bramham Park"
+     },
+     "attribute-ids": {}
+    }
+   ],
    "setlist": "",
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "type": "Festival",
    "cancelled": false
   },
   {
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": "",
    "setlist": "",
-   "time": "",
-   "name": "Outbreak Presents: Count Your Blessings | Repented",
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "address": "5500 Canyon Crest Drive, San Diego, California 92115",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "San Diego",
+       "id": "82f3a697-ba65-404d-a1ed-360147af7d10",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "San Diego"
+      },
+      "coordinates": {
+       "longitude": -117.07461,
+       "latitude": 32.773783
+      },
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "Viejas Arena at Aztec Bowl",
+      "id": "a3db058b-830e-4046-9bee-9c2f495542e3"
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
    "type": "Concert",
-   "life-span": {
-    "end": "2026-07-11",
-    "begin": "2026-07-11",
-    "ended": true
-   },
-   "id": "888fee95-d434-44b9-b730-cdf2b30e4c34"
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "11:00",
-   "setlist": "",
-   "name": "Louder Than Life 2015, Day 1: Monster Energy Stage South",
-   "id": "89afa569-b57b-4493-acb9-af77390e2c1f",
-   "life-span": {
-    "end": "2015-10-03",
-    "begin": "2015-10-03",
-    "ended": true
-   },
-   "type": "Festival"
-  },
-  {
    "disambiguation": "",
    "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "type": "Festival",
-   "life-span": {
-    "begin": "2024-06-21",
-    "end": "2024-06-21",
-    "ended": true
-   },
-   "id": "89e9eac3-f1fb-412e-898f-a9413d80399a",
-   "name": "Southside 2024, Day 2: Green Stage",
-   "setlist": "",
-   "time": ""
-  },
-  {
-   "disambiguation": "",
+   "id": "7a22d543-91b6-44e5-b9a3-1cfd56147adf",
+   "time": "",
+   "name": "Threesome Tour: San Diego",
    "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "cancelled": false,
-   "id": "9d82c95f-889d-4194-89a3-52d7aeb449ea",
-   "type": "Concert",
    "life-span": {
-    "ended": true,
-    "end": "2019-10-22",
-    "begin": "2019-10-22"
-   },
-   "name": "Threesome Tour: Kansas City",
-   "time": "",
-   "setlist": ""
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "",
-   "setlist": "",
-   "name": "Rock am Ring 2019, Saturday: Volcano Stage",
-   "id": "9e94b139-6454-4df5-ac13-b027a99292ac",
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "end": "2019-06-08",
-    "begin": "2019-06-08"
+    "end": "2019-10-19",
+    "begin": "2019-10-19",
+    "ended": true
    }
   },
   {
-   "name": "Aftershock 2022, Day 4: Jack Daniel’s Stage",
-   "type": "Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "When We Were Young 2022, Day 3: Black Stage",
    "life-span": {
-    "begin": "2022-10-09",
-    "end": "2022-10-09",
+    "begin": "2022-10-29",
+    "end": "2022-10-29",
     "ended": true
    },
-   "id": "a255c173-3a06-4adc-9ef7-99d57684cdd8",
-   "setlist": "",
-   "time": "",
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
-  },
-  {
-   "life-span": {
-    "ended": true,
-    "begin": "2026-06-24",
-    "end": "2026-06-24"
-   },
+   "time": "11:00",
+   "id": "7bd561d6-06f8-4876-bea9-d645cc634507",
    "type": "Festival",
-   "id": "a29a3f08-8cdf-45da-af9c-43f877403853",
-   "name": "Tons of Rock 2026, Wednesday: Scream Stage",
-   "setlist": "",
-   "time": "",
    "disambiguation": "",
    "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+   "setlist": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "name": "Black Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "ba170078-fb4f-49fe-9365-455e3c9194d7",
+      "type": "Festival stage",
+      "disambiguation": "When We Were Young festival stage",
+      "address": "",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Winchester",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Winchester",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a"
+      },
+      "coordinates": null
+     },
+     "attribute-ids": {}
+    }
+   ]
   },
   {
    "time": "",
-   "setlist": "",
-   "id": "a8cae4c8-3e5f-4212-a5e2-c681edca98ab",
+   "id": "7dedb866-f0e9-4357-b73f-4df1c2a5d9b7",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "ended": true,
-    "begin": "2019-10-25",
-    "end": "2019-10-25"
+    "begin": "2024-06-27",
+    "end": "2024-06-27"
    },
-   "type": "Concert",
-   "name": "Threesome Tour: San Antonio",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Resurrection Fest 2024, Day 2: Main Stage",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "area": {
+       "id": "0b127c18-fa41-4021-bf5c-6fd2e6d71b39",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Viveiro",
+       "sort-name": "Viveiro",
+       "disambiguation": "",
+       "type": "Municipality"
+      },
+      "disambiguation": "Resurrection Fest stage",
+      "type": "Festival stage",
+      "address": "",
+      "coordinates": null,
+      "name": "Main Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "8ede0ad6-c157-4df4-a477-c72ea2eb0fb6"
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
    "cancelled": false,
    "disambiguation": ""
   },
   {
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Madrid",
+       "name": "Madrid",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "9ddf829c-48ee-4457-a80d-f7370f24f2ec"
+      },
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "address": "Calle de Utebo 1, 28025",
+      "coordinates": {
+       "longitude": -3.738917,
+       "latitude": 40.386158
+      },
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "Palacio Vistalegre",
+      "id": "99cce0e8-58ff-43ea-8e07-e1cea7c11b44"
+     },
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ],
    "setlist": "",
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
+   "id": "7f4e8ad9-165d-4b48-9823-8197939a1c1d",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "life-span": {
+    "begin": "2023-02-18",
+    "end": "2023-02-18",
+    "ended": true
+   },
+   "name": "Post Human European Tour - Madrid"
+  },
+  {
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "coordinates": {
+       "latitude": 51.155,
+       "longitude": -2.586
+      },
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Pilton",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Pilton",
+       "id": "948a17f2-a303-4f53-9817-32a6fc1885dd"
+      },
+      "disambiguation": "Glastonbury Festival",
+      "type": "Venue",
+      "address": "Worthy Farm, Worthy Lane, Pilton BA4 4BY, United Kingdom",
+      "id": "4dc932f8-bda3-4ce8-92fd-e34e59f9366d",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Worthy Farm"
+     },
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false,
+   "id": "8221f879-fef9-47a6-9e35-68a70e459958",
+   "time": "11:00",
+   "name": "Glastonbury Festival 2019, Sunday: Other Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "end": "2019-06-30",
+    "begin": "2019-06-30"
+   }
+  },
+  {
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "name": "2nd Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "12da9f0e-39d7-476a-a06f-23064b4a7be3",
+      "disambiguation": "Donington Park",
+      "type": "Venue",
+      "address": "",
+      "area": {
+       "id": "dd8aeaff-b64a-4f58-a382-bf3b8d3c02ad",
+       "name": "Castle Donington",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Castle Donington",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "coordinates": null
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "life-span": {
+    "ended": true,
+    "begin": "2009-06-12",
+    "end": "2009-06-12"
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Download Festival 2009, Day 1: 2nd Stage",
+   "time": "",
+   "id": "83693929-c2c8-4568-81ef-a366fe747c0d"
+  },
+  {
+   "id": "888fee95-d434-44b9-b730-cdf2b30e4c34",
+   "time": "",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Outbreak Presents: Count Your Blessings | Repented",
+   "life-span": {
+    "ended": true,
+    "begin": "2026-07-11",
+    "end": "2026-07-11"
+   },
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "iso-3166-2-codes": [
+        "GB-MAN"
+       ],
+       "id": "852531bf-3410-401f-b432-9c3157a386b9",
+       "name": "Manchester",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Manchester",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "address": "Longbridge Rd, Trafford Park, Stretford, Manchester M17 1SN",
+      "disambiguation": "",
+      "type": "Venue",
+      "coordinates": null,
+      "name": "B.E.C. Arena",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "71a840a5-3ae5-4c31-800e-4635431d06d1"
+     },
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "cancelled": false,
+   "type": "Concert",
+   "disambiguation": ""
+  },
+  {
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Monster Energy Stage South",
+      "id": "a9fbbe6b-a6aa-4351-b004-437596b6c2ac",
+      "type": "Festival stage",
+      "disambiguation": "Louder Than Life festival stage",
+      "address": "",
+      "area": {
+       "sort-name": "Louisville",
+       "type": "City",
+       "disambiguation": "",
+       "id": "b21e4552-050d-4c0c-ac5a-031108eb0c47",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Louisville"
+      },
+      "coordinates": null
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
+   "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false,
+   "id": "89afa569-b57b-4493-acb9-af77390e2c1f",
+   "time": "11:00",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "end": "2015-10-03",
+    "begin": "2015-10-03"
+   },
+   "name": "Louder Than Life 2015, Day 1: Monster Energy Stage South"
+  },
+  {
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": false,
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "id": "971cfb7c-4ad2-4cc3-aa75-2ee4c57a385b",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Neuhausen ob Eck",
+       "sort-name": "Neuhausen ob Eck",
+       "disambiguation": "",
+       "type": "Municipality"
+      },
+      "address": "",
+      "type": "Festival stage",
+      "disambiguation": "Southside festival stage",
+      "coordinates": null,
+      "name": "Green Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "9aff5bb5-128b-4fe1-9051-0e588dfcb6e9"
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
+   "setlist": "",
+   "life-span": {
+    "ended": true,
+    "end": "2024-06-21",
+    "begin": "2024-06-21"
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Southside 2024, Day 2: Green Stage",
+   "time": "",
+   "id": "89e9eac3-f1fb-412e-898f-a9413d80399a"
+  },
+  {
+   "disambiguation": "",
+   "type": "Concert",
+   "cancelled": false,
+   "setlist": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "Arvest Bank Theatre at The Midland",
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "id": "acf5bb0a-046f-48ed-a13f-216388b9d642",
+      "name": "Midland Theatre",
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "coordinates": {
+       "longitude": -94.58346,
+       "latitude": 39.098852
+      },
+      "area": {
+       "sort-name": "Kansas City",
+       "disambiguation": "",
+       "type": "City",
+       "id": "c1fc21db-40e9-47f5-af93-f3ebe6581113",
+       "name": "Kansas City",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "type": "Concert hall / Theatre",
+      "disambiguation": "",
+      "address": "1228 Main St, Kansas City, MO 64105"
+     }
+    }
+   ],
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Threesome Tour: Kansas City",
+   "life-span": {
+    "ended": true,
+    "begin": "2019-10-22",
+    "end": "2019-10-22"
+   },
+   "id": "9d82c95f-889d-4194-89a3-52d7aeb449ea",
+   "time": ""
+  },
+  {
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "Volcano Stage",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "id": "4aaff638-5cdd-4d94-bbf2-ec1ccd1ef330",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Centerstage",
+      "coordinates": null,
+      "area": {
+       "type": "Municipality",
+       "disambiguation": "",
+       "sort-name": "Nürburg",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Nürburg",
+       "id": "6aa10c09-024d-4bbe-8478-99a66ac39d30"
+      },
+      "address": "",
+      "type": "Festival stage",
+      "disambiguation": "Rock am Ring festival stage"
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "setlist": "",
+   "life-span": {
+    "end": "2019-06-08",
+    "begin": "2019-06-08",
+    "ended": true
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Rock am Ring 2019, Saturday: Volcano Stage",
+   "id": "9e94b139-6454-4df5-ac13-b027a99292ac",
+   "time": ""
+  },
+  {
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "id": "f92911ba-21e7-4e23-91c7-8410b57bab88",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Jack Daniel’s Stage",
+      "coordinates": null,
+      "disambiguation": "Aftershock festival stage",
+      "type": "Venue",
+      "address": "",
+      "area": {
+       "id": "21879fba-fe4e-4dbc-99e8-cad9142e5618",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Sacramento",
+       "sort-name": "Sacramento",
+       "type": "City",
+       "disambiguation": ""
+      }
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
+   "name": "Aftershock 2022, Day 4: Jack Daniel’s Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "ended": true,
+    "begin": "2022-10-09",
+    "end": "2022-10-09"
+   },
+   "id": "a255c173-3a06-4adc-9ef7-99d57684cdd8",
+   "time": ""
+  },
+  {
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "area": {
+       "id": "181e1341-41cc-4e07-86c3-5403ccb01b90",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Halden",
+       "sort-name": "Halden",
+       "disambiguation": "",
+       "type": "Municipality"
+      },
+      "address": "",
+      "disambiguation": "Tons of Rock festival stage",
+      "type": "Festival stage",
+      "coordinates": null,
+      "name": "Scream Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "id": "3e1b9e11-671a-4128-b853-ca5eb9a54b56"
+     },
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
+   "id": "a29a3f08-8cdf-45da-af9c-43f877403853",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "begin": "2026-06-24",
+    "end": "2026-06-24",
+    "ended": true
+   },
+   "name": "Tons of Rock 2026, Wednesday: Scream Stage"
+  },
+  {
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Threesome Tour: San Antonio",
+   "life-span": {
+    "begin": "2019-10-25",
+    "end": "2019-10-25",
+    "ended": true
+   },
+   "time": "",
+   "id": "a8cae4c8-3e5f-4212-a5e2-c681edca98ab",
+   "disambiguation": "",
+   "type": "Concert",
+   "cancelled": false,
+   "setlist": "",
+   "relations": [
+    {
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "coordinates": {
+       "latitude": 29.461025,
+       "longitude": -98.478355
+      },
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "San Antonio",
+       "name": "San Antonio",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "a6f7157a-bfab-49e8-a22b-240ade4552ca"
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": "",
+      "id": "a5607567-074c-4433-ae72-066b65b174dc",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Sunken Garden Theater"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ]
+  },
+  {
+   "life-span": {
+    "begin": "2022-02-08",
+    "end": "2022-02-08",
+    "ended": true
+   },
+   "type-id": "d23e6bdf-1007-443a-ad2a-82f4a728b5e9",
+   "name": "Brit Awards 2022",
+   "id": "aace0a67-178b-4491-8d87-419681610459",
    "time": "",
    "type": "Award ceremony",
-   "life-span": {
-    "ended": true,
-    "begin": "2022-02-08",
-    "end": "2022-02-08"
-   },
-   "id": "aace0a67-178b-4491-8d87-419681610459",
-   "name": "Brit Awards 2022",
-   "cancelled": false,
-   "type-id": "d23e6bdf-1007-443a-ad2a-82f4a728b5e9",
-   "disambiguation": ""
-  },
-  {
    "disambiguation": "",
    "cancelled": false,
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "The O2 Arena",
+      "id": "43e166a5-a024-4cbb-9a1f-d4947b4ff489",
+      "area": {
+       "disambiguation": "",
+       "type": "Subdivision",
+       "sort-name": "Greenwich",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "name": "Greenwich",
+       "id": "4020f085-9caf-433d-b8aa-2ee86f0c7589",
+       "iso-3166-2-codes": [
+        "GB-GRE"
+       ]
+      },
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "address": "Drawdock Road, North Greenwich, London, SE10 0BB England, UK",
+      "coordinates": {
+       "longitude": 0.003133,
+       "latitude": 51.502997
+      }
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ]
+  },
+  {
+   "time": "",
+   "id": "b2ae5a87-6d70-4bf8-b3d1-a60d3104b010",
    "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "name": "Post Human European Tour - Prague",
    "life-span": {
-    "begin": "2023-02-07",
+    "ended": true,
     "end": "2023-02-07",
-    "ended": true
+    "begin": "2023-02-07"
    },
-   "type": "Concert",
-   "id": "b2ae5a87-6d70-4bf8-b3d1-a60d3104b010",
    "setlist": "",
-   "time": ""
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null,
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "place": {
+      "address": "Za elektrárnou 419/1 170 00 Prague 7-Bubeneč",
+      "type": "Indoor arena",
+      "disambiguation": "",
+      "area": {
+       "sort-name": "Praha 7",
+       "disambiguation": "",
+       "type": "Subdivision",
+       "iso-3166-2-codes": [
+        "CZ-107"
+       ],
+       "id": "25d3fa89-5b7c-4fca-99e2-a7cb0ae92151",
+       "name": "Praha 7",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+      },
+      "coordinates": {
+       "longitude": 14.433653,
+       "latitude": 50.10705
+      },
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "name": "Tipsport Arena",
+      "id": "3ba05122-9bbb-49eb-9e86-761ddbe01c38"
+     },
+     "attribute-ids": {}
+    }
+   ],
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": ""
   },
   {
-   "time": "",
+   "relations": [
+    {
+     "place": {
+      "id": "6e706a7b-dd49-4d7e-bc8e-e8ea76ae6c0c",
+      "name": "South Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "coordinates": null,
+      "address": "",
+      "type": "Festival stage",
+      "disambiguation": "Graspop Metal Meeting stage",
+      "area": {
+       "sort-name": "Dessel",
+       "type": "Municipality",
+       "disambiguation": "",
+       "id": "885315b8-e006-4bb3-99f3-533529c32839",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Dessel"
+      }
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
    "setlist": "",
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": false,
    "id": "bbdff157-e87d-4b03-a0e5-dacddd0a026b",
-   "life-span": {
-    "ended": true,
-    "begin": "2026-06-20",
-    "end": "2026-06-20"
-   },
-   "type": "Festival",
+   "time": "",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "name": "Graspop Metal Meeting 2026, Saturday: South Stage",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
-   "type": "Concert",
    "life-span": {
     "ended": true,
-    "end": "2023-02-11",
-    "begin": "2023-02-11"
+    "end": "2026-06-20",
+    "begin": "2026-06-20"
+   }
+  },
+  {
+   "life-span": {
+    "ended": true,
+    "begin": "2023-02-11",
+    "end": "2023-02-11"
    },
-   "id": "bda7779f-dbff-43a7-8adc-6dbec03d5927",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "name": "Post Human European Tour - Milan",
-   "setlist": "",
+   "id": "bda7779f-dbff-43a7-8adc-6dbec03d5927",
    "time": "",
+   "cancelled": false,
+   "type": "Concert",
    "disambiguation": "",
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
-  },
-  {
-   "time": "",
-   "setlist": "",
-   "name": "Nova Rock 2026, Sunday: Blue Stage",
-   "id": "c1e46859-6c5b-4c8a-a524-99672eadf4e5",
-   "life-span": {
-    "begin": "2026-06-14",
-    "end": "2026-06-14",
-    "ended": true
-   },
-   "type": "Festival",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
-  },
-  {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "type": "Festival",
-   "life-span": {
-    "end": "2010-08-01",
-    "begin": "2010-08-01",
-    "ended": true
-   },
-   "id": "c298a572-b63b-4e84-b8a3-514d9e0ad632",
-   "name": "Sonisphere Knebworth 2010, Day 3: Saturn Stage",
-   "setlist": "",
-   "time": ""
-  },
-  {
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "id": "cb1939c5-3c4f-4de1-a14e-ac46cee39794",
-   "life-span": {
-    "ended": true,
-    "end": "2016-08-20",
-    "begin": "2016-08-20"
-   },
-   "type": "Festival",
-   "name": "Pukkelpop 2016, Saturday: Main Stage",
-   "time": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "begin": null,
+     "attribute-values": {},
+     "target-type": "place",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "attribute-ids": {},
+     "place": {
+      "id": "d24d12c1-4ee9-4df8-b7b1-83f353686910",
+      "name": "Unipol Forum",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "coordinates": {
+       "latitude": 45.401111,
+       "longitude": 9.142222
+      },
+      "area": {
+       "id": "a8bde3ec-5b7d-4459-9384-4336545a7484",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "name": "Assago",
+       "sort-name": "Assago",
+       "type": "Municipality",
+       "disambiguation": ""
+      },
+      "disambiguation": "",
+      "type": "Indoor arena",
+      "address": "Via Giuseppe di Vittorio, 6, 20090 Assago"
+     }
+    }
+   ],
    "setlist": ""
   },
   {
-   "setlist": "",
-   "time": "",
-   "name": "Threesome Tour: Miami",
-   "type": "Concert",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
-    "begin": "2019-10-29",
-    "end": "2019-10-29",
-    "ended": true
+    "ended": true,
+    "begin": "2026-06-14",
+    "end": "2026-06-14"
    },
-   "id": "cba3d38e-0b86-450c-9e46-dd3c0fa97381",
+   "name": "Nova Rock 2026, Sunday: Blue Stage",
+   "time": "",
+   "id": "c1e46859-6c5b-4c8a-a524-99672eadf4e5",
+   "disambiguation": "",
+   "type": "Festival",
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": ""
+   "setlist": "",
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null,
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "name": "Blue Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "c33eeb20-2d98-4941-b27d-39cc7b7bf362",
+      "area": {
+       "sort-name": "Nickelsdorf",
+       "disambiguation": "",
+       "type": "City",
+       "id": "af654270-5682-4874-bf0e-646cce7496cb",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Nickelsdorf"
+      },
+      "address": "",
+      "type": "Venue",
+      "disambiguation": "",
+      "coordinates": null
+     },
+     "attribute-ids": {}
+    }
+   ]
   },
   {
-   "name": "Download Festival 2011, Day 1: Second Stage",
-   "id": "d37b0b45-05d0-4cc7-9bcb-24c5911ffe69",
+   "setlist": "",
+   "relations": [
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "name": "Saturn Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "9879aa76-c57b-4fdf-bade-6282d178ddf8",
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "",
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Knebworth",
+       "name": "Knebworth",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "5553c4a5-cc3e-4008-992b-1a14a4d578e5"
+      },
+      "coordinates": null
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
+   "disambiguation": "",
    "type": "Festival",
+   "cancelled": false,
+   "time": "",
+   "id": "c298a572-b63b-4e84-b8a3-514d9e0ad632",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "begin": "2010-08-01",
+    "end": "2010-08-01",
+    "ended": true
+   },
+   "name": "Sonisphere Knebworth 2010, Day 3: Saturn Stage"
+  },
+  {
+   "time": "",
+   "id": "cb1939c5-3c4f-4de1-a14e-ac46cee39794",
+   "name": "Pukkelpop 2016, Saturday: Main Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "begin": "2016-08-20",
+    "end": "2016-08-20",
+    "ended": true
+   },
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "id": "a0b278cf-aadb-42d1-9eb9-10a1d068f2da",
+      "name": "Main Stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "coordinates": null,
+      "disambiguation": "Pukkelpop festival stage",
+      "type": "Festival stage",
+      "address": "",
+      "area": {
+       "name": "Limburg",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "id": "0a9f19dd-9453-4b94-bc6a-6116404fa8bb",
+       "iso-3166-2-codes": [
+        "BE-VLI"
+       ],
+       "type": "Subdivision",
+       "disambiguation": "",
+       "sort-name": "Limburg"
+      }
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
+   "setlist": "",
+   "disambiguation": "",
+   "type": "Festival",
+   "cancelled": false
+  },
+  {
+   "name": "Threesome Tour: Miami",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "life-span": {
+    "ended": true,
+    "begin": "2019-10-29",
+    "end": "2019-10-29"
+   },
+   "time": "",
+   "id": "cba3d38e-0b86-450c-9e46-dd3c0fa97381",
+   "type": "Concert",
+   "disambiguation": "",
+   "cancelled": false,
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "name": "The Fillmore Miami Beach",
+      "id": "addf8296-3420-4e8f-8007-76364e7e5b53",
+      "type": "Concert hall / Theatre",
+      "disambiguation": "",
+      "address": "1700 Washington Ave, Miami Beach, FL 33139",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Miami Beach",
+       "name": "Miami Beach",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "26b70c12-9676-41b4-a7e7-bc3d4dd80f65"
+      },
+      "coordinates": {
+       "longitude": -80.135273,
+       "latitude": 25.792922
+      }
+     }
+    }
+   ],
+   "setlist": ""
+  },
+  {
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "relations": [
+    {
+     "place": {
+      "id": "a0b3c963-0358-44f2-a235-0bf9d1085d4d",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Second Stage",
+      "coordinates": {
+       "longitude": -1.379556,
+       "latitude": 52.829806
+      },
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "Castle Donington, Derby DE74 2RP",
+      "area": {
+       "sort-name": "Castle Donington",
+       "disambiguation": "",
+       "type": "City",
+       "id": "dd8aeaff-b64a-4f58-a382-bf3b8d3c02ad",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Castle Donington"
+      }
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
+   "setlist": "",
    "life-span": {
     "end": "2011-06-10",
     "begin": "2011-06-10",
     "ended": true
    },
-   "time": "",
-   "setlist": "",
-   "disambiguation": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false
+   "name": "Download Festival 2011, Day 1: Second Stage",
+   "time": "",
+   "id": "d37b0b45-05d0-4cc7-9bcb-24c5911ffe69"
   },
   {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "life-span": {
-    "ended": true,
-    "begin": "2019-10-10",
-    "end": "2019-10-10"
-   },
+   "setlist": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "Comerica Theatre",
+     "type": "held at",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "name": "Arizona Financial Theatre",
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "id": "fc287093-445b-4a16-8d8c-6563bcc8ad3f",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Phoenix",
+       "name": "Phoenix",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "7f1c8f3f-69a9-454a-8633-c3d3a628858b"
+      },
+      "disambiguation": "",
+      "type": "Concert hall / Theatre",
+      "address": "400 W Washington Street, Phoenix, AZ 85003",
+      "coordinates": {
+       "longitude": -112.079564,
+       "latitude": 33.448775
+      }
+     },
+     "attribute-ids": {}
+    }
+   ],
    "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
    "id": "d9440fca-31fa-4868-8d16-1fc70f33d1a4",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "name": "Threesome Tour: Phoenix",
-   "setlist": "",
-   "time": ""
+   "life-span": {
+    "begin": "2019-10-10",
+    "end": "2019-10-10",
+    "ended": true
+   }
   },
   {
-   "life-span": {
-    "ended": true,
-    "begin": "2014-06-26",
-    "end": "2014-06-26"
-   },
-   "type": "Festival",
-   "id": "dae78d45-b71f-4ef1-ab53-5b6937501811",
    "name": "Bråvalla Festival 2014, Day 1",
-   "setlist": "",
-   "time": "",
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
-  },
-  {
-   "name": "Glastonbury Festival 2016, Day 1: Other Stage",
-   "life-span": {
-    "end": "2016-06-24",
-    "begin": "2016-06-24",
-    "ended": true
-   },
-   "type": "Festival",
-   "id": "e0a22016-6c06-4150-b1a9-ab046f4b4b0a",
-   "setlist": "",
-   "time": "11:50",
-   "disambiguation": "Friday",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
-  },
-  {
-   "disambiguation": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "name": "Rock im Park 2027",
-   "id": "e213a128-ff99-4559-8054-e7a89d189538",
    "life-span": {
-    "end": "2027-06-06",
-    "begin": "2027-06-04",
+    "end": "2014-06-26",
+    "begin": "2014-06-26",
     "ended": true
    },
-   "type": "Festival",
    "time": "",
+   "id": "dae78d45-b71f-4ef1-ab53-5b6937501811",
+   "cancelled": false,
+   "type": "Festival",
+   "disambiguation": "",
+   "relations": [
+    {
+     "place": {
+      "area": {
+       "name": "Norrköping",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "a5664b00-4668-4c67-97ea-c2985248385e",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Norrköping"
+      },
+      "address": "",
+      "type": "Other",
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 58.6,
+       "longitude": 16.116667
+      },
+      "name": "Bråvalla flygflottilj",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "id": "464e32c8-21ca-495b-a62c-8b645e56f084"
+     },
+     "attribute-ids": {},
+     "attributes": [],
+     "target-type": "place",
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward"
+    }
+   ],
    "setlist": ""
   },
   {
+   "time": "11:50",
+   "id": "e0a22016-6c06-4150-b1a9-ab046f4b4b0a",
+   "life-span": {
+    "begin": "2016-06-24",
+    "end": "2016-06-24",
+    "ended": true
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Glastonbury Festival 2016, Day 1: Other Stage",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "area": {
+       "name": "Pilton",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "948a17f2-a303-4f53-9817-32a6fc1885dd",
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Pilton"
+      },
+      "type": "Venue",
+      "disambiguation": "Glastonbury Festival",
+      "address": "Worthy Farm, Worthy Lane, Pilton BA4 4BY, United Kingdom",
+      "coordinates": {
+       "latitude": 51.155,
+       "longitude": -2.586
+      },
+      "name": "Worthy Farm",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "4dc932f8-bda3-4ce8-92fd-e34e59f9366d"
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ],
    "setlist": "",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "Friday"
+  },
+  {
+   "id": "e213a128-ff99-4559-8054-e7a89d189538",
+   "time": "",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Rock im Park 2027",
+   "life-span": {
+    "begin": "2027-06-04",
+    "end": "2027-06-06",
+    "ended": true
+   },
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "target-credit": "",
+     "type": "held at",
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "id": "4ae64bbf-1181-4e70-ab3e-5399a20b483c",
+      "name": "Zeppelinfeld",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "coordinates": {
+       "latitude": 49.433593,
+       "longitude": 11.112212
+      },
+      "area": {
+       "id": "9b9dd8cc-0ed0-4b29-8b50-90c1a61e16ae",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Nürnberg",
+       "sort-name": "Nürnberg",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "disambiguation": "",
+      "type": "Venue",
+      "address": "Bayernstraße 110, 90478 Nürnberg, Germany"
+     }
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false
+  },
+  {
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "id": "1ad553ee-dcf4-4c3a-977f-e36ffe97f56e",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Palladium",
+      "coordinates": {
+       "longitude": 7.01698,
+       "latitude": 50.96934
+      },
+      "area": {
+       "name": "Köln",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "b8a2776a-eedf-48ea-a6f3-1a9070f0b823",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Köln"
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": "Schanzenstrasse 40, 51063 Köln"
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
+   "setlist": "",
+   "type": "Concert",
+   "cancelled": false,
+   "disambiguation": "",
+   "id": "e38aa9c1-5442-4f5a-9327-9cf9a9403681",
    "time": "",
    "name": "Bring Me The Horizon",
-   "type": "Concert",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
     "begin": "2025-06-04",
     "end": "2025-06-04",
     "ended": true
-   },
-   "id": "e38aa9c1-5442-4f5a-9327-9cf9a9403681",
-   "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": ""
+   }
   },
   {
-   "disambiguation": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "name": "Pukkelpop 2014, Saturday: The Shelter",
+   "setlist": "",
+   "relations": [
+    {
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "The Shelter",
+      "id": "fc9f91d3-1e5d-43f7-91ac-33413a4d9aff",
+      "area": {
+       "name": "Limburg",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "id": "0a9f19dd-9453-4b94-bc6a-6116404fa8bb",
+       "iso-3166-2-codes": [
+        "BE-VLI"
+       ],
+       "type": "Subdivision",
+       "disambiguation": "",
+       "sort-name": "Limburg"
+      },
+      "type": "Festival stage",
+      "disambiguation": "Pukkelpop Festival Stage",
+      "address": "",
+      "coordinates": null
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": []
+    }
+   ],
    "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "time": "",
+   "id": "e3ef9852-1ab2-4b9f-ace7-048b8f29860e",
+   "name": "Pukkelpop 2014, Saturday: The Shelter",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
+    "ended": true,
     "end": "2014-08-16",
-    "begin": "2014-08-16",
+    "begin": "2014-08-16"
+   }
+  },
+  {
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "name": "Max‐Schmeling‐Halle",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "id": "4ad54377-59d1-460e-8eba-5ba62639da62",
+      "disambiguation": "",
+      "type": "Indoor arena",
+      "address": "Falkplatz 1, 10437 Berlin, Germany",
+      "area": {
+       "disambiguation": "",
+       "type": "District",
+       "sort-name": "Prenzlauer Berg",
+       "name": "Prenzlauer Berg",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "id": "b6051793-7b9d-4f99-843f-405eb45ec273"
+      },
+      "coordinates": {
+       "latitude": 52.544722,
+       "longitude": 13.404167
+      }
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ],
+   "setlist": "",
+   "cancelled": false,
+   "type": "Concert",
+   "disambiguation": "",
+   "time": "",
+   "id": "e41c0941-d108-4699-8f08-b70628963c65",
+   "life-span": {
+    "end": "2023-02-03",
+    "begin": "2023-02-03",
     "ended": true
    },
-   "id": "e3ef9852-1ab2-4b9f-ace7-048b8f29860e",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Berlin"
+  },
+  {
+   "type": "Festival",
+   "disambiguation": "",
+   "cancelled": false,
    "setlist": "",
+   "relations": [
+    {
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "attribute-ids": {},
+     "place": {
+      "disambiguation": "Graspop Metal Meeting stage",
+      "type": "Venue",
+      "address": "",
+      "area": {
+       "type": "Municipality",
+       "disambiguation": "",
+       "sort-name": "Dessel",
+       "name": "Dessel",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "id": "885315b8-e006-4bb3-99f3-533529c32839"
+      },
+      "coordinates": null,
+      "name": "Marquee II",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "88d8335b-0c8a-4786-a0fe-01e887627dbb"
+     }
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Graspop Metal Meeting 2008, Day 2: Marquee II",
+   "life-span": {
+    "ended": true,
+    "begin": "2008-06-28",
+    "end": "2008-06-28"
+   },
+   "id": "e5db9f7d-f781-4214-b90b-3ebf73465f08",
    "time": ""
   },
   {
    "setlist": "",
-   "time": "",
-   "life-span": {
-    "begin": "2023-02-03",
-    "end": "2023-02-03",
-    "ended": true
-   },
-   "type": "Concert",
-   "id": "e41c0941-d108-4699-8f08-b70628963c65",
-   "name": "Post Human European Tour - Berlin",
+   "relations": [],
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "disambiguation": ""
-  },
-  {
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "setlist": "",
-   "time": "",
-   "name": "Graspop Metal Meeting 2008, Day 2: Marquee II",
-   "life-span": {
-    "ended": true,
-    "end": "2008-06-28",
-    "begin": "2008-06-28"
-   },
    "type": "Festival",
-   "id": "e5db9f7d-f781-4214-b90b-3ebf73465f08"
-  },
-  {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
    "disambiguation": "",
-   "time": "",
-   "setlist": "",
-   "name": "Rock am Ring 2013",
    "id": "e6759640-57b9-411d-b58c-6397db146c51",
+   "time": "",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Rock am Ring 2013",
    "life-span": {
     "ended": true,
     "end": "2013-06-09",
     "begin": "2013-06-07"
-   },
-   "type": "Festival"
-  },
-  {
-   "time": "",
-   "setlist": "",
-   "name": "Download Festival 2014, Day 2: The Stephen Sutton Main Stage",
-   "id": "e77e33d3-6ca8-4330-ba70-c43b973617c6",
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "end": "2014-06-14",
-    "begin": "2014-06-14"
-   },
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
+   }
   },
   {
    "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "type": "Festival",
    "cancelled": false,
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "address": "Donington Park, Castle Donington, Derby DE74 2RP, United Kingdom",
+      "type": "Venue",
+      "disambiguation": "Donington Park",
+      "area": {
+       "id": "dd8aeaff-b64a-4f58-a382-bf3b8d3c02ad",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Castle Donington",
+       "sort-name": "Castle Donington",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "coordinates": {
+       "longitude": -1.379556,
+       "latitude": 52.829806
+      },
+      "name": "Main Stage",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "97ccbab5-dee3-4fe4-91ab-b8e81475be2f"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
+   "setlist": "",
+   "name": "Download Festival 2014, Day 2: The Stephen Sutton Main Stage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2014-06-14",
+    "begin": "2014-06-14",
+    "ended": true
+   },
+   "time": "",
+   "id": "e77e33d3-6ca8-4330-ba70-c43b973617c6"
+  },
+  {
+   "time": "",
    "id": "ed6861a4-71fd-4beb-a74d-a42fd6b6706e",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Southside 2014, Day 3, Red Stage",
    "life-span": {
     "ended": true,
     "begin": "2014-06-22",
     "end": "2014-06-22"
    },
+   "setlist": "",
+   "relations": [],
    "type": "Festival",
-   "name": "Southside 2014, Day 3, Red Stage",
-   "time": "",
-   "setlist": ""
+   "disambiguation": "",
+   "cancelled": false
   },
   {
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-values": {},
+     "begin": null,
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "place": {
+      "address": "11 avenue Raymond-Badiou, 31300 Toulouse",
+      "disambiguation": "",
+      "type": "Venue",
+      "area": {
+       "name": "Toulouse",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "51c17b5f-e106-4da6-b67a-ec7c371c0f9e",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Toulouse"
+      },
+      "coordinates": {
+       "latitude": 43.598307,
+       "longitude": 1.409222
+      },
+      "name": "Zénith de Toulouse",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "id": "3de8c108-7e14-4b92-a8d0-9a4e7d5bde86"
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place"
+    }
+   ],
    "disambiguation": "",
+   "type": "Concert",
    "cancelled": false,
+   "id": "edb2156a-a77e-4249-aec5-2c6170f6ca95",
+   "time": "",
    "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "name": "Post Human European Tour - Toulouse",
    "life-span": {
     "begin": "2023-02-13",
     "end": "2023-02-13",
     "ended": true
-   },
-   "type": "Concert",
-   "id": "edb2156a-a77e-4249-aec5-2c6170f6ca95",
-   "setlist": "",
-   "time": ""
+   }
   },
   {
+   "relations": [],
+   "setlist": "",
    "disambiguation": "",
+   "type": "Festival",
    "cancelled": false,
+   "id": "ee09e48b-8d6e-40de-ac5b-f5fbf190519f",
+   "time": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "name": "Metaltown 2009",
    "life-span": {
     "ended": true,
     "begin": "2009-06-26",
     "end": "2009-06-27"
    },
-   "type": "Festival",
-   "id": "ee09e48b-8d6e-40de-ac5b-f5fbf190519f",
-   "setlist": "",
-   "time": ""
+   "name": "Metaltown 2009"
   },
   {
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
    "time": "12:00",
-   "setlist": "",
-   "name": "Sonisphere Switzerland 2011, Day 2: Bohemia Stage",
    "id": "f0061043-6c65-4219-bb2d-4e201bdd781f",
-   "type": "Festival",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "ended": true,
-    "begin": "2011-06-24",
-    "end": "2011-06-24"
-   }
-  },
-  {
-   "setlist": "",
-   "time": "",
-   "name": "Post Human European Tour - Frankfurt",
-   "life-span": {
-    "ended": true,
-    "end": "2023-02-04",
-    "begin": "2023-02-04"
+    "end": "2011-06-24",
+    "begin": "2011-06-24"
    },
-   "type": "Concert",
-   "id": "f0d52598-7cd6-4b05-a6b2-510059a3860c",
+   "name": "Sonisphere Switzerland 2011, Day 2: Bohemia Stage",
+   "setlist": "",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "place": {
+      "coordinates": null,
+      "area": {
+       "id": "264779d6-59a8-4fb6-8c43-5f39ce67ccd1",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Basel",
+       "sort-name": "Basel",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "disambiguation": "Sonisphere Switzerland stage",
+      "type": "Venue",
+      "address": "",
+      "id": "e20dffc5-d7f5-4c00-b287-a432a5c7ef1a",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Bohemia Stage"
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-type": "place",
+     "attributes": [],
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": "",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
    "cancelled": false,
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "type": "Festival",
    "disambiguation": ""
   },
   {
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "type": "Concert",
    "disambiguation": "",
+   "cancelled": false,
    "setlist": "",
-   "time": "",
-   "type": "Festival",
+   "relations": [
+    {
+     "source-credit": "",
+     "end": null,
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "name": "Festhalle Frankfurt",
+      "id": "e221fa55-4ea0-4371-b639-fb31fcbaca51",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Frankfurt am Main",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Frankfurt am Main",
+       "id": "16560d3e-358b-4869-8a6d-727db2ee7b69"
+      },
+      "type": "Venue",
+      "disambiguation": "",
+      "address": "Ludwig-Erhard-Anlage 1, 60327 Frankfurt, Germany",
+      "coordinates": {
+       "longitude": 8.650833,
+       "latitude": 50.111667
+      }
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at"
+    }
+   ],
    "life-span": {
-    "end": "2022-08-21",
-    "begin": "2022-08-21",
+    "begin": "2023-02-04",
+    "end": "2023-02-04",
     "ended": true
    },
-   "id": "f5e08701-68b3-4c55-89b5-ccf5452497a0",
-   "name": "Pukkelpop 2022, Sunday: Main Stage"
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "name": "Post Human European Tour - Frankfurt",
+   "time": "",
+   "id": "f0d52598-7cd6-4b05-a6b2-510059a3860c"
   },
   {
+   "id": "f5e08701-68b3-4c55-89b5-ccf5452497a0",
+   "time": "",
+   "name": "Pukkelpop 2022, Sunday: Main Stage",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "11:00",
-   "setlist": "",
-   "id": "fa88106b-2a6a-4084-8e74-8357e9d564b1",
-   "type": "Festival",
    "life-span": {
     "ended": true,
+    "begin": "2022-08-21",
+    "end": "2022-08-21"
+   },
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "coordinates": null,
+      "area": {
+       "iso-3166-2-codes": [
+        "BE-VLI"
+       ],
+       "id": "0a9f19dd-9453-4b94-bc6a-6116404fa8bb",
+       "name": "Limburg",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa",
+       "sort-name": "Limburg",
+       "type": "Subdivision",
+       "disambiguation": ""
+      },
+      "address": "",
+      "disambiguation": "Pukkelpop festival stage",
+      "type": "Festival stage",
+      "id": "a0b278cf-aadb-42d1-9eb9-10a1d068f2da",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "name": "Main Stage"
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "begin": null,
+     "attribute-values": {}
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": ""
+  },
+  {
+   "relations": [
+    {
+     "place": {
+      "coordinates": {
+       "latitude": 36.1426,
+       "longitude": -115.1586
+      },
+      "area": {
+       "name": "Winchester",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "b3559b35-0899-4868-ac76-3eb57c1d7c7a",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Winchester"
+      },
+      "address": "311 W Sahara Ave, Las Vegas, NV 89101",
+      "type": "Venue",
+      "disambiguation": "",
+      "id": "8cbecc80-7b2c-4254-b420-9a873bd593cc",
+      "name": "Las Vegas Festival Grounds",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db"
+     },
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "attribute-values": {},
+     "begin": null,
+     "target-credit": "",
+     "type": "held at",
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532"
+    }
+   ],
+   "setlist": "",
+   "type": "Festival",
+   "cancelled": false,
+   "disambiguation": "",
+   "id": "fa88106b-2a6a-4084-8e74-8357e9d564b1",
+   "time": "11:00",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2022-10-29",
     "begin": "2022-10-29",
-    "end": "2022-10-29"
+    "ended": true
    },
    "name": "When We Were Young 2022, Day 3"
   },
   {
-   "time": "",
-   "setlist": "",
-   "id": "fdeabeaf-a347-47e0-bf1f-52c508d0fbad",
+   "cancelled": false,
    "type": "Festival",
-   "life-span": {
-    "end": "2019-07-20",
-    "begin": "2019-07-20",
-    "ended": true
-   },
+   "disambiguation": "",
+   "relations": [
+    {
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "name": "Bánffy Castle",
+      "type-id": null,
+      "id": "bf1bbeb5-f9b3-4e47-a287-59d31a9ea142",
+      "area": {
+       "type": "City",
+       "disambiguation": "",
+       "sort-name": "Bonțida",
+       "name": "Bonțida",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "de175883-cc56-4260-921e-9ec19b1645f5"
+      },
+      "address": "",
+      "disambiguation": "",
+      "type": null,
+      "coordinates": {
+       "longitude": 23.81,
+       "latitude": 46.91
+      }
+     },
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "type": "held at",
+     "target-credit": "",
+     "attribute-values": {},
+     "begin": null
+    }
+   ],
+   "setlist": "",
    "name": "Electric Castle 2019, day 4",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "disambiguation": ""
+   "life-span": {
+    "ended": true,
+    "begin": "2019-07-20",
+    "end": "2019-07-20"
+   },
+   "time": "",
+   "id": "fdeabeaf-a347-47e0-bf1f-52c508d0fbad"
   },
   {
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "cancelled": false,
-   "disambiguation": "",
-   "time": "",
-   "setlist": "",
    "name": "Post Human European Tour - Hamburg",
-   "id": "feaf8d99-dcab-43bc-b729-783310778eb7",
-   "type": "Concert",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
    "life-span": {
     "ended": true,
     "begin": "2023-02-25",
     "end": "2023-02-25"
-   }
-  },
-  {
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   },
+   "id": "feaf8d99-dcab-43bc-b729-783310778eb7",
+   "time": "",
+   "type": "Concert",
    "cancelled": false,
    "disambiguation": "",
-   "time": "",
+   "relations": [
+    {
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-type": "place",
+     "place": {
+      "coordinates": {
+       "latitude": 53.589167,
+       "longitude": 9.899167
+      },
+      "address": "Sylvesterallee 10, 22525 Hamburg",
+      "disambiguation": "",
+      "type": "Indoor arena",
+      "area": {
+       "id": "c98e2e22-0c51-4188-86b8-32af5d0bbc6e",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "name": "Altona",
+       "sort-name": "Altona",
+       "disambiguation": "",
+       "type": "District"
+      },
+      "id": "04b7787d-db6c-4a29-af2f-ec3a89d961c4",
+      "name": "Barclays Arena",
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024"
+     },
+     "attribute-ids": {},
+     "direction": "forward",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "begin": null,
+     "attribute-values": {},
+     "type": "held at",
+     "target-credit": ""
+    }
+   ],
+   "setlist": ""
+  },
+  {
+   "relations": [
+    {
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "direction": "forward",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "begin": null,
+     "attributes": [],
+     "target-type": "place",
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "type-id": "e3e38e27-d866-4877-920d-916a124e7111",
+      "name": "WaMu Theater",
+      "id": "11e1a430-b681-46f3-9f94-c36f0f80e97d",
+      "area": {
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Seattle",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Seattle",
+       "id": "10adc6b5-63bf-4b4e-993e-ed83b05c22fc"
+      },
+      "address": "800 Occidental Ave S, Seattle, WA 98134",
+      "type": "Concert hall / Theatre",
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 47.593307,
+       "longitude": -122.332165
+      }
+     },
+     "attribute-ids": {}
+    }
+   ],
    "setlist": "",
-   "id": "ff31ffa2-f03e-4079-83cb-55ed1b292844",
-   "life-span": {
-    "ended": true,
-    "end": "2019-10-16",
-    "begin": "2019-10-16"
-   },
+   "cancelled": false,
    "type": "Concert",
+   "disambiguation": "",
+   "id": "ff31ffa2-f03e-4079-83cb-55ed1b292844",
+   "time": "",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "life-span": {
+    "end": "2019-10-16",
+    "begin": "2019-10-16",
+    "ended": true
+   },
    "name": "Threesome Tour: Seattle"
   }
- ]
+ ],
+ "event-offset": 0,
+ "event-count": 90
 }

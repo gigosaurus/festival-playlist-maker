@@ -4,6 +4,7 @@ import { openDatabase } from "../../src/database.ts";
 import { setlistFmLimitWait, withServiceRules } from "../../src/http-client.ts";
 import { createMusicBrainz, musicbrainzAlbumsUrl, musicbrainzEventsUrl } from "../../src/musicbrainz.ts";
 import {
+  atFestival,
   createPredictedSongQueue,
   createSongPrediction,
   findPredictedSongs,
@@ -122,6 +123,8 @@ test("setlist.fm gives the shows of an artist, with the tape songs marked", asyn
   assert.deepEqual(first!.songs[0], { name: "Pray for Plagues", tape: false, cover: false });
   assert.deepEqual(first!.songs.find((song) => song.name === "Memorial"), { name: "Memorial", tape: true, cover: false });
   assert.equal(first!.venueId, "3bd634d0");
+  // Sloss Furnaces is in Birmingham, Alabama. setlist.fm gives the coordinates of the city.
+  assert.deepEqual(first!.city, { latitude: 33.5206608, longitude: -86.80249 });
   assert.equal(first!.tour, "Count Your Blessings | Repented");
 });
 
@@ -421,6 +424,25 @@ test("MusicBrainz gives the days of the festival events of an artist", async (t)
   assert.ok(result.festivals.some(({ begin, end }) => begin === "2026-06-18" && end === "2026-06-18"), "Hellfest 2026, Thursday");
   assert.ok(result.festivals.some(({ begin, end }) => begin === "2027-06-04" && end === "2027-06-06"), "Rock am Ring 2027");
   assert.ok(!result.festivals.some(({ begin }) => begin === "2026-07-10"));
+});
+
+test("MusicBrainz gives the place of a festival event when the place has coordinates", async (t) => {
+  const { musicBrainz } = setUp(t);
+
+  const result = await musicBrainz.festivalDays(bringMeTheHorizon.musicbrainzId);
+
+  assert.equal(result.outcome, "found");
+  if (result.outcome !== "found") return;
+  // Rock am Ring 2027 (at the Nürburgring) and Rock im Park 2027 (in Nürnberg) are on the same days.
+  const places = result.festivals.filter(({ begin, end }) => begin === "2027-06-04" && end === "2027-06-06").map(({ place }) => place);
+  assert.deepEqual(places.sort((a, b) => (a?.latitude ?? 0) - (b?.latitude ?? 0)), [
+    { latitude: 49.433593, longitude: 11.112212 },
+    { latitude: 50.33556, longitude: 6.9475 },
+  ]);
+  // "Mainstage 1" at Hellfest 2026 is a place without coordinates.
+  assert.equal(result.festivals.find(({ begin }) => begin === "2026-06-18")?.place, undefined);
+  // Day 1 of the Sick New World sideshows has 3 places in different locations, so it has no place.
+  assert.equal(result.festivals.find(({ begin }) => begin === "2024-04-25")?.place, undefined);
 });
 
 test("a MusicBrainz failure stops the calculation with its cause", async (t) => {
@@ -982,6 +1004,52 @@ test("the recorded shows of Rage Against the Machine: no shows in 3 years, so th
   // The cover "The Ghost of Tom Joad" is the 11th song, so it is not in the top 10 songs and gets no search.
   assert.equal(sent(trackSearches).length, 10);
   assert.ok(!sent(trackSearches).some(({ url }) => url === spotifyTrackSearchUrl(songQuery("The Ghost of Tom Joad", "Rage Against The Machine"))));
+});
+
+// The shows of Rage Against the Machine in July 2022, in the days of "RBC Bluesfest 2022, RBC Stage"
+// (7 to 17 July 2022, at LeBreton Flats Park in Ottawa) on MusicBrainz (#38).
+const bluesfestDays = [
+  { venueId: "23d63cf7", date: "2022-07-09", venue: "Alpine Valley Music Theatre, East Troy", festivalSet: false },
+  { venueId: "63d0f2d3", date: "2022-07-11", venue: "United Center, Chicago", festivalSet: false },
+  { venueId: "63d0f2d3", date: "2022-07-12", venue: "United Center, Chicago", festivalSet: false },
+  { venueId: "53d2dfe5", date: "2022-07-15", venue: "LeBreton Flats Park, Ottawa", festivalSet: true },
+  // Festival d'été de Québec. setlist.fm has only 3 artists at the venue on the date.
+  { venueId: "63d5662b", date: "2022-07-16", venue: "Plaines d'Abraham, Québec", festivalSet: false },
+];
+
+test("a MusicBrainz festival of several days makes a show a festival set only at the place of the festival", async (t) => {
+  const { prediction, database, sent } = setUp(t);
+
+  await prediction.predict(rageAgainstTheMachine.musicbrainzId);
+
+  for (const { venueId, date, venue, festivalSet } of bluesfestDays) {
+    assert.equal(findVenueDate(database, venueId, new Date(`${date}T00:00:00Z`))?.festivalSet, festivalSet, `${date}, ${venue}`);
+  }
+  // The show at Bluesfest needs no setlist.fm search. The other shows get one.
+  const searches = new Set(sent(setlistRequests).map(({ url }) => url));
+  for (const { venueId, date, festivalSet } of bluesfestDays) {
+    assert.equal(searches.has(setlistFmVenueSetlistsUrl(venueId, new Date(`${date}T00:00:00Z`))), !festivalSet, date);
+  }
+});
+
+test("without coordinates, only a MusicBrainz festival of 1 day makes a show on its date a festival set", () => {
+  const ottawa = { latitude: 45.42, longitude: -75.69 };
+  const chicago = { latitude: 41.85, longitude: -87.65 };
+  const july = (day: number) => new Date(`2022-07-${String(day).padStart(2, "0")}T00:00:00Z`);
+  const severalDays = { begin: "2022-07-07", end: "2022-07-17" };
+  const oneDay = { begin: "2022-07-11", end: "2022-07-11" };
+
+  assert.equal(atFestival({ date: july(15), city: ottawa }, [{ ...severalDays, place: ottawa }], settings), true, "near the place");
+  assert.equal(atFestival({ date: july(11), city: chicago }, [{ ...severalDays, place: ottawa }], settings), false, "far from the place");
+  assert.equal(atFestival({ date: july(18), city: ottawa }, [{ ...severalDays, place: ottawa }], settings), false, "after the festival");
+  assert.equal(atFestival({ date: july(11), city: chicago }, [severalDays], settings), false, "several days, no place");
+  assert.equal(atFestival({ date: july(11) }, [{ ...severalDays, place: ottawa }], settings), false, "several days, no city");
+  assert.equal(atFestival({ date: july(11), city: chicago }, [oneDay], settings), true, "1 day, no place");
+  assert.equal(atFestival({ date: july(11), city: chicago }, [{ ...oneDay, place: ottawa }], settings), false, "1 day, far from the place");
+  // Bramham Park (Leeds Festival) is approximately 14 km from the centre of Leeds.
+  const leeds = { latitude: 53.7965, longitude: -1.5478 };
+  const bramhamPark = { latitude: 53.870278, longitude: -1.380278 };
+  assert.equal(atFestival({ date: july(11), city: leeds }, [{ ...oneDay, place: bramhamPark }], settings), true, "a festival site outside the city");
 });
 
 test("the store keeps the look-back period, and a result from a longer period has the long look-back mark", async (t) => {

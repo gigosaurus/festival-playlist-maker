@@ -1,4 +1,5 @@
 import { RequestLimitError, setlistFmOrigin, type HttpClient } from "./http-client.ts";
+import type { Coordinates } from "./musicbrainz.ts";
 
 // The setlist.fm API requests (ADR-0002). The application uses the setlists only
 // for a calculation and does not store them, because the setlist.fm terms do not
@@ -12,6 +13,9 @@ export interface Show {
   songs: { name: string; tape: boolean; cover: boolean }[];
   // The setlist.fm venue ID. A setlist without a venue ID has none.
   venueId?: string;
+  // The coordinates of the city of the venue (#38). setlist.fm does not give the
+  // coordinates of the venue. A setlist without city coordinates has none.
+  city?: Coordinates;
   // The name of the tour on setlist.fm. A show that is not in a tour has none.
   tour?: string;
 }
@@ -134,11 +138,12 @@ function readArtistAddress(value: unknown): string | undefined {
   }
 }
 
-// A setlist: { "eventDate": "11-10-2026", "venue": { "id": "3bd634d0" }, "tour": { "name": "…" },
+// A setlist: { "eventDate": "11-10-2026", "venue": { "id": "3bd634d0", "city": { "coords": { "lat": 45.4, "long": -75.7 } } },
+// "tour": { "name": "…" },
 // "sets": { "set": [{ "song": [{ "name": "…", "tape": true, "cover": { "name": "…" } }] }] } }.
 function readShow(value: unknown): Show | undefined {
   if (typeof value !== "object" || value === null) return undefined;
-  const { eventDate, sets, venue, tour } = value as { eventDate?: unknown; sets?: { set?: unknown }; venue?: { id?: unknown }; tour?: { name?: unknown } };
+  const { eventDate, sets, venue, tour } = value as { eventDate?: unknown; sets?: { set?: unknown }; venue?: { id?: unknown; city?: { coords?: { lat?: unknown; long?: unknown } } }; tour?: { name?: unknown } };
   const date = typeof eventDate === "string" ? /^(\d{2})-(\d{2})-(\d{4})$/.exec(eventDate) : null;
   if (date === null) return undefined;
   const songs: Show["songs"] = [];
@@ -153,6 +158,10 @@ function readShow(value: unknown): Show | undefined {
   }
   const show: Show = { date: new Date(Date.UTC(Number(date[3]), Number(date[2]) - 1, Number(date[1]))), songs };
   if (typeof venue?.id === "string" && venue.id !== "") show.venueId = venue.id;
+  const { lat, long } = venue?.city?.coords ?? {};
+  if (typeof lat === "number" && typeof long === "number" && Number.isFinite(lat) && Number.isFinite(long)) {
+    show.city = { latitude: lat, longitude: long };
+  }
   if (typeof tour?.name === "string" && tour.name.trim() !== "") show.tour = tour.name.trim();
   return show;
 }

@@ -3,304 +3,995 @@
  "event-count": 20,
  "events": [
   {
-   "type": "Festival",
-   "life-span": {
-    "ended": true,
-    "end": "2007-10-28",
-    "begin": "2007-10-28"
-   },
-   "cancelled": false,
-   "time": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "disambiguation": "",
    "id": "0defcb00-8ea4-4383-93ae-6189f32559c7",
+   "type": "Festival",
+   "time": "",
+   "name": "Vegoose 2007, day 3: Double Down Stage",
+   "cancelled": false,
    "setlist": "",
-   "name": "Vegoose 2007, day 3: Double Down Stage"
+   "life-span": {
+    "end": "2007-10-28",
+    "ended": true,
+    "begin": "2007-10-28"
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "place": {
+      "type": "Stadium",
+      "name": "Sam Boyd Stadium",
+      "address": "7000 East Russell Road, Whitney, Nevada 89122-8338",
+      "type-id": "62664fbd-cd55-3b5f-a5ea-fb5d1bc0113c",
+      "disambiguation": "",
+      "area": {
+       "name": "Whitney",
+       "disambiguation": "",
+       "type": "City",
+       "id": "5d4c608b-262d-428e-9328-b11cff3d1bb9",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Whitney"
+      },
+      "id": "8f8db7d4-50bb-406f-a135-65dd8bc1abc6",
+      "coordinates": {
+       "latitude": 36.086389,
+       "longitude": -115.016667
+      }
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "",
+     "attributes": [],
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward",
+     "type": "held at",
+     "attribute-values": {}
+    }
+   ]
   },
   {
-   "type": "Festival",
    "life-span": {
-    "begin": "2008-08-22",
     "end": "2008-08-22",
+    "begin": "2008-08-22",
     "ended": true
    },
-   "time": "",
-   "cancelled": false,
+   "relations": [],
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "name": "Reading Festival 2008, day 1: Main Stage",
+   "cancelled": false,
+   "time": "",
+   "type": "Festival",
    "setlist": "",
-   "disambiguation": "",
    "id": "179b238d-8e69-47af-a65f-300bdff536bd",
-   "name": "Reading Festival 2008, day 1: Main Stage"
+   "disambiguation": ""
   },
   {
-   "disambiguation": "",
-   "id": "1a4b67a8-2440-46f7-ae31-22bac4b1b23a",
-   "setlist": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {},
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "attributes": [],
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "place": {
+      "coordinates": {
+       "longitude": 2.209797,
+       "latitude": 48.834583
+      },
+      "id": "6e47818b-590a-4aff-996b-51f0e933d524",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "f1674314-499b-4fd0-85ac-d1f2853b3a67",
+       "sort-name": "Saint-Cloud",
+       "disambiguation": "",
+       "type": "City",
+       "name": "Saint-Cloud"
+      },
+      "disambiguation": "",
+      "type-id": "9c482e19-7975-4d38-bfca-ef00ba919c92",
+      "name": "Domaine national de Saint-Cloud",
+      "address": "Avenue de la Grille d'Honneur, 92210 Saint-Cloud, France",
+      "type": "Park"
+     }
+    }
+   ],
+   "life-span": {
+    "ended": true,
+    "begin": "2008-08-20",
+    "end": "2008-08-20"
+   },
+   "setlist": "",
+   "type": "Festival",
+   "time": "",
    "name": "Rock en Seine 2008, day 1: Grande Scène",
-   "type": "Festival",
-   "time": "",
    "cancelled": false,
-   "life-span": {
-    "end": "2008-08-20",
-    "ended": true,
-    "begin": "2008-08-20"
-   }
+   "id": "1a4b67a8-2440-46f7-ae31-22bac4b1b23a",
+   "disambiguation": ""
   },
   {
-   "type": "Festival",
-   "life-span": {
-    "begin": "2022-08-26",
-    "end": "2022-08-28",
-    "ended": true
-   },
-   "time": "",
-   "cancelled": false,
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "setlist": "",
-   "disambiguation": "",
    "id": "31dfc370-4e7d-4614-b0ec-036590a312ae",
-   "name": "Reading Festival 2022"
-  },
-  {
-   "life-span": {
-    "ended": true,
-    "end": "2020-04-17",
-    "begin": "2020-04-17"
-   },
-   "time": "",
-   "cancelled": true,
-   "type": "Festival",
-   "name": "Coachella Valley Music and Arts Festival 2020, Day 4",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "setlist": "",
-   "disambiguation": "weekend 2",
-   "id": "635a8c61-e026-4338-8e1a-377cf0ddef3b"
-  },
-  {
-   "setlist": "",
-   "id": "6f23b07a-16ad-41c3-aecf-e9e4051c99b3",
    "disambiguation": "",
+   "relations": [
+    {
+     "attributes": [],
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "place": {
+      "type-id": null,
+      "type": null,
+      "name": "Little John’s Farm",
+      "address": "Richfield Avenue",
+      "area": {
+       "id": "9f11c5cc-b4b5-4589-8476-bc863930caa7",
+       "sort-name": "Reading",
+       "iso-3166-2-codes": [
+        "GB-RDG"
+       ],
+       "disambiguation": "",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Reading",
+       "type": "City"
+      },
+      "id": "fe133456-63a0-488b-b24e-5543890bf2c0",
+      "coordinates": {
+       "latitude": 51.467222,
+       "longitude": -1.011944
+      },
+      "disambiguation": "Reading Festival location"
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": ""
+    }
+   ],
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "name": "Roskilde Festival 1996, Day 1: Orange",
-   "type": "Festival",
-   "cancelled": false,
-   "time": "",
    "life-span": {
-    "begin": "1996-06-27",
-    "end": "1996-06-27",
-    "ended": true
-   }
-  },
-  {
-   "life-span": {
-    "begin": "2010-06-04",
-    "ended": true,
-    "end": "2010-06-04"
-   },
-   "time": "",
-   "cancelled": false,
-   "type": "Festival",
-   "name": "Rock am Ring 2010, Day 2: Centerstage",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "",
-   "id": "780b3ee4-32b0-4d8e-b3e8-8b416510aa42",
-   "setlist": ""
-  },
-  {
-   "cancelled": false,
-   "time": "",
-   "life-span": {
-    "ended": true,
     "end": "2022-08-28",
+    "ended": true,
     "begin": "2022-08-26"
    },
-   "type": "Festival",
-   "name": "Leeds Festival 2022",
-   "id": "7921612c-2a0d-4eab-94dc-fe77715d0b9f",
    "setlist": "",
-   "disambiguation": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+   "name": "Reading Festival 2022",
+   "cancelled": false,
+   "type": "Festival",
+   "time": ""
   },
   {
-   "disambiguation": "",
-   "id": "86ab2a14-9492-4a3a-b098-bd8455d9285b",
+   "disambiguation": "weekend 2",
+   "id": "635a8c61-e026-4338-8e1a-377cf0ddef3b",
    "setlist": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "name": "Coachella Valley Music and Arts Festival 2007, Day 3: Coachella Stage",
    "type": "Festival",
-   "cancelled": false,
    "time": "",
+   "name": "Coachella Valley Music and Arts Festival 2020, Day 4",
+   "cancelled": true,
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "place": {
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "type": "Other",
+      "address": "81-800 Avenue 51, Indio, CA 92201",
+      "name": "Empire Polo Club",
+      "coordinates": {
+       "longitude": -116.238346,
+       "latitude": 33.682862
+      },
+      "area": {
+       "sort-name": "Indio",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "5ff9f2d3-b50a-4d7e-aa9f-af5f8ff1330f",
+       "type": "City",
+       "disambiguation": "",
+       "name": "Indio"
+      },
+      "id": "783f2240-8c0b-46f8-a4e4-2db0151fad71",
+      "disambiguation": ""
+     },
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "attributes": [],
+     "target-credit": "",
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-values": {},
+     "type": "held at",
+     "begin": null,
+     "direction": "forward",
+     "target-type": "place"
+    }
+   ],
    "life-span": {
-    "end": "2007-04-29",
+    "begin": "2020-04-17",
     "ended": true,
-    "begin": "2007-04-29"
+    "end": "2020-04-17"
    }
   },
   {
-   "cancelled": false,
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "end": null,
+     "ended": false,
+     "source-credit": "",
+     "place": {
+      "coordinates": {
+       "latitude": 55.62205,
+       "longitude": 12.077236
+      },
+      "id": "90085ea1-5e6a-42c2-b750-de528d6c2c85",
+      "area": {
+       "sort-name": "Roskilde",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "3e3648e5-b88a-4076-988e-4835ca0b7588",
+       "type": "City",
+       "disambiguation": "",
+       "name": "Roskilde"
+      },
+      "disambiguation": "Roskilde Festival stage",
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "address": "",
+      "name": "Orange",
+      "type": "Festival stage"
+     },
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward",
+     "attributes": [],
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": ""
+    }
+   ],
+   "life-span": {
+    "ended": true,
+    "begin": "1996-06-27",
+    "end": "1996-06-27"
+   },
+   "setlist": "",
    "time": "",
+   "type": "Festival",
+   "cancelled": false,
+   "name": "Roskilde Festival 1996, Day 1: Orange",
+   "id": "6f23b07a-16ad-41c3-aecf-e9e4051c99b3",
+   "disambiguation": ""
+  },
+  {
+   "setlist": "",
+   "time": "",
+   "type": "Festival",
+   "cancelled": false,
+   "name": "Rock am Ring 2010, Day 2: Centerstage",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "attributes": [],
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "type": "Festival stage",
+      "name": "Centerstage",
+      "address": "",
+      "coordinates": null,
+      "area": {
+       "type": "Municipality",
+       "disambiguation": "",
+       "name": "Nürburg",
+       "type-id": "17246454-5ac4-36a1-b81a-4753eb2dab20",
+       "id": "6aa10c09-024d-4bbe-8478-99a66ac39d30",
+       "sort-name": "Nürburg"
+      },
+      "id": "4aaff638-5cdd-4d94-bbf2-ec1ccd1ef330",
+      "disambiguation": "Rock am Ring festival stage"
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": ""
+    }
+   ],
+   "life-span": {
+    "end": "2010-06-04",
+    "begin": "2010-06-04",
+    "ended": true
+   },
+   "disambiguation": "",
+   "id": "780b3ee4-32b0-4d8e-b3e8-8b416510aa42"
+  },
+  {
+   "relations": [
+    {
+     "place": {
+      "type": "Other",
+      "address": "Bramham Park, Wetherby, West Yorkshire, LS23 6ND",
+      "name": "Bramham Park",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "disambiguation": "",
+      "coordinates": {
+       "longitude": -1.380278,
+       "latitude": 53.870278
+      },
+      "area": {
+       "name": "Bramham",
+       "disambiguation": "",
+       "type": "District",
+       "id": "4f2245d0-5fb4-4598-9d83-ae5ac80a20b7",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "sort-name": "Bramham"
+      },
+      "id": "feb7c6a9-c377-463f-8e88-54ae8220a66c"
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "",
+     "attributes": [],
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {}
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "life-span": {
+    "end": "2022-08-28",
+    "ended": true,
+    "begin": "2022-08-26"
+   },
+   "setlist": "",
+   "name": "Leeds Festival 2022",
+   "cancelled": false,
+   "type": "Festival",
+   "time": "",
+   "id": "7921612c-2a0d-4eab-94dc-fe77715d0b9f",
+   "disambiguation": ""
+  },
+  {
+   "id": "86ab2a14-9492-4a3a-b098-bd8455d9285b",
+   "disambiguation": "",
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "attributes": [],
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "place": {
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "address": "81-800 Avenue 51, Indio, CA 92201",
+      "name": "Empire Polo Club",
+      "type": "Other",
+      "id": "783f2240-8c0b-46f8-a4e4-2db0151fad71",
+      "area": {
+       "id": "5ff9f2d3-b50a-4d7e-aa9f-af5f8ff1330f",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Indio",
+       "name": "Indio",
+       "type": "City",
+       "disambiguation": ""
+      },
+      "coordinates": {
+       "longitude": -116.238346,
+       "latitude": 33.682862
+      },
+      "disambiguation": ""
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": ""
+    }
+   ],
+   "life-span": {
+    "begin": "2007-04-29",
+    "ended": true,
+    "end": "2007-04-29"
+   },
+   "setlist": "",
+   "time": "",
+   "type": "Festival",
+   "cancelled": false,
+   "name": "Coachella Valley Music and Arts Festival 2007, Day 3: Coachella Stage"
+  },
+  {
+   "id": "8930a280-9b39-4be7-ad72-63bc469bb821",
+   "disambiguation": "",
    "life-span": {
     "end": "1997-07-05",
     "ended": true,
     "begin": "1997-07-05"
    },
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "relations": [
+    {
+     "place": {
+      "coordinates": {
+       "latitude": 51.5712,
+       "longitude": -0.1009
+      },
+      "area": {
+       "iso-3166-2-codes": [
+        "GB-HRY"
+       ],
+       "disambiguation": "",
+       "sort-name": "Haringey",
+       "id": "cd46362d-4a6e-429e-a970-c3a0134e0b10",
+       "name": "Haringey",
+       "type": "Subdivision",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+      },
+      "id": "63d1c45a-38b9-428a-bff5-c5e0f92a778f",
+      "disambiguation": "",
+      "type-id": "9c482e19-7975-4d38-bfca-ef00ba919c92",
+      "type": "Park",
+      "address": "Endymion Rd, London N4 1EE",
+      "name": "Finsbury Park"
+     },
+     "source-credit": "",
+     "ended": false,
+     "end": null,
+     "target-credit": "",
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attributes": [],
+     "begin": null,
+     "direction": "forward",
+     "target-type": "place",
+     "attribute-values": {},
+     "type": "held at"
+    }
+   ],
+   "time": "",
    "type": "Concert",
    "name": "KISS at Finsbury Park",
-   "disambiguation": "",
-   "setlist": "@ [3798b104-01cb-484c-a3b0-56adc6399b80|Rage Against the Machine]\r\n* [3fdd8132-32cb-4272-bd29-77fd48d01834|People of the Sun]\r\n* [b3e5952c-81e3-3a64-b465-37f8fb1d711a|Know Your Enemy]\r\n* [68f31b04-a0cc-4b15-806f-351e7f0c3273|Vietnow]\r\n* [ad766dd3-58b5-39a0-9020-8be72ec1a59f|Bombtrack]\r\n* [3fff3842-e572-394e-a3c0-69a9dccccd50|The Ghost of Tom Joad]\r\n* [0d8d16f2-8a9a-3d58-ac87-4158c34836a1|Without a Face]\r\n* [5215f194-ffdf-3d06-81e4-2437ce42f646|Fistful of Steel]\r\n* [8ae68331-df96-4ecd-807f-aa565d60901a|Sound of da Police]\r\n* [38697076-780a-4742-b3b2-06b79a522741|Bulls on Parade]\r\n* [8fbd384d-273b-3e97-8792-769ac327d1fe|Bullet in the Head]\r\n* [32ca89bc-03d4-3b68-b172-511401d1a433|Killing in the Name]\r\n* [a1761f22-5596-3701-b141-4bb445385f53|Freedom]\r\n\r\n@ [e212efdf-98b2-4dce-92ed-62cfc1e29854|Skunk Anansie]\r\n\r\n@ [0d4696bc-6a04-4525-80a8-40308054b91c|Thunder]\r\n\r\n@ [57111f1f-9829-45ea-bb4e-a5aba37cd1d1|L7]\r\n\r\n@ [e1f1e33e-2e4c-4d43-b91b-7064068d3283|KISS]\r\n* [f6d82fe6-e09f-372c-ac13-dfe5f5031e1b|Deuce]\r\n* [43305184-df0d-39f3-9ae2-914245664b92|King of the Night Time World]\r\n* [96d1408f-4780-3ff4-b234-c6c0d633f89e|Let Me Go, Rock ’n Roll]\r\n* [7e6376ff-9ea1-370b-94ce-4b5313ccee79|Do You Love Me]\r\n* [41629cae-b649-3b2e-bac1-5006a2f2ca21|Firehouse]\r\n* [ef979ba4-242e-3b0f-a2dc-1c57ba6dc4f6|Watchin’ You]\r\n* [cfc0ad98-7b8c-31ff-a804-d47c8e8b1f12|Shock Me]\r\n* Ace Frehley guitar solo\r\n* [a35d9cc6-4732-3181-920b-0f1a0d876d56|Calling Dr. Love]\r\n* [92651d41-fea1-34fb-a1d1-c772ea1b00a4|Shout It Out Loud]\r\n* [d14dc99a-a45e-394d-8fb7-06dc91670b58|Love Gun]\r\n* [913a7e1f-b57a-3a1c-a055-9df1626ace54|Cold Gin]\r\n* [0c309dd6-867a-3998-babe-57ffca970d54|I Was Made for Lovin’ You]\r\n* Gene Simmons bass solo\r\n* [75a72144-fbcf-3c3f-aabd-e85dec885cad|God of Thunder]\r\n* Peter Criss drum solo\r\n* [8d9cf249-1f5c-433c-a0ea-dae54cf38a7e|New York Groove]\r\n* [16458c21-79a6-33b5-9b93-9606010012c6|100,000 Years]\r\n* [52cb581c-5972-3d49-9cdb-bb2b472f99b9|Black Diamond]\r\n# encore\r\n* [512c4801-5184-3061-934d-e3542921aa66|Detroit Rock City]\r\n* [b280b95a-4085-3bc0-b29a-d29016a0725b|Beth]\r\n* [de4c0fa3-a578-38e6-99fd-3448f7cbd640|Rock and Roll All Nite]",
-   "id": "8930a280-9b39-4be7-ad72-63bc469bb821",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
+   "cancelled": false,
+   "setlist": "@ [3798b104-01cb-484c-a3b0-56adc6399b80|Rage Against the Machine]\r\n* [3fdd8132-32cb-4272-bd29-77fd48d01834|People of the Sun]\r\n* [b3e5952c-81e3-3a64-b465-37f8fb1d711a|Know Your Enemy]\r\n* [68f31b04-a0cc-4b15-806f-351e7f0c3273|Vietnow]\r\n* [ad766dd3-58b5-39a0-9020-8be72ec1a59f|Bombtrack]\r\n* [3fff3842-e572-394e-a3c0-69a9dccccd50|The Ghost of Tom Joad]\r\n* [0d8d16f2-8a9a-3d58-ac87-4158c34836a1|Without a Face]\r\n* [5215f194-ffdf-3d06-81e4-2437ce42f646|Fistful of Steel]\r\n* [8ae68331-df96-4ecd-807f-aa565d60901a|Sound of da Police]\r\n* [38697076-780a-4742-b3b2-06b79a522741|Bulls on Parade]\r\n* [8fbd384d-273b-3e97-8792-769ac327d1fe|Bullet in the Head]\r\n* [32ca89bc-03d4-3b68-b172-511401d1a433|Killing in the Name]\r\n* [a1761f22-5596-3701-b141-4bb445385f53|Freedom]\r\n\r\n@ [e212efdf-98b2-4dce-92ed-62cfc1e29854|Skunk Anansie]\r\n\r\n@ [0d4696bc-6a04-4525-80a8-40308054b91c|Thunder]\r\n\r\n@ [57111f1f-9829-45ea-bb4e-a5aba37cd1d1|L7]\r\n\r\n@ [e1f1e33e-2e4c-4d43-b91b-7064068d3283|KISS]\r\n* [f6d82fe6-e09f-372c-ac13-dfe5f5031e1b|Deuce]\r\n* [43305184-df0d-39f3-9ae2-914245664b92|King of the Night Time World]\r\n* [96d1408f-4780-3ff4-b234-c6c0d633f89e|Let Me Go, Rock ’n Roll]\r\n* [7e6376ff-9ea1-370b-94ce-4b5313ccee79|Do You Love Me]\r\n* [41629cae-b649-3b2e-bac1-5006a2f2ca21|Firehouse]\r\n* [ef979ba4-242e-3b0f-a2dc-1c57ba6dc4f6|Watchin’ You]\r\n* [cfc0ad98-7b8c-31ff-a804-d47c8e8b1f12|Shock Me]\r\n* Ace Frehley guitar solo\r\n* [a35d9cc6-4732-3181-920b-0f1a0d876d56|Calling Dr. Love]\r\n* [92651d41-fea1-34fb-a1d1-c772ea1b00a4|Shout It Out Loud]\r\n* [d14dc99a-a45e-394d-8fb7-06dc91670b58|Love Gun]\r\n* [913a7e1f-b57a-3a1c-a055-9df1626ace54|Cold Gin]\r\n* [0c309dd6-867a-3998-babe-57ffca970d54|I Was Made for Lovin’ You]\r\n* Gene Simmons bass solo\r\n* [75a72144-fbcf-3c3f-aabd-e85dec885cad|God of Thunder]\r\n* Peter Criss drum solo\r\n* [8d9cf249-1f5c-433c-a0ea-dae54cf38a7e|New York Groove]\r\n* [16458c21-79a6-33b5-9b93-9606010012c6|100,000 Years]\r\n* [52cb581c-5972-3d49-9cdb-bb2b472f99b9|Black Diamond]\r\n# encore\r\n* [512c4801-5184-3061-934d-e3542921aa66|Detroit Rock City]\r\n* [b280b95a-4085-3bc0-b29a-d29016a0725b|Beth]\r\n* [de4c0fa3-a578-38e6-99fd-3448f7cbd640|Rock and Roll All Nite]"
   },
   {
    "disambiguation": "",
    "id": "8f0910a2-529e-4f31-b8e1-9149dede96be",
    "setlist": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "cancelled": false,
    "name": "Voodoo Music Experience 2007, day 1",
    "type": "Festival",
-   "cancelled": false,
    "time": "",
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "place": {
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "name": "City Park",
+      "address": "",
+      "type": "Other",
+      "coordinates": {
+       "longitude": -90.093,
+       "latitude": 30.002
+      },
+      "id": "13576de7-4ad5-4995-aa9d-945a6de684a2",
+      "area": {
+       "sort-name": "New Orleans",
+       "id": "3c5a0506-d852-4e96-8d1e-d8126328f3be",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "New Orleans",
+       "disambiguation": "",
+       "type": "City"
+      },
+      "disambiguation": ""
+     },
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {},
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "attributes": []
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
+    "ended": true,
     "begin": "2007-10-26",
-    "end": "2007-10-26",
-    "ended": true
+    "end": "2007-10-26"
    }
   },
   {
-   "setlist": "",
    "disambiguation": "",
    "id": "9b823fa1-6325-432e-976e-e968b851ce4a",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "cancelled": false,
    "name": "Rage Against the Machine in East Troy",
    "type": "Concert",
-   "cancelled": false,
    "time": "",
+   "setlist": "",
    "life-span": {
     "begin": "2007-08-24",
-    "end": "2007-08-24",
-    "ended": true
-   }
-  },
-  {
-   "name": "Free Tibet ’99",
-   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "setlist": "",
-   "disambiguation": "USA",
-   "id": "9f49adcf-c634-4117-94e6-0998336ad7aa",
-   "life-span": {
-    "begin": "1999-06-13",
     "ended": true,
-    "end": "1999-06-13"
+    "end": "2007-08-24"
    },
-   "time": "",
-   "cancelled": false,
-   "type": "Concert"
+   "relations": [
+    {
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "attributes": [],
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward",
+     "type": "held at",
+     "attribute-values": {},
+     "place": {
+      "address": "2699 County Road D, East Troy, Wisconsin 53120",
+      "name": "Alpine Valley Music Theatre",
+      "type": "Amphitheatre",
+      "type-id": "b324851c-7a9b-45d8-b323-f9e866d816d2",
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 42.737778,
+       "longitude": -88.433611
+      },
+      "id": "1ed3b0c1-cd7c-4126-99b4-de46d3cc0f56",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "47af660b-0422-4995-8fb7-8ee1df0ccb54",
+       "sort-name": "East Troy",
+       "disambiguation": "",
+       "type": "City",
+       "name": "East Troy"
+      }
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null
+    }
+   ],
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b"
   },
   {
+   "id": "9f49adcf-c634-4117-94e6-0998336ad7aa",
+   "disambiguation": "USA",
+   "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
+   "relations": [
+    {
+     "attributes": [],
+     "target-credit": "",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "attribute-values": {},
+     "type": "held at",
+     "begin": null,
+     "direction": "forward",
+     "target-type": "place",
+     "place": {
+      "type-id": "b324851c-7a9b-45d8-b323-f9e866d816d2",
+      "name": "Alpine Valley Music Theatre",
+      "address": "2699 County Road D, East Troy, Wisconsin 53120",
+      "type": "Amphitheatre",
+      "id": "1ed3b0c1-cd7c-4126-99b4-de46d3cc0f56",
+      "area": {
+       "sort-name": "East Troy",
+       "id": "47af660b-0422-4995-8fb7-8ee1df0ccb54",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "East Troy",
+       "type": "City",
+       "disambiguation": ""
+      },
+      "coordinates": {
+       "longitude": -88.433611,
+       "latitude": 42.737778
+      },
+      "disambiguation": ""
+     },
+     "end": null,
+     "source-credit": "",
+     "ended": false
+    }
+   ],
+   "life-span": {
+    "end": "1999-06-13",
+    "ended": true,
+    "begin": "1999-06-13"
+   },
+   "setlist": "",
+   "type": "Concert",
+   "time": "",
+   "name": "Free Tibet ’99",
+   "cancelled": false
+  },
+  {
+   "disambiguation": "",
+   "id": "a1e71ec6-88ce-4400-aeab-9eb13e4e1565",
    "type": "Concert",
    "time": "",
    "cancelled": false,
-   "life-span": {
-    "begin": "2000-02-03",
-    "ended": true,
-    "end": "2000-02-03"
-   },
-   "disambiguation": "",
+   "name": "Rage Against the Machine au Zénith",
    "setlist": "",
-   "id": "a1e71ec6-88ce-4400-aeab-9eb13e4e1565",
+   "life-span": {
+    "end": "2000-02-03",
+    "begin": "2000-02-03",
+    "ended": true
+   },
    "type-id": "ef55e8d7-3d00-394a-8012-f5506a29ff0b",
-   "name": "Rage Against the Machine au Zénith"
+   "relations": [
+    {
+     "place": {
+      "type-id": "a77c11f6-82fa-3cc0-9041-ac60e5f6e024",
+      "type": "Indoor arena",
+      "address": "211 avenue Jean Jaurès, 75019 Paris",
+      "name": "Zénith de Paris",
+      "area": {
+       "name": "19e arrondissement de Paris",
+       "disambiguation": "",
+       "type": "District",
+       "sort-name": "19e arrondissement de Paris",
+       "id": "bb7591bc-9e47-4752-a65d-c189016e6616",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f"
+      },
+      "id": "8c0e6e1b-cb03-412a-9ae7-e068efcf9def",
+      "coordinates": {
+       "longitude": 2.393217,
+       "latitude": 48.894214
+      },
+      "disambiguation": ""
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": "",
+     "attributes": [],
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "Le Zénith",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward"
+    }
+   ]
   },
   {
-   "name": "Coachella Valley Music and Arts Festival 2020, Day 1",
    "disambiguation": "weekend 1",
    "id": "a635ef48-7128-464c-859d-a87d7266f83e",
    "setlist": "",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "time": "",
    "cancelled": true,
+   "name": "Coachella Valley Music and Arts Festival 2020, Day 1",
+   "time": "",
+   "type": "Festival",
+   "relations": [
+    {
+     "attributes": [],
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward",
+     "place": {
+      "id": "783f2240-8c0b-46f8-a4e4-2db0151fad71",
+      "area": {
+       "id": "5ff9f2d3-b50a-4d7e-aa9f-af5f8ff1330f",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "sort-name": "Indio",
+       "name": "Indio",
+       "type": "City",
+       "disambiguation": ""
+      },
+      "coordinates": {
+       "latitude": 33.682862,
+       "longitude": -116.238346
+      },
+      "disambiguation": "",
+      "type-id": "a0df5ead-0bd6-33d8-8444-855a9f3e9970",
+      "address": "81-800 Avenue 51, Indio, CA 92201",
+      "name": "Empire Polo Club",
+      "type": "Other"
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": ""
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
    "life-span": {
     "end": "2020-04-10",
     "ended": true,
     "begin": "2020-04-10"
-   },
-   "type": "Festival"
+   }
   },
   {
-   "name": "Pukkelpop 1993: Main Stage",
    "disambiguation": "",
-   "setlist": "",
    "id": "d139ddbb-f487-4e48-8e81-d9be78f6e5c0",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "time": "",
+   "name": "Pukkelpop 1993: Main Stage",
    "cancelled": false,
+   "type": "Festival",
+   "time": "",
+   "setlist": "",
    "life-span": {
-    "begin": "1993-08-28",
     "end": "1993-08-28",
+    "begin": "1993-08-28",
     "ended": true
    },
-   "type": "Festival"
+   "relations": [
+    {
+     "attributes": [],
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "",
+     "type": "held at",
+     "attribute-values": {},
+     "target-type": "place",
+     "begin": null,
+     "direction": "forward",
+     "place": {
+      "type-id": "1d787b70-630c-4b35-b086-36ab5ccd9424",
+      "type": "Festival stage",
+      "address": "",
+      "name": "Main Stage",
+      "area": {
+       "iso-3166-2-codes": [
+        "BE-VLI"
+       ],
+       "disambiguation": "",
+       "id": "0a9f19dd-9453-4b94-bc6a-6116404fa8bb",
+       "sort-name": "Limburg",
+       "name": "Limburg",
+       "type": "Subdivision",
+       "type-id": "fd3d44c5-80a1-3842-9745-2c4972d35afa"
+      },
+      "id": "a0b278cf-aadb-42d1-9eb9-10a1d068f2da",
+      "coordinates": null,
+      "disambiguation": "Pukkelpop festival stage"
+     },
+     "end": null,
+     "ended": false,
+     "source-credit": ""
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
   },
   {
-   "name": "RBC Bluesfest 2022, RBC Stage",
-   "disambiguation": "",
-   "setlist": "",
    "id": "db1bc628-ce66-4949-8a16-931ecdcf6374",
+   "disambiguation": "",
    "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "cancelled": false,
-   "time": "",
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "place": {
+      "disambiguation": "",
+      "area": {
+       "disambiguation": "",
+       "type": "District",
+       "name": "LeBreton Flats",
+       "sort-name": "LeBreton Flats",
+       "type-id": "84039871-5e47-38ca-a66a-45e512c8290f",
+       "id": "1df19b06-7248-43a8-b14c-405f1433ae05"
+      },
+      "id": "1f1e065d-8060-4f71-86e8-ae8db16a3ff3",
+      "coordinates": {
+       "longitude": -75.717778,
+       "latitude": 45.415556
+      },
+      "type": "Park",
+      "name": "LeBreton Flats Park",
+      "address": "",
+      "type-id": "9c482e19-7975-4d38-bfca-ef00ba919c92"
+     },
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {},
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "attributes": []
+    }
+   ],
    "life-span": {
     "begin": "2022-07-07",
-    "end": "2022-07-17",
-    "ended": true
+    "ended": true,
+    "end": "2022-07-17"
    },
-   "type": "Festival"
+   "setlist": "",
+   "time": "",
+   "type": "Festival",
+   "cancelled": false,
+   "name": "RBC Bluesfest 2022, RBC Stage"
   },
   {
+   "time": "",
+   "type": "Festival",
+   "cancelled": false,
    "name": "Rock im Park 2008, Day 2",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "disambiguation": "Saturday",
    "setlist": "",
-   "id": "de65a756-fec9-4790-bbfe-c67c924126f6",
    "life-span": {
     "end": "2008-06-07",
-    "ended": true,
-    "begin": "2008-06-07"
-   },
-   "cancelled": false,
-   "time": "",
-   "type": "Festival"
-  },
-  {
-   "name": "Rock im Park 2010, Day 1",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
-   "setlist": "",
-   "id": "f295e0d6-6c4b-483b-a169-a76f8ace508e",
-   "disambiguation": "",
-   "life-span": {
-    "begin": "2010-06-03",
-    "ended": true,
-    "end": "2010-06-03"
-   },
-   "cancelled": false,
-   "time": "",
-   "type": "Festival"
-  },
-  {
-   "time": "13:00",
-   "cancelled": false,
-   "life-span": {
-    "begin": "1996-08-23",
-    "end": "1996-08-23",
+    "begin": "2008-06-07",
     "ended": true
    },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "attribute-values": {},
+     "type": "held at",
+     "direction": "forward",
+     "begin": null,
+     "target-type": "place",
+     "attributes": [],
+     "target-credit": "",
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "end": null,
+     "source-credit": "",
+     "ended": false,
+     "place": {
+      "disambiguation": "",
+      "coordinates": {
+       "latitude": 49.433593,
+       "longitude": 11.112212
+      },
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "id": "9b9dd8cc-0ed0-4b29-8b50-90c1a61e16ae",
+       "sort-name": "Nürnberg",
+       "disambiguation": "",
+       "type": "City",
+       "name": "Nürnberg"
+      },
+      "id": "4ae64bbf-1181-4e70-ab3e-5399a20b483c",
+      "type": "Venue",
+      "address": "Bayernstraße 110, 90478 Nürnberg, Germany",
+      "name": "Zeppelinfeld",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db"
+     }
+    }
+   ],
+   "disambiguation": "Saturday",
+   "id": "de65a756-fec9-4790-bbfe-c67c924126f6"
+  },
+  {
+   "disambiguation": "",
+   "id": "f295e0d6-6c4b-483b-a169-a76f8ace508e",
+   "name": "Rock im Park 2010, Day 1",
+   "cancelled": false,
+   "time": "",
+   "type": "Festival",
+   "setlist": "",
+   "life-span": {
+    "end": "2010-06-03",
+    "begin": "2010-06-03",
+    "ended": true
+   },
+   "relations": [
+    {
+     "ended": false,
+     "source-credit": "",
+     "end": null,
+     "place": {
+      "type": "Venue",
+      "name": "Zeppelinfeld",
+      "address": "Bayernstraße 110, 90478 Nürnberg, Germany",
+      "type-id": "cd92781a-a73f-30e8-a430-55d7521338db",
+      "disambiguation": "",
+      "area": {
+       "name": "Nürnberg",
+       "disambiguation": "",
+       "type": "City",
+       "sort-name": "Nürnberg",
+       "id": "9b9dd8cc-0ed0-4b29-8b50-90c1a61e16ae",
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78"
+      },
+      "id": "4ae64bbf-1181-4e70-ab3e-5399a20b483c",
+      "coordinates": {
+       "longitude": 11.112212,
+       "latitude": 49.433593
+      }
+     },
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "attribute-ids": {},
+     "target-credit": "",
+     "attributes": []
+    }
+   ],
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+  },
+  {
+   "life-span": {
+    "end": "1996-08-23",
+    "ended": true,
+    "begin": "1996-08-23"
+   },
+   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678",
+   "relations": [
+    {
+     "attribute-ids": {},
+     "type-id": "e2c6f697-07dc-38b1-be0b-83d740165532",
+     "target-credit": "",
+     "attributes": [],
+     "target-type": "place",
+     "direction": "forward",
+     "begin": null,
+     "type": "held at",
+     "attribute-values": {},
+     "place": {
+      "disambiguation": "Reading Festival location",
+      "id": "fe133456-63a0-488b-b24e-5543890bf2c0",
+      "area": {
+       "type-id": "6fd8f29a-3d0a-32fc-980d-ea697b69da78",
+       "name": "Reading",
+       "type": "City",
+       "id": "9f11c5cc-b4b5-4589-8476-bc863930caa7",
+       "sort-name": "Reading",
+       "iso-3166-2-codes": [
+        "GB-RDG"
+       ],
+       "disambiguation": ""
+      },
+      "coordinates": {
+       "longitude": -1.011944,
+       "latitude": 51.467222
+      },
+      "address": "Richfield Avenue",
+      "name": "Little John’s Farm",
+      "type": null,
+      "type-id": null
+     },
+     "ended": false,
+     "source-credit": "",
+     "end": null
+    }
+   ],
+   "time": "13:00",
    "type": "Festival",
    "name": "Reading Festival 1996, day 1: Main Stage",
+   "cancelled": false,
    "setlist": "",
-   "disambiguation": "",
    "id": "fb1c5078-fdd1-4f49-9d83-f7b8b7ad9abc",
-   "type-id": "b6ded574-b592-3f0e-b56e-5b5f06aa0678"
+   "disambiguation": ""
   }
  ]
 }

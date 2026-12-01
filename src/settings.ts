@@ -47,11 +47,17 @@ export interface PredictionSettings {
   // The maximum number of Spotify track searches for one artist. Each search
   // uses Spotify quota, so a song list with few Spotify recordings stops here.
   spotifySearches: number;
-  // A show is a festival set when MusicBrainz has a festival of the artist on the
-  // date, or when setlist.fm has this number of artists, or more, at the same
+  // A show is a festival set when MusicBrainz has a festival of the artist at the
+  // show (see `festivalDistanceKilometres`), or when setlist.fm has this number of artists, or more, at the same
   // venue on the same date. Use a number of 20 or less,
   // because the application counts the artists on one page of 20 setlists.
   festivalSetArtists: number;
+  // A MusicBrainz festival is at a show when the date of the show is a day of the festival,
+  // and the city of the venue is this number of kilometres or less from the place of the festival (#38).
+  // setlist.fm gives the coordinates of the city, not of the venue, so a festival site
+  // outside the city needs some distance. When the festival or the show has no coordinates,
+  // only a festival of 1 day is at the show.
+  festivalDistanceKilometres: number;
   // The weight of a festival set is this number of times the weight of a different show.
   festivalSetWeight: number;
   // All the shows of one tour together count a maximum of this number of shows.
@@ -82,6 +88,7 @@ export const defaultPredictionSettings: PredictionSettings = {
   setlistPages: 10,
   spotifySearches: 20,
   festivalSetArtists: 10,
+  festivalDistanceKilometres: 50,
   festivalSetWeight: 2,
   tourShowLimit: 3,
   festivalSetCheckDays: 30,
