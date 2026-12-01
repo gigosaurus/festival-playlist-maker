@@ -4,6 +4,7 @@ import { Hono, type Context } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { csrf } from "hono/csrf";
 import {
+  countGenreWarnings,
   createArtistSearchQueue,
   festivalArtistMatches,
   festivalLineupName,
@@ -20,9 +21,10 @@ import type { Database } from "./database.ts";
 import { createDownloadApp, isDownloadFestival } from "./download-app.ts";
 import { createSlamDunkApp, isSlamDunkFestival } from "./slam-dunk-app.ts";
 import { createBloodstockApp, isBloodstockFestival } from "./bloodstock-app.ts";
-import { readFestivalForm, searchDates, validateFestival, type FestivalFormValues, type FieldProblems } from "./festival-form.ts";
+import { readFestivalForm, searchDates, validateExpectedGenres, validateFestival, type FestivalFormValues, type FieldProblems } from "./festival-form.ts";
 import {
   addFestival,
+  changeExpectedGenres,
   changeLineupSource,
   findFestivalForAdmin,
   findPublishedFestival,
@@ -43,6 +45,7 @@ import { artistMatchesPage } from "./pages/artist-matches-page.ts";
 import { addFestivalPage, type AddFestivalPageState } from "./pages/add-festival-page.ts";
 import { adminFestivalsPage, type LastAction } from "./pages/admin-festivals-page.ts";
 import { adminOnlyPage } from "./pages/admin-only-page.ts";
+import { expectedGenresPage, isExpectedGenresOrigin } from "./pages/expected-genres-page.ts";
 import { festivalPage } from "./pages/festival-page.ts";
 import { lineupSourcePage, type FestivalAppChoice, type LineupSourcePageState } from "./pages/lineup-source-page.ts";
 import { festivalsPage } from "./pages/festivals-page.ts";
@@ -241,7 +244,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     return context.html(
       adminFestivalsPage(context.var.user!, {
         festivals,
-        lastAction: readLastAction(context.req.query(), festivals),
+        lastAction: readLastAction(context.req.query(), festivals, database),
         unmatchedNames: unmatched,
         lineupChanges: changes,
         today: londonDate(clock.now()),
@@ -325,6 +328,40 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
     return context.redirect(`/admin/festivals?${changed ? "source" : "lineup"}=${festival.id}`, 303);
   });
 
+  // The admin opens the form from Manage festivals or from Admin: artist matches (#31).
+  app.get("/admin/festivals/:id/expected-genres", (context) => {
+    const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
+    if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
+    const from = context.req.query("from");
+    return context.html(
+      expectedGenresPage(context.var.user!, {
+        festival,
+        from: isExpectedGenresOrigin(from) ? from : "festivals",
+        text: festival.expectedGenres.join(", "),
+      }),
+    );
+  });
+
+  // The genre warnings and the proposals use the genres when the application shows a
+  // page, so a change needs no new MusicBrainz request. The browser goes back to the
+  // page that opened the form, and that page shows the result from the database (FN-02).
+  app.post("/admin/festivals/:id/expected-genres", async (context) => {
+    const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
+    if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
+    const form = await context.req.parseBody();
+    const from = isExpectedGenresOrigin(form.from) ? form.from : "festivals";
+    const text = typeof form.expectedGenres === "string" ? form.expectedGenres : "";
+    const result = validateExpectedGenres(text);
+    if ("problem" in result) {
+      return context.html(expectedGenresPage(context.var.user!, { festival, from, text, problem: result.problem }), 400);
+    }
+    changeExpectedGenres(database, festival.id, result.genres);
+    return context.redirect(
+      from === "artist-matches" ? `/admin/festivals/${festival.id}/artist-matches?genres` : `/admin/festivals?genres=${festival.id}`,
+      303,
+    );
+  });
+
   // The festival list shows the result: published, or the cause (FN-02).
   app.post("/admin/festivals/:id/publish", (context) => {
     const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
@@ -369,6 +406,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
         predictionQueue: predictedSongs.state(),
         predictionSettings: settings.prediction,
         newNames: new Set(lastLineupChange(database, festival.id)?.newNames.map((name) => name.lineupNameId)),
+        genresChanged: context.req.query("genres") !== undefined,
         ...(saved ? { saved } : {}),
         ...(spotifySaved ? { spotifySaved } : {}),
       }),
@@ -717,7 +755,17 @@ function localAddress(value: string | undefined): string {
 
 // The confirmation or the problem after an action on the festival list. The
 // page reads the result from the database, so it shows the actual state (FN-02).
-function readLastAction(query: Record<string, string>, festivals: ReturnType<typeof listFestivalsForAdmin>): LastAction | undefined {
+function readLastAction(
+  query: Record<string, string>,
+  festivals: ReturnType<typeof listFestivalsForAdmin>,
+  database: Database,
+): LastAction | undefined {
+  if (query.genres !== undefined) {
+    const festival = festivals.find((each) => String(each.id) === query.genres);
+    if (festival === undefined) return undefined;
+    const genreWarnings = countGenreWarnings(festivalArtistMatches(database, festival.id), festival.expectedGenres);
+    return { action: "changed-genres", festival, genreWarnings };
+  }
   const [action, value] =
     query.added !== undefined
       ? (["added", query.added] as const)

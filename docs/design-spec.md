@@ -11,10 +11,11 @@ The styles are in `src/public/styles.css`. The CSS custom properties in that fil
 | Log in | `/log-in` | Log in with Spotify | A person who is not logged in | Done (#4) |
 | Festivals | `/` | Choose a published festival | User | Done (#9, #15) |
 | Festival | `/festivals/{id}` | Set interest levels for the lineup, then make or update the playlist | User | Interest levels done (#10). Make the playlist done (#15). Update the playlist and show the changes done (#16). Listen before choosing a level done (#18). |
-| Manage festivals (Admin: festival list) | `/admin/festivals` | See each festival and the state of its lineup, see the new names of the last lineup change, get a lineup again, and publish a festival | Admin | Done (#6, #9, #17) |
+| Manage festivals (Admin: festival list) | `/admin/festivals` | See each festival and the state of its lineup, see the new names of the last lineup change, get a lineup again, and publish a festival | Admin | Done (#6, #9, #17, #31) |
 | Change the lineup source | `/admin/festivals/{id}/lineup-source` | Choose a different lineup source for a festival: a Clashfinder page, or the festival app for Download, Slam Dunk or Bloodstock | Admin | Done (#17, #20, #22, #24) |
+| Change the expected genres | `/admin/festivals/{id}/expected-genres` | Change the expected genres of a festival after the festival is added | Admin | Done (#31) |
 | Add a festival | `/admin/festivals/new` | Add a festival and choose its lineup source | Admin | Done (#6) |
-| Admin: artist matches | `/admin/festivals/{id}/artist-matches` | Match each new lineup name, and check genre warnings, Spotify artists and predicted songs | Admin | Done (#7, #8, #12, #14, #17) |
+| Admin: artist matches | `/admin/festivals/{id}/artist-matches` | Match each new lineup name, and check genre warnings, Spotify artists and predicted songs | Admin | Done (#7, #8, #12, #14, #17, #31) |
 | Artist match for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}` | Search MusicBrainz with a different text, or change a match | Admin | Done (#7) |
 | Spotify artist for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}/spotify` | Set the Spotify artist of a match by hand | Admin | Done (#8) |
 | Predicted songs for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}/predicted-songs` | Check the predicted songs of a match, and calculate them again | Admin | Done (#12, #14) |
@@ -207,6 +208,8 @@ A failure caused by the API key needs a change to the `.env` file. The cause the
 | Lineup: number of names and time | Keep visible | Answers "did the application get the lineup, and when?". |
 | Lineup problem: time, cause, "keeps its previous lineup" | Keep visible, after a failure only | User story 49. The admin decides to correct the source or to try again. |
 | Expected genres | Supporting detail | Necessary for the genre warnings in #7. |
+| Link "Change the expected genres", below the expected genres | Keep visible, small | #31. Opens Change the expected genres. The same fact action as "Change the lineup source" (PB-01). Hidden text names the festival for screen readers. |
+| Notice "Changed the expected genres of {festival}" with "New expected genres: … N matches have a genre warning." | Keep visible, after a change of the expected genres from this page | CP-03: the completed action first, then the result. The page reads the genres and the warnings from the database (FN-02). |
 | Button "Get the lineup again" | Keep visible, secondary style | ADR-0006: the application gets a lineup again when the admin asks, and in the daily lineup check of a published festival. The admin uses it before publication, or after a correction. Hidden text names the festival for screen readers. |
 | Empty-state text about publication | Remove | The empty page gives no reason to ask about publication (CP-07). The status label shows it for each festival. |
 | Artist matches: number of names without a match, and a link | Keep visible, when the festival has a lineup | Tells the admin which festival needs work. The link opens Admin: artist matches. Hidden text names the festival for screen readers. |
@@ -277,6 +280,25 @@ A choice of the current page is not a change. The application gets the lineup ag
 | Error summary "Correct the problem to change the lineup source" | Keep visible, after the action without a choice | FN-03. It gets focus when the page opens. |
 | Text about the matches after a change | Remove | CP-07. |
 
+### Change the expected genres
+
+- **Principal task:** change the expected genres of a festival after the festival is added (#31).
+- **Who and from where:** the admin, from "Change the expected genres" on Manage festivals or on Admin: artist matches. Usually, genre warnings on Admin: artist matches showed that the festival needs more genres, for example "punk rock". The admin knows the genres to add.
+- **Necessary before the task:** the current genres, in the field, and the format of the list.
+- **Supporting detail:** none.
+
+The page has one field, with the current genres, so the admin adds or removes genres without typing the list again. The field uses the label, the hint and the validation of Add a festival (PB-01). After the save, the browser goes back to the page that opened the form, and that page shows the notice. The application checks the genres when it shows a page, so each warning and each proposal uses the new genres at once, with no new MusicBrainz request. The page does not explain this, because nothing on the page suggests that the matches or the searches change (CP-07).
+
+| Content | Decision | Reason |
+|---|---|---|
+| Link above the title: "Manage festivals", or "Artist matches for {festival}" | Keep visible | The way back to the page that opened the form. |
+| Page title "Change the expected genres of {festival}" | Keep visible | States the task and the festival (CT-04). |
+| Field "Expected genres" with the current genres, and the hint of Add a festival | Keep visible | The principal task. The hint prevents a probable error: the field takes a list. |
+| Button "Change the expected genres" | Keep visible | The principal action. |
+| Error summary "Correct the problem to change the expected genres", and the problem above the field | Keep visible, after a save with incorrect input | FN-03. It gets focus when the page opens. The field keeps the entered text. |
+| A separate fact with the current genres | Remove | The field already contains them (IA-03). |
+| Text about the matches or the searches after a change | Remove | CP-07. The notice gives the result. |
+
 ### Admin: artist matches
 
 - **Principal task:** match each lineup name that has no artist match. Check the genre warnings and the Spotify artists.
@@ -302,6 +324,8 @@ Each match with a Spotify artist gets predicted songs (#12, user story 65). Fest
 | Page title "Artist matches for {festival}" | Keep visible | States the task and the festival. |
 | Notice after a save | Keep visible, after a save only | States the saved match (CP-03). The warning notice also gives the genre warning. The page reads the match from the database (FN-02). |
 | Expected genres | Keep visible | The genre warnings compare with them. |
+| Link "Change the expected genres", below the expected genres | Keep visible, small | #31. The genre warnings on this page are the usual reason to change the genres. After the save, the browser comes back to this page. |
+| Notice "Changed the expected genres of {festival}" with "New expected genres: … N matches have a genre warning." | Keep visible, after a change of the expected genres from this page | CP-03. The admin changed the genres because of the warnings, so the notice gives the number that stays, also when it is 0 ("None of the matches has a genre warning."). The hint in the section "Artist matches" shows only when the number is more than 0. |
 | Section "Names without an artist match (N)" | Keep visible | The principal task. The count tells the admin how much work stays. |
 | "N names wait for the MusicBrainz search. The search does 1 name each second." and "Show the new results" | Keep visible, while names wait | Answers "where are the results?" and "how long?". |
 | Notice "The MusicBrainz search stopped", with the cause and "Search again" | Keep visible, after a failure only | FN-04 error state. |
@@ -541,7 +565,7 @@ The application has only a light colour scheme in version 1. The standards test 
 | Field with a problem | 4px strip in the problem colour on the left, the problem text above the input | Shows the field that needs a correction. The text also shows it without colour. |
 | Festival panel | Surface background, 1px rule border, radius 12px, no shadow | One festival on Manage festivals. The festivals are separate items that the admin scans (LY-02). |
 | Status label, badge | Badge background, ink text, radius 4px | A state ("Not published", "Your playlist is made", "New" after an artist name or a lineup name) or a Clashfinder mark ("Core page", "Official page") (DC-04). Not interactive, so no border and no pointer cursor. |
-| Facts | Label and value pairs. Two columns from 40rem width, one column on a narrow screen. A value can have a second line: an action link ("Change the lineup source"), or one list of a lineup change, with 0.25rem above. | The facts of a festival, or of the artist on Spotify artist for one name. |
+| Facts | Label and value pairs. Two columns from 40rem width, one column on a narrow screen. A value can have a second line: an action link ("Change the lineup source", "Change the expected genres"), or one list of a lineup change, with 0.25rem above. | The facts of a festival, or of the artist on Spotify artist for one name. |
 | Inline problem | 4px strip in the problem colour on the left, no background | A problem inside a panel, for example a failed lineup attempt. There is no panel in a panel. |
 | Page choice | Surface background, 1px rule border, radius 12px. When it is chosen: 2px link border and selected background. | One Clashfinder page in the search results, or one MusicBrainz artist or "No match" in the artist choices. The full label selects the radio button. A fact does not break across two lines. |
 | Lineup name item | 1px rule line above, no panel | One name on Admin: artist matches. The choices in it already have panels, so the item has no panel (no panel in a panel). |

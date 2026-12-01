@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readFestivalForm, readGenres, searchDates, validateFestival, type FestivalFormValues } from "../../src/festival-form.ts";
+import { readFestivalForm, readGenres, searchDates, validateExpectedGenres, validateFestival, type FestivalFormValues } from "../../src/festival-form.ts";
 
 const valid: FestivalFormValues = {
   name: "Download",
@@ -73,4 +73,23 @@ test("searchDates gives the festival dates only when both dates are valid", () =
   assert.deepEqual(searchDates(valid), { start: "2027-06-11", end: "2027-06-13" });
   assert.equal(searchDates({ ...valid, endDate: "" }), undefined);
   assert.equal(searchDates({ ...valid, endDate: "2027-06-01" }), undefined);
+});
+
+test("validateExpectedGenres gives the genres without duplicates, in the order that the admin entered them", () => {
+  assert.deepEqual(validateExpectedGenres("metal, hard rock, Metal,  punk rock "), { genres: ["metal", "hard rock", "punk rock"] });
+});
+
+test("validateExpectedGenres refuses missing, too many and too long genres, and tells how to correct them", () => {
+  assert.deepEqual(validateExpectedGenres(" , ,"), { problem: "Enter one or more expected genres." });
+  const genres = Array.from({ length: 21 }, (_, index) => `genre ${index}`);
+  assert.deepEqual(validateExpectedGenres(genres.join(", ")), { problem: "Enter a maximum of 20 expected genres." });
+  assert.ok("genres" in validateExpectedGenres(genres.slice(0, 20).join(", ")));
+  assert.deepEqual(validateExpectedGenres(`metal, ${"x".repeat(51)}`), { problem: "Enter each genre with 50 characters or fewer." });
+  assert.ok("genres" in validateExpectedGenres("x".repeat(50)));
+});
+
+test("validateFestival uses the same rules for the expected genres", () => {
+  assert.deepEqual(problemsFor({ expectedGenres: `metal, ${"x".repeat(51)}` }), {
+    expectedGenres: "Enter each genre with 50 characters or fewer.",
+  });
 });

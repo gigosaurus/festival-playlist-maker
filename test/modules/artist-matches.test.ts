@@ -2,11 +2,13 @@ import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 import {
   checkGenres,
+  countGenreWarnings,
   createArtistSearchQueue,
   festivalArtistMatches,
   findArtistMatch,
   proposeArtist,
   saveArtistMatch,
+  type ArtistMatch,
 } from "../../src/artist-matches.ts";
 import { openDatabase } from "../../src/database.ts";
 import { addFestival } from "../../src/festivals.ts";
@@ -130,6 +132,24 @@ test("the genre check gives a warning for an artist with none of the expected ge
   // "metalcore" is a different genre from "metal".
   assert.deepEqual(checkGenres({ ...prodigy!, genres: ["metalcore"] }, ["metal"]), { outcome: "no-expected-genre" });
   assert.deepEqual(checkGenres({ ...prodigy!, genres: ["hip-hop"] }, ["Hip Hop"]), { outcome: "agrees", genres: ["hip-hop"] });
+});
+
+test("the count of genre warnings uses the expected genres that it gets, and ignores “no match” marks", async (t) => {
+  const { musicBrainz } = setUp(t);
+  const [prodigy] = await searchFor(musicBrainz, "The Prodigy");
+  const [evanescence] = await searchFor(musicBrainz, "Evanescence");
+  const [turnstile] = await searchFor(musicBrainz, "Turnstile");
+  const matchedAt = new Date();
+  const names: { match?: ArtistMatch }[] = [
+    ...[prodigy!, evanescence!, turnstile!].map((artist) => ({ match: { kind: "artist" as const, artist, matchedAt } })),
+    { match: { kind: "no-match", matchedAt } },
+    {},
+  ];
+
+  assert.equal(countGenreWarnings(names, metal), 2);
+  // "punk" agrees with the US Turnstile, which has "hardcore punk".
+  assert.equal(countGenreWarnings(names, [...metal, "punk"]), 1);
+  assert.equal(countGenreWarnings(names, [...metal, "punk", "electronic"]), 0);
 });
 
 test("a match with a genre warning is saved", async (t) => {

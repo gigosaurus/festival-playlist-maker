@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 import { saveArtistMatch } from "../../src/artist-matches.ts";
 import { openDatabase } from "../../src/database.ts";
-import { addFestival, findFestivalForAdmin, findPublishedFestival, listPublishedFestivals, londonDate, publishFestival } from "../../src/festivals.ts";
+import { addFestival, changeExpectedGenres, findFestivalForAdmin, findPublishedFestival, listPublishedFestivals, londonDate, publishFestival } from "../../src/festivals.ts";
 import { getFestivalLineup } from "../../src/lineups.ts";
 import type { MusicBrainzArtist } from "../../src/musicbrainz.ts";
 import { FakeClock } from "../support/fake-clock.ts";
@@ -112,4 +112,19 @@ test("the admin cannot publish a festival without a lineup", async (t) => {
 
   assert.deepEqual(publishFestival(database, id), { outcome: "no-lineup" });
   assert.equal(findFestivalForAdmin(database, id)?.published, false);
+});
+
+test("the admin changes the expected genres, and the artist matches stay", async (t) => {
+  const { database, clock, addFestivalWith } = setUp(t);
+  const id = await addFestivalWith("Download", ["Bring Me The Horizon"]);
+  const other = await addFestivalWith("Slam Dunk", []);
+  changeExpectedGenres(database, other, ["pop punk"]);
+  saveArtistMatch(database, clock, "Bring Me The Horizon", { kind: "artist", artist: bringMeTheHorizon });
+
+  changeExpectedGenres(database, id, ["metal", "punk rock"]);
+  changeExpectedGenres(database, id, ["punk rock", "Metal", "hard rock"]);
+
+  assert.deepEqual(findFestivalForAdmin(database, id)?.expectedGenres, ["punk rock", "Metal", "hard rock"]);
+  assert.deepEqual(findFestivalForAdmin(database, other)?.expectedGenres, ["pop punk"]);
+  assert.deepEqual(publishFestival(database, id), { outcome: "published" });
 });
