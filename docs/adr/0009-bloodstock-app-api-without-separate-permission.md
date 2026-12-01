@@ -15,7 +15,8 @@ The application is a personal project. It sends only the request that the app se
 
 ## Rules for the application
 
-- Send only the request in the lineup source document.
+- Send only the request in the lineup source document: `getLineup` without a parameter.
+- Do not send `getLineup` with the parameter `editionId`. The app has this parameter, but it is not known when the app sends it. On 1 December 2026, the project sent it one time to record the Bloodstock Open Air 2025 lineup for the tests (#24).
 - Do not send requests to the other API Gateway address, to Supabase, to `updates.meliora.ltd` or to other endpoints of the app.
 - Keep each lineup in the database. Get a lineup again only when the admin asks for it, or for the daily lineup check (#17): a maximum of 1 lineup for each published festival each day, until the festival starts.
 - When the API gives an error, stop and show the error to the admin. Do not try the request again automatically.
@@ -25,5 +26,5 @@ The application is a personal project. It sends only the request that the app se
 ## Consequences
 
 - If Meliora Software or Bloodstock asks the project to stop, the application must stop, and this ADR needs a change. Clashfinder is the fallback lineup source.
-- The response contains only one festival. Between two Bloodstock Open Air festivals, it can contain a different festival, for example Winter Gathering. The lineup source must make sure that the response contains the correct festival.
+- The response contains only one festival: the current festival of the app. Between two Bloodstock Open Air festivals, it can contain a different festival, for example Winter Gathering. The lineup source must make sure that the response contains the correct festival. Until the app changes to the next Bloodstock Open Air, the lineup check of that festival fails with a cause, and the admin can use Clashfinder.
 - A new app version can change the base address. Then the admin must get the new address from the app.

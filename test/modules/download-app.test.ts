@@ -232,6 +232,7 @@ test("a failure of the Download app records the cause and keeps the stored lineu
     clashfinder: { getLineup: () => assert.fail("Clashfinder is not the source.") },
     downloadApp,
     slamDunkApp: { getLineup: () => assert.fail("The Slam Dunk app is not the source.") },
+    bloodstockApp: { getLineup: () => assert.fail("The Bloodstock app is not the source.") },
   });
 
   assert.equal((await getFestivalLineup(database, source, clock, id)).outcome, "got");

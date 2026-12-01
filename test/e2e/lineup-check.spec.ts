@@ -4,6 +4,7 @@ import { download2027Response, signedExportUrl } from "../support/clashfinder.ts
 import { downloadAppStagesUrl } from "../../src/download-app.ts";
 import { formatDateRange } from "../../src/pages/format.ts";
 import { event2027Response } from "../support/slam-dunk-app.ts";
+import { bloodstock2025Response } from "../support/bloodstock-app.ts";
 import { expect, test, testAdmin, testUser, type TestServer } from "./fixtures.ts";
 
 async function axeViolations(page: Page) {
@@ -22,6 +23,19 @@ function addDownload(testServer: TestServer): Promise<number> {
     startDate: "2027-06-11",
     endDate: "2027-06-13",
     artists: ["Turnstile", "Evanescence", "Ghost"].map((name) => ({ name, genres: ["metal"] })),
+    noMatch: [],
+  });
+}
+
+// A published Bloodstock festival with 2 artists. Its lineup source is the Clashfinder page "test".
+// The recorded Bloodstock app responses have Bloodstock Open Air 2025 and Winter Gathering 2026.
+function addBloodstock(testServer: TestServer, year: number): Promise<number> {
+  return testServer.addPublishedFestival({
+    name: "Bloodstock",
+    year,
+    startDate: `${year}-08-07`,
+    endDate: `${year}-08-10`,
+    artists: ["Gojira", "Ghost"].map((name) => ({ name, genres: ["metal"] })),
     noMatch: [],
   });
 }
@@ -317,21 +331,92 @@ test.describe("admin", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
-  test("a festival that is not Download or Slam Dunk has no festival app choice", async ({ page, testServer }) => {
+  test("the admin chooses the Bloodstock app as the lineup source, and then changes back to Clashfinder", async ({
+    page,
+    clashfinder,
+    bloodstockApp,
+    testServer,
+  }) => {
+    await addBloodstock(testServer, 2025);
+    await bloodstockApp.willGiveLineup(bloodstock2025Response);
+    await testServer.setTime(new Date("2025-07-01T07:00:00Z"));
+    await page.goto("/admin/festivals/1/lineup-source");
+
+    await expect(page.getByRole("heading", { level: 2, name: "New lineup source: Bloodstock app" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "New lineup source: Slam Dunk app" })).toHaveCount(0);
+    expect(await axeViolations(page)).toEqual([]);
+    await page.getByRole("button", { name: "Change the lineup source to the Bloodstock app" }).click();
+
+    await expect(page).toHaveURL("/admin/festivals?source=1");
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Bloodstock 2025" });
+    // "Gojira" is also on the Clashfinder page, so it is not a new name.
+    await expect(notice).toContainText("Got 154 lineup names from the Bloodstock app. The lineup check found 153 new names and 1 removed name.");
+    const festival = page.getByRole("article", { name: "Bloodstock 2025" });
+    await expect(festival.locator(".facts div", { hasText: "Lineup source" }).first()).toContainText("Bloodstock app");
+    await expect(festival).toContainText("154 lineup names, from 1 July 2025 at 08:00");
+
+    // The admin gets the lineup again on the next day. The response has no ETag, so the
+    // application gets all of it. The notice does not repeat the earlier change.
+    await testServer.setTime(new Date("2025-07-02T07:00:00Z"));
+    await page.goto("/admin/festivals/1/lineup-source");
+    await expect(page.getByRole("heading", { level: 2, name: "Bloodstock app", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Get the lineup from the Bloodstock app again" }).click();
+    await expect(page.getByRole("region", { name: "Got the lineup of Bloodstock 2025" })).toHaveText(
+      /^\s*Got the lineup of Bloodstock 2025\s*154 lineup names from the Bloodstock app\.\s*$/,
+    );
+    await expect(festival).toContainText("154 lineup names, from 2 July 2025 at 08:00");
+    const appRequests = (await testServer.sentHttpRequests()).filter((request) => request.url.startsWith("https://pt91kkfvwc.execute-api."));
+    expect(appRequests.length).toBe(2);
+
+    // Clashfinder stays the fallback.
+    await clashfinder.willGiveList();
+    await clashfinder.willGiveLineup("download27", download2027Response);
+    await page.goto("/admin/festivals/1/lineup-source?search=Download");
+    await page.getByRole("radio", { name: "Download Festival 2027" }).check();
+    await page.getByRole("button", { name: "Change the lineup source", exact: true }).click();
+    await expect(page.getByRole("region", { name: "Changed the lineup source of Bloodstock 2025" })).toContainText(
+      "Got 10 lineup names from Clashfinder.",
+    );
+  });
+
+  test("the Bloodstock app with a different festival shows the cause, and the festival keeps its lineup", async ({
+    page,
+    bloodstockApp,
+    testServer,
+  }) => {
+    await addBloodstock(testServer, 2027);
+    // On 30 November 2026, the current festival of the app is Winter Gathering 2026.
+    await bloodstockApp.willGiveLineup();
+
+    await page.goto("/admin/festivals/1/lineup-source");
+    await page.getByRole("button", { name: "Change the lineup source to the Bloodstock app" }).click();
+
+    const notice = page.getByRole("region", { name: "Changed the lineup source of Bloodstock 2027" });
+    await expect(notice).toContainText("The application did not get the lineup from the new source.");
+    const festival = page.getByRole("article", { name: "Bloodstock 2027" });
+    await expect(festival).toContainText("2 lineup names, from 15 January 2027 at 12:00");
+    await expect(festival).toContainText(
+      "The Bloodstock app has Winter Gathering 2026 (5 December 2026), not Bloodstock 2027. The app does not have the lineup of Bloodstock 2027 yet.",
+    );
+    expect(await axeViolations(page)).toEqual([]);
+  });
+
+  test("a festival that is not Download, Slam Dunk or Bloodstock has no festival app choice", async ({ page, testServer }) => {
     await testServer.addPublishedFestival({
-      name: "Bloodstock",
+      name: "Wacken Open Air",
       year: 2027,
-      startDate: "2027-08-12",
-      endDate: "2027-08-15",
+      startDate: "2027-07-29",
+      endDate: "2027-07-31",
       artists: [{ name: "Ghost", genres: ["metal"] }],
       noMatch: [],
     });
     await page.goto("/admin/festivals/1/lineup-source");
     await expect(page.getByRole("heading", { name: "New lineup source: Download app" })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "New lineup source: Slam Dunk app" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "New lineup source: Bloodstock app" })).toHaveCount(0);
 
     const origin = new URL(page.url()).origin;
-    for (const source of ["download-app", "slam-dunk-app"]) {
+    for (const source of ["download-app", "slam-dunk-app", "bloodstock-app"]) {
       const post = await page.request.post("/admin/festivals/1/lineup-source", { form: { source }, headers: { origin } });
       expect(post.status()).toBe(400);
     }

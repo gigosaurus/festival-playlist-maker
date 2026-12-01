@@ -15,17 +15,18 @@ export interface LineupSourcePageState {
   search?: ClashfinderSearch;
   // The problem of the field "page" after "Change the lineup source".
   problem?: string;
-  // Only a Download festival or a Slam Dunk festival has this choice.
+  // Only a Download, Slam Dunk or Bloodstock festival has this choice.
   festivalApp?: FestivalAppChoice;
 }
 
 // The festival app that the admin can choose. available: false for the Download
-// app when the .env file has no DOWNLOAD_APP_KEY. The Slam Dunk app needs no setting.
-export type FestivalAppChoice = { source: "download-app" | "slam-dunk-app"; available: boolean };
+// app when the .env file has no DOWNLOAD_APP_KEY. The other apps need no setting.
+export type FestivalAppChoice = { source: "download-app" | "slam-dunk-app" | "bloodstock-app"; available: boolean };
 
 const appNames: Record<FestivalAppChoice["source"], string> = {
   "download-app": "Download app",
   "slam-dunk-app": "Slam Dunk app",
+  "bloodstock-app": "Bloodstock app",
 };
 
 // The lineup source of a festival, with a link to the Clashfinder page.
@@ -36,7 +37,7 @@ export function lineupSourceText(source: LineupSourceSettings) {
 }
 
 // The admin changes the lineup source (user story 50): a different Clashfinder
-// page, or the festival app for a Download or Slam Dunk festival (ADR-0004).
+// page, or the festival app for a Download, Slam Dunk or Bloodstock festival (ADR-0004).
 export function lineupSourcePage(user: User, { festival, searchText, chosen, search, problem, festivalApp }: LineupSourcePageState) {
   const title = `${festival.name} ${festival.year}`;
   const source = festival.lineupSource;
