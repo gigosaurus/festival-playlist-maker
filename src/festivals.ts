@@ -144,6 +144,19 @@ export function changeExpectedGenres(database: Database, id: number, genres: str
   }
 }
 
+// The admin deletes a festival, for example after an incorrect name. The foreign keys
+// delete its expected genres, lineup names, interest levels and playlists. The
+// artist matches belong to the name text, so they stay for the next festival.
+export function deleteFestival(database: Database, id: number): void {
+  database.prepare("DELETE FROM festival WHERE id = ?").run(id);
+}
+
+// The number of users that made a playlist for the festival.
+export function countPlaylists(database: Database, id: number): number {
+  const row = database.prepare("SELECT count(*) AS playlists FROM playlist WHERE festival_id = ?").get(id) as { playlists: number };
+  return row.playlists;
+}
+
 // All festivals, the festival with the latest start date first.
 export function listFestivalsForAdmin(database: Database): AdminFestival[] {
   const rows = database

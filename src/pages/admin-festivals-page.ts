@@ -1,5 +1,6 @@
 import { html } from "hono/html";
 import { lineupSourceName } from "../lineup-source.ts";
+import { festivalDeletedNotice } from "./delete-festival-page.ts";
 import { genresChangedNotice } from "./expected-genres-page.ts";
 import { lineupSourceText } from "./lineup-source-page.ts";
 import type { AdminFestival } from "../festivals.ts";
@@ -19,6 +20,8 @@ export type LastAction =
 export interface AdminFestivalsPageState {
   festivals: AdminFestival[];
   lastAction: LastAction | undefined;
+  // The name and the year of the festival that the admin deleted, after "Delete the festival".
+  deleted?: string;
   // For each festival ID, the number of current lineup names without an artist match.
   unmatchedNames: ReadonlyMap<number, number>;
   // For each festival ID, the last lineup check that changed the lineup.
@@ -40,6 +43,7 @@ export function adminFestivalsPage(user: User, state: AdminFestivalsPageState) {
     body: html`
       <h1>Manage festivals</h1>
       ${lastAction ? lastActionNotice(lastAction, state.lineupChanges.get(lastAction.festival.id)) : ""}
+      ${state.deleted !== undefined ? festivalDeletedNotice(state.deleted) : ""}
       <p><a class="button" href="/admin/festivals/new">Add a festival</a></p>
       ${festivals.length === 0 ? emptyState() : festivalList(state)}
     `,
@@ -122,6 +126,10 @@ function festivalItem(festival: AdminFestival, state: AdminFestivalsPageState) {
             for <span data-external-text>${title}</span></span>
         </button>
       </form>
+      <p class="festival-delete">
+        <a href="/admin/festivals/${festival.id}/delete">Delete the festival<span class="visually-hidden">
+          <span data-external-text>${title}</span></span></a>
+      </p>
     </article>
   `;
 }

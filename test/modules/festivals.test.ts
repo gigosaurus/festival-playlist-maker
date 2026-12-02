@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 import { saveArtistMatch } from "../../src/artist-matches.ts";
 import { openDatabase } from "../../src/database.ts";
-import { addFestival, changeExpectedGenres, findFestivalForAdmin, findPublishedFestival, listPublishedFestivals, londonDate, publishFestival } from "../../src/festivals.ts";
+import { addFestival, changeExpectedGenres, countPlaylists, deleteFestival, findFestivalForAdmin, findPublishedFestival, listPublishedFestivals, londonDate, publishFestival } from "../../src/festivals.ts";
 import { getFestivalLineup } from "../../src/lineups.ts";
 import type { MusicBrainzArtist } from "../../src/musicbrainz.ts";
 import { FakeClock } from "../support/fake-clock.ts";
@@ -127,4 +127,34 @@ test("the admin changes the expected genres, and the artist matches stay", async
   assert.deepEqual(findFestivalForAdmin(database, id)?.expectedGenres, ["punk rock", "Metal", "hard rock"]);
   assert.deepEqual(findFestivalForAdmin(database, other)?.expectedGenres, ["pop punk"]);
   assert.deepEqual(publishFestival(database, id), { outcome: "published" });
+});
+
+test("deleteFestival deletes the festival with its lineup, interest levels and playlists, and keeps the artist matches", async (t) => {
+  const { database, clock, addFestivalWith } = setUp(t);
+  const typo = await addFestivalWith("Downlaod", ["Bring Me The Horizon"]);
+  const other = await addFestivalWith("Download", ["Bring Me The Horizon"]);
+  saveArtistMatch(database, clock, "Bring Me The Horizon", { kind: "artist", artist: bringMeTheHorizon });
+  const userId = Number(
+    database.prepare("INSERT INTO user (spotify_user_id, display_name, refresh_token) VALUES ('alex', 'Alex', 'token')").run().lastInsertRowid,
+  );
+  const nameId = (festivalId: number) =>
+    (database.prepare("SELECT id FROM lineup_name WHERE festival_id = ?").get(festivalId) as { id: number }).id;
+  for (const festivalId of [typo, other]) {
+    database.prepare("INSERT INTO interest_level (user_id, lineup_name_id, level) VALUES (?, ?, 'keen')").run(userId, nameId(festivalId));
+    database
+      .prepare("INSERT INTO playlist (user_id, festival_id, spotify_id, address, made_at) VALUES (?, ?, 'p', 'https://open.spotify.com/playlist/p', '2027-01-15')")
+      .run(userId, festivalId);
+  }
+  const rows = (table: string) => (database.prepare(`SELECT count(*) AS rows FROM ${table}`).get() as { rows: number }).rows;
+  assert.equal(countPlaylists(database, typo), 1);
+
+  deleteFestival(database, typo);
+
+  assert.equal(findFestivalForAdmin(database, typo), undefined);
+  assert.notEqual(findFestivalForAdmin(database, other), undefined);
+  assert.equal(countPlaylists(database, typo), 0);
+  assert.equal(rows("lineup_name"), 1);
+  assert.equal(rows("interest_level"), 1);
+  assert.equal(rows("playlist"), 1);
+  assert.equal(rows("artist_match"), 1);
 });
