@@ -51,6 +51,19 @@ export const musicbrainzOrigin = "https://musicbrainz.org";
 // per second". The pause starts at the end of each response, so the average is lower.
 export const musicbrainzRequestDelay = 1_000;
 
+// MusicBrainz gives status 503 when a client sends too many requests, and also
+// when the complete service is busy. Then the response has "X-RateLimit-Zone:
+// global" or "search" and "Retry-After: 1". On 2 December 2026, MusicBrainz
+// refused approximately 4 of each 10 requests in this way, at 1 request each
+// second. After status 503, the HTTP client waits and sends the request again,
+// with a longer wait each time. It waits for Retry-After when that is longer.
+// The other MusicBrainz requests wait in the queue. After the last wait, the
+// response with status 503 goes to the caller.
+export const musicbrainzBusyWaits = [1_000, 2_000, 4_000, 8_000, 15_000, 15_000, 15_000];
+
+// The number of times that the HTTP client sends a MusicBrainz request before it gives status 503 to the caller.
+export const musicbrainzAttempts = musicbrainzBusyWaits.length + 1;
+
 export const spotifyApiOrigin = "https://api.spotify.com";
 
 // Spotify does not publish the rate limit. It counts the requests in a rolling
@@ -138,10 +151,16 @@ export function withServiceRules(transport: HttpClient, settings: Settings, cloc
         return Promise.reject(new Error(`ADR-0009 does not permit requests to ${request.url}.`));
       }
       if (origin === musicbrainzOrigin) {
-        return musicbrainzQueue(() => {
+        return musicbrainzQueue(async () => {
           const identified = new Request(request);
           identified.headers.set("user-agent", musicbrainzUserAgent(settings));
-          return transport.send(identified);
+          for (const wait of [...musicbrainzBusyWaits, undefined]) {
+            const response = await transport.send(identified.clone());
+            if (response.status !== 503 || wait === undefined) return response;
+            await response.body?.cancel();
+            await clock.sleep(Math.max(wait, retryAfter(response.headers.get("retry-after")) ?? 0));
+          }
+          throw new Error("Unreachable");
         });
       }
       return transport.send(request);

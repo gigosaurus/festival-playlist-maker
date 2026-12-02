@@ -162,7 +162,7 @@ Copy this record for the next audit. Change only the results that the new change
 | Change a match with the search text "BMTH". | Pass |
 | Save without a choice. The problem shows. | Pass |
 | Add a second festival with the same lineup. Bring Me The Horizon has its match. | Pass |
-| MusicBrainz gives status 503. The searches stop, the cause shows, and "Search again" completes them. | Pass |
+| MusicBrainz gives status 503. The searches stop, the cause shows, and "Search again" completes them. | Pass. Since 2 December 2026, the HTTP client first sends the request again a maximum of 7 times, with waits of 1, 2, 4, 8, 15, 15 and 15 seconds, or Retry-After when it is longer. The cause then says "8 times". |
 | Save a match with the keyboard only. | Pass |
 | As a user who is not the admin, open the pages and send the forms. Each gives status 403. | Pass |
 | Look at Admin: artist matches at 360, 768 and 1280 px, and on Pixel 7. Nothing overlaps or is cut off. | Pass |

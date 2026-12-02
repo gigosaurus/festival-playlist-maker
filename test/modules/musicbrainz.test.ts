@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { musicbrainzRequestDelay, withServiceRules } from "../../src/http-client.ts";
+import { musicbrainzBusyWaits, musicbrainzRequestDelay, withServiceRules } from "../../src/http-client.ts";
 import { createMusicBrainz, musicbrainzSearchUrl } from "../../src/musicbrainz.ts";
 import { FakeClock } from "../support/fake-clock.ts";
 import { FakeHttpClient } from "../support/fake-http-client.ts";
@@ -74,18 +74,41 @@ test("the search text is escaped, and a MusicBrainz address searches for its art
   );
 });
 
-test("the module sends a request again after status 503, a maximum of 2 times", async () => {
-  const { transport, musicBrainz } = setUp();
+test("after status 503, the HTTP client waits longer each time and sends the request again, a maximum of 7 times", async () => {
+  const { transport, clock, musicBrainz } = setUp();
   respondWithRecordedMusicBrainz((method, url, response) => transport.respondTo(method, url, response));
   transport.respondTo("GET", musicbrainzSearchUrl("Ghost"), busyResponse);
+  await musicBrainz.searchArtists("Turnstile");
+  clock.sleeps.length = 0;
 
   const result = await musicBrainz.searchArtists("Ghost");
 
   assert.deepEqual(result, {
     outcome: "failed",
-    cause: "MusicBrainz was busy and refused the request 3 times (status 503). Try again in some minutes.",
+    cause: "MusicBrainz was busy and refused the request 8 times (status 503). Try again in some minutes.",
   });
-  assert.equal(transport.requests.filter(({ url }) => url === musicbrainzSearchUrl("Ghost")).length, 3);
+  assert.equal(transport.requests.filter(({ url }) => url === musicbrainzSearchUrl("Ghost")).length, 8);
+  assert.deepEqual(clock.sleeps, [musicbrainzRequestDelay, ...musicbrainzBusyWaits]);
+});
+
+test("after status 503, the HTTP client waits for Retry-After when it is longer", async () => {
+  const { transport, clock, musicBrainz } = setUp();
+  respondWithRecordedMusicBrainz((method, url, response) => transport.respondTo(method, url, response));
+  await musicBrainz.searchArtists("Turnstile");
+  let busy = 2;
+  const send = transport.send.bind(transport);
+  transport.send = async (request) => {
+    if (request.url === musicbrainzSearchUrl("Ghost") && busy-- > 0) {
+      return new Response(busyResponse.body, { status: 503, headers: { "retry-after": "3" } });
+    }
+    return send(request);
+  };
+  clock.sleeps.length = 0;
+
+  const result = await musicBrainz.searchArtists("Ghost");
+
+  assert.equal(result.outcome, "found");
+  assert.deepEqual(clock.sleeps, [musicbrainzRequestDelay, 3_000, 3_000]);
 });
 
 test("a network failure gives the cause", async () => {
