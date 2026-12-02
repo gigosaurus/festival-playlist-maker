@@ -56,6 +56,41 @@ docker compose up --build
 
 The database file is on the `festival-playlist-maker_database` volume, at `/data/festival-playlist-maker.sqlite` in the container. The application creates or migrates the database schema when it starts.
 
+The container port is open only on `127.0.0.1`. Set `HOST_PORT` in the .env file to use a different port on the computer.
+
+## Deploy to a server
+
+The deploy scripts copy the last commit to a server over SSH and start it with Docker Compose. The server must have Docker, the Docker Compose plugin and a reverse proxy that gives the HTTPS address.
+
+Before the first deploy, prepare the server one time. Copy the setup script to the server and run it as the deploy user:
+
+```sh
+scp scripts/setup-server.sh user@host:
+ssh -t user@host bash setup-server.sh
+```
+
+The default deploy directory is `/opt/festival-playlist-maker`. To use a different directory, add `--path <directory>`. The script makes the directory and an empty `.env` file in it. Then do these steps on the server:
+
+1. Add the settings to the `.env` file in the deploy directory (see [Configuration](#configuration)).
+2. Set `SPOTIFY_REDIRECT_URI` to the HTTPS address of the application.
+3. Configure the reverse proxy to send the requests to `http://127.0.0.1:3000`, or to the `HOST_PORT` in the `.env` file.
+
+To deploy, commit the changes. Then run this command on your computer:
+
+```sh
+scripts/deploy.sh user@host
+```
+
+The deploy does these steps:
+
+1. It builds the image `festival-playlist-maker:<commit>` on the server.
+2. It makes a backup of the database in `/data/backups/` on the database volume.
+3. It starts the new release and checks that the application answers in 60 seconds.
+4. If the application does not answer, it starts the previous release again.
+5. It keeps the last 5 releases and the last 5 database backups. Set `KEEP_RELEASES` to keep a different number.
+
+The comment at the start of `scripts/deploy.sh` gives the other settings, for example `DEPLOY_SSH_PORT` and `DEPLOY_SSH_KEY`.
+
 ## Run without a container
 
 You need Node.js 26 or later. Node.js runs the TypeScript files directly, so there is no build step.

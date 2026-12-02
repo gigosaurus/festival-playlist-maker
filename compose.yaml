@@ -4,9 +4,11 @@ name: festival-playlist-maker
 services:
   app:
     build: .
-    image: festival-playlist-maker
+    # scripts/deploy.sh sets IMAGE_TAG to the commit, so each release has its own image.
+    image: festival-playlist-maker:${IMAGE_TAG:-latest}
+    # Only this computer can connect. On a server, a reverse proxy gives the HTTPS address.
     ports:
-      - "3000:3000"
+      - "127.0.0.1:${HOST_PORT:-3000}:3000"
     volumes:
       - database:/data
     restart: unless-stopped
