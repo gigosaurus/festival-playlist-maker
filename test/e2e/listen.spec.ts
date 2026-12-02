@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { accessibilityTags, axe } from "./axe.ts";
 import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures.ts";
 import { fallbackArtist, largeFestival, testSetlistFmAddress, testSpotifyArtistId, testTrackId } from "./large-lineup.ts";
@@ -35,11 +35,11 @@ function player(page: Page, artist: string) {
 }
 
 async function axeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
+  const results = await axe(page)
     .include(".lineup")
     // Spotify draws the content of the player, so the check does not include the document in the iframe.
     .exclude(".listen-embed iframe")
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    .withTags(accessibilityTags)
     .analyze();
   return results.violations;
 }

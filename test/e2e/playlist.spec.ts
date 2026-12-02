@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { accessibilityTags, axe } from "./axe.ts";
 import type { Page } from "@playwright/test";
 import { spotifyMyPlaylistsUrl, spotifyPlaylistItemsUrl } from "../../src/spotify.ts";
 import { forbiddenResponse, rateLimitResponse, testPlaylistId } from "../support/spotify.ts";
@@ -24,8 +24,8 @@ function level(page: Page, artist: string, name: string) {
 }
 
 async function axeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+  const results = await axe(page)
+    .withTags(accessibilityTags)
     .analyze();
   return results.violations;
 }

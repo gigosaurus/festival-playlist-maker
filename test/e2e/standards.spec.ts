@@ -7,7 +7,7 @@
 // Text that comes from a lineup source or from Spotify (for example an artist
 // name) is not interface text. Put it in an element with the attribute
 // data-external-text, and the text checks ignore it.
-import AxeBuilder from "@axe-core/playwright";
+import { axe } from "./axe.ts";
 import type { Page } from "@playwright/test";
 import { recordedLineup } from "../support/download-app.ts";
 import { slamDunkAppEventUrl } from "../../src/slam-dunk-app.ts";
@@ -20,7 +20,7 @@ import { respondWithRecordedSetlistFm, setlistFmRecordedAt, setlistFmSetlistsUrl
 import { quotaExceededResponse, spotifyArtistUrl, spotifyIds } from "../support/spotify.ts";
 import { matchNames } from "./artist-match-steps.ts";
 import { largeFestival, testTrackId } from "./large-lineup.ts";
-import { expect, test, testAdmin, testUser, type Clashfinder, type MusicBrainz, type Spotify, type TestServer } from "./fixtures.ts";
+import { expect, recorded, test, testAdmin, testUser, type Clashfinder, type MusicBrainz, type Spotify, type TestServer } from "./fixtures.ts";
 
 interface StandardsPage {
   name: string;
@@ -81,9 +81,7 @@ const turnstile = 4;
 // with the long look-back mark (#14). The time is the time of the setlist.fm recording.
 async function matchRageAgainstTheMachine(page: Page, clashfinder: Clashfinder, musicBrainz: MusicBrainz, spotify: Spotify, testServer: TestServer) {
   await testServer.setTime(setlistFmRecordedAt);
-  const responses: Promise<void>[] = [];
-  respondWithRecordedSetlistFm((method, url, response) => responses.push(testServer.respondTo(method, url, response)));
-  await Promise.all(responses);
+  await testServer.respondToAll(recorded(respondWithRecordedSetlistFm));
   await spotify.willGiveRecordedArtists();
   await addDownloadAndSearch(page, clashfinder, musicBrainz);
   await page.goto(`${artistMatches}/${turnstile}?search=${encodeURIComponent("Rage Against the Machine")}`);
@@ -99,9 +97,7 @@ async function matchRageAgainstTheMachine(page: Page, clashfinder: Clashfinder, 
 // The time is the time of the setlist.fm recording.
 async function matchBringMeTheHorizon(page: Page, clashfinder: Clashfinder, musicBrainz: MusicBrainz, spotify: Spotify, testServer: TestServer) {
   await testServer.setTime(setlistFmRecordedAt);
-  const responses: Promise<void>[] = [];
-  respondWithRecordedSetlistFm((method, url, response) => responses.push(testServer.respondTo(method, url, response)));
-  await Promise.all(responses);
+  await testServer.respondToAll(recorded(respondWithRecordedSetlistFm));
   await spotify.willGiveRecordedArtists();
   await addDownloadAndSearch(page, clashfinder, musicBrainz);
   await page.getByRole("button", { name: "Save the match for Bring Me The Horizon" }).click();
@@ -305,7 +301,7 @@ const pages: StandardsPage[] = [
     user: testAdmin,
     setUp: async (page, clashfinder, _musicBrainz, _spotify, testServer) => {
       await checkPublishedDownload(clashfinder, testServer, download2027Response);
-      await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, response)));
+      await testServer.respondToAll(recordedLineup.map(([url, response]) => ({ method: "GET", url, response })));
       await page.goto("/admin/festivals/1/lineup-source");
       await page.getByRole("button", { name: "Change the lineup source to the Download app" }).click();
       await expect(page).toHaveURL(/source=1/);
@@ -521,64 +517,56 @@ const placeholderText =
 const contraction =
   /\b[a-z]+n['’]t\b|\b[a-z]+['’](re|ve|ll|d|m)\b|\b(it|that|there|what|here|who|where|let|he|she)['’]s\b/i;
 
+// One test for each page state: the set-up and the log in are slow, so each page
+// state gets them one time. Each check is a step. The checks use soft assertions,
+// so that the result of each check shows when a different check fails.
 for (const { name, path, user, setUp } of pages) {
-  test.describe(name, () => {
-    if (user || setUp) {
-      test.beforeEach(async ({ logIn, page, clashfinder, musicBrainz, spotify, testServer }) => {
-        if (user) await logIn(user);
-        if (setUp) await setUp(page, clashfinder, musicBrainz, spotify, testServer);
-      });
-    }
+  test(name, async ({ logIn, page, request, clashfinder, musicBrainz, spotify, testServer }) => {
+    if (user) await logIn(user);
+    if (setUp) await setUp(page, clashfinder, musicBrainz, spotify, testServer);
+    await page.goto(path);
 
-    test("VS-05: text has sufficient colour contrast", async ({ page }) => {
-      await page.goto(path);
-
-      const results = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
-      expect(results.violations, "Text with insufficient contrast").toEqual([]);
+    await test.step("VS-05: text has sufficient colour contrast", async () => {
+      const results = await axe(page).withRules(["color-contrast"]).analyze();
+      expect.soft(results.violations, "Text with insufficient contrast").toEqual([]);
       // axe cannot measure some backgrounds, for example gradients and images.
       // Such text needs a check by a person, so the test fails.
-      expect(results.incomplete, "Text with a background that axe cannot measure").toEqual([]);
+      expect.soft(results.incomplete, "Text with a background that axe cannot measure").toEqual([]);
     });
 
-    test("PB-04: page metadata identifies the application", async ({ page, request }) => {
-      await page.goto(path);
-
+    await test.step("PB-04: page metadata identifies the application", async () => {
       const title = await page.title();
-      expect(title).toMatch(/^.+ – Festival Playlist Maker$/);
-      expect(title).not.toMatch(templateNames);
+      expect.soft(title).toMatch(/^.+ – Festival Playlist Maker$/);
+      expect.soft(title).not.toMatch(templateNames);
 
       const description = await page.locator('meta[name="description"]').getAttribute("content");
-      expect(description?.length ?? 0, "The page needs a description").toBeGreaterThan(20);
-      expect(description).not.toMatch(templateNames);
+      expect.soft(description?.length ?? 0, "The page needs a description").toBeGreaterThan(20);
+      expect.soft(description).not.toMatch(templateNames);
 
-      await expect(page.locator("html")).toHaveAttribute("lang", "en-GB");
+      await expect.soft(page.locator("html")).toHaveAttribute("lang", "en-GB");
 
       const icon = await page.locator('link[rel="icon"]').getAttribute("href");
-      expect(icon, "The page needs a browser icon").toBeTruthy();
-      const iconResponse = await request.get(icon!);
-      expect(iconResponse.ok()).toBe(true);
-      expect(iconResponse.headers()["content-type"]).toMatch(/^image\//);
-      expect(await iconResponse.text()).toContain("Festival Playlist Maker");
+      expect.soft(icon, "The page needs a browser icon").toBeTruthy();
+      if (!icon) return;
+      const iconResponse = await request.get(icon);
+      expect.soft(iconResponse.ok()).toBe(true);
+      expect.soft(iconResponse.headers()["content-type"]).toMatch(/^image\//);
+      expect.soft(await iconResponse.text()).toContain("Festival Playlist Maker");
     });
 
-    test("CT-06: the page has no placeholder text or generation comments", async ({ page }) => {
-      await page.goto(path);
-
-      for (const text of await interfaceText(page)) {
-        expect(text, "Placeholder text").not.toMatch(placeholderText);
-      }
+    await test.step("CT-06: the page has no placeholder text or generation comments", async () => {
+      const texts = await interfaceText(page);
+      expect.soft(texts.filter((text) => placeholderText.test(text)), "Placeholder text").toEqual([]);
       const comments = await page.evaluate(() => {
         const walker = document.createTreeWalker(document, NodeFilter.SHOW_COMMENT);
         const found: string[] = [];
         while (walker.nextNode()) found.push(walker.currentNode.nodeValue ?? "");
         return found;
       });
-      expect(comments, "HTML comments in the published page").toEqual([]);
+      expect.soft(comments, "HTML comments in the published page").toEqual([]);
     });
 
-    test("VS-06: no label has uppercase text with increased letter spacing", async ({ page }) => {
-      await page.goto(path);
-
+    await test.step("VS-06: no label has uppercase text with increased letter spacing", async () => {
       const uppercaseLabels = await page.evaluate(() =>
         [...document.body.querySelectorAll<HTMLElement>("*")]
           .filter((element) => [...element.childNodes].some((node) => node.nodeType === Node.TEXT_NODE && node.textContent!.trim()))
@@ -591,12 +579,10 @@ for (const { name, path, user, setUp } of pages) {
           })
           .map((element) => element.outerHTML.slice(0, 120)),
       );
-      expect(uppercaseLabels).toEqual([]);
+      expect.soft(uppercaseLabels).toEqual([]);
     });
 
-    test("IN-04: each animation is in the motion inventory", async ({ page }) => {
-      await page.goto(path);
-
+    await test.step("IN-04: each animation is in the motion inventory", async () => {
       const unlisted = await page.evaluate((inventory) => {
         const listed = (element: Element) => inventory.some((selector) => element.matches(selector));
         const hasMotion = (element: Element) => {
@@ -609,25 +595,23 @@ for (const { name, path, user, setUp } of pages) {
           .filter((element) => hasMotion(element) && !listed(element))
           .map((element) => element.outerHTML.slice(0, 120));
       }, motionInventory);
-      expect(unlisted, "Elements with an animation that is not in the motion inventory").toEqual([]);
+      expect.soft(unlisted, "Elements with an animation that is not in the motion inventory").toEqual([]);
     });
 
-    test("QA-05: no animation runs when the user sets reduced motion", async ({ page }) => {
+    await test.step("STE-05: interface text has no contractions", async () => {
+      const texts = await interfaceText(page);
+      expect.soft(texts.filter((text) => contraction.test(text)), "Contractions in interface text").toEqual([]);
+    });
+
+    // This step opens the page again with reduced motion, so it is the last step.
+    await test.step("QA-05: no animation runs when the user sets reduced motion", async () => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await page.goto(path);
 
       const running = await page.evaluate(() =>
         document.getAnimations().map((animation) => String(animation.id || animation.constructor.name)),
       );
-      expect(running).toEqual([]);
-    });
-
-    test("STE-05: interface text has no contractions", async ({ page }) => {
-      await page.goto(path);
-
-      for (const text of await interfaceText(page)) {
-        expect(text, "A contraction in interface text").not.toMatch(contraction);
-      }
+      expect.soft(running).toEqual([]);
     });
   });
 }

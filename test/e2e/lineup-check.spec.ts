@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { accessibilityTags, axe } from "./axe.ts";
 import type { Page } from "@playwright/test";
 import { download2027Response, signedExportUrl } from "../support/clashfinder.ts";
 import { downloadAppStagesUrl } from "../../src/download-app.ts";
@@ -8,8 +8,8 @@ import { bloodstock2025Response } from "../support/bloodstock-app.ts";
 import { expect, test, testAdmin, testUser, type TestServer } from "./fixtures.ts";
 
 async function axeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+  const results = await axe(page)
+    .withTags(accessibilityTags)
     .analyze();
   return results.violations;
 }
