@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { accessibilityTags, axe } from "./axe.ts";
 import type { Page } from "@playwright/test";
 import { download2027Response } from "../support/clashfinder.ts";
 import { musicbrainzIds } from "../support/musicbrainz.ts";
@@ -33,8 +33,8 @@ async function waitForText(page: Page, text: string | RegExp): Promise<void> {
 }
 
 async function axeViolations(page: Page) {
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+  const results = await axe(page)
+    .withTags(accessibilityTags)
     .analyze();
   return results.violations;
 }

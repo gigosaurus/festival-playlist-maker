@@ -87,6 +87,12 @@ The test run has three parts:
 - `npm run test:modules`: module tests with a real SQLite file in a temporary directory.
 - `npm run test:e2e`: Playwright tests against the running application. They include the standards test (`test/e2e/standards.spec.ts`).
 
+The Playwright tests run in parallel. Each Playwright worker starts its own test server (`test/support/test-server.ts`) on a free port, with its own database and fakes. Local runs do not record traces, because traces make the tests slower. To get the trace of a failed test, run the failed tests again with a trace:
+
+```sh
+npx playwright test --last-failed --trace on
+```
+
 No test sends a request to an external service. The application gets its HTTP client and its clock by injection. The tests use `FakeHttpClient` and `FakeClock` from `test/support/`. In module tests, the global `fetch` function fails. In Playwright tests, the browser can load files only from the test server.
 
 The Clashfinder tests use recorded Clashfinder responses in `test/fixtures/clashfinder/`. When the Clashfinder API changes, record the responses again. The README in that directory tells you how. The artist match tests use recorded MusicBrainz responses in `test/fixtures/musicbrainz/` in the same way. The recorded Download app responses for the Download lineup source are in `test/fixtures/download-app/`. The recorded Slam Dunk app responses for the Slam Dunk lineup source are in `test/fixtures/slam-dunk-app/`. The Slam Dunk app needs no setting in the .env file. The recorded Bloodstock app responses for the Bloodstock lineup source are in `test/fixtures/bloodstock-app/`. The Bloodstock app needs no setting in the .env file.

@@ -1,4 +1,4 @@
-import AxeBuilder from "@axe-core/playwright";
+import { accessibilityTags, axe } from "./axe.ts";
 import { spotifyProfileUrl, spotifyTokenUrl } from "../../src/spotify-log-in.ts";
 import { expect, test, testAdmin, testUser } from "./fixtures.ts";
 
@@ -236,8 +236,8 @@ for (const path of anonymousPages) {
   test(`${path} has no WCAG 2.2 AA violations that axe can find`, async ({ page }) => {
     await page.goto(path);
 
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+    const results = await axe(page)
+      .withTags(accessibilityTags)
       .analyze();
     expect(results.violations).toEqual([]);
   });
@@ -247,8 +247,8 @@ test("the admin-only page has no WCAG 2.2 AA violations that axe can find", asyn
   await logIn(testUser);
   await page.goto("/admin/festivals");
 
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+  const results = await axe(page)
+    .withTags(accessibilityTags)
     .analyze();
   expect(results.violations).toEqual([]);
 });

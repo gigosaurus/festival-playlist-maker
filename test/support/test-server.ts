@@ -3,6 +3,9 @@
 // Tests control the fakes through the /__test/ routes. Only this server has them.
 // A reset starts a new application with a new database, so that no data, cache
 // or request pacing goes from one test to the next.
+// Each Playwright worker starts its own test server, so that the workers can run
+// tests at the same time. Without PORT, the server listens on a free port. It
+// writes the port in the line "Test server listens on port <port>.".
 import "./no-network.ts";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,7 +23,6 @@ import { FakeClock } from "./fake-clock.ts";
 import { FakeHttpClient, type RecordedResponse } from "./fake-http-client.ts";
 import { testSettings } from "./test-settings.ts";
 
-const port = Number(process.env.PORT ?? 3100);
 const directory = mkdtempSync(join(tmpdir(), "festival-playlist-maker-"));
 const httpClient = new FakeHttpClient();
 let clock = new FakeClock();
@@ -28,14 +30,16 @@ let databaseNumber = 0;
 // The task of the lineup check schedule. It runs only when a test asks (/__test/lineup-check).
 let scheduledTask: (() => Promise<void>) | undefined;
 let database = openDatabase(join(directory, `test-${databaseNumber}.sqlite`));
-let app = newApp();
+// The origin and the application are set when the server listens, because the port is known only then.
+let origin = "";
+let app: ReturnType<typeof newApp>;
 
 function newApp() {
   return createApp({
     database,
     httpClient,
     clock,
-    settings: testSettings(`http://localhost:${port}`),
+    settings: testSettings(origin),
     schedule: (task) => {
       scheduledTask = task;
     },
@@ -66,13 +70,10 @@ const control = new Hono()
     clock.set(new Date(now));
     return context.body(null, 204);
   })
+  // Records a list of responses. One control request for each list keeps the set-up of a test fast.
   .post("/__test/http-responses", async (context) => {
-    const { method, url, response } = await context.req.json<{
-      method: string;
-      url: string;
-      response: RecordedResponse;
-    }>();
-    httpClient.respondTo(method, url, response);
+    const responses = await context.req.json<{ method: string; url: string; response: RecordedResponse }[]>();
+    for (const { method, url, response } of responses) httpClient.respondTo(method, url, response);
     return context.body(null, 204);
   })
   .get("/__test/http-requests", (context) => context.json(httpClient.requests))
@@ -149,12 +150,18 @@ interface PublishedFestivalRequest extends LineupRequest {
   endDate: string;
 }
 
-const server = serve({
-  port,
-  fetch: (request) =>
-    new URL(request.url).pathname.startsWith("/__test/") ? control.fetch(request) : app.fetch(request),
-});
-console.log(`Test server listens on port ${port}.`);
+const server = serve(
+  {
+    port: Number(process.env.PORT ?? 0),
+    fetch: (request) =>
+      new URL(request.url).pathname.startsWith("/__test/") ? control.fetch(request) : app.fetch(request),
+  },
+  ({ port }) => {
+    origin = `http://localhost:${port}`;
+    app = newApp();
+    console.log(`Test server listens on port ${port}.`);
+  },
+);
 
 function stop(): void {
   server.close(() => {

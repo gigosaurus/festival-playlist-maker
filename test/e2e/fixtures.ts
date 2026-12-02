@@ -1,3 +1,6 @@
+import { spawn } from "node:child_process";
+import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import { test as base, expect } from "@playwright/test";
 import { spotifyAuthoriseUrl, spotifyProfileUrl, spotifyTokenUrl } from "../../src/spotify-log-in.ts";
 import { listResponse, signedExportUrl, signedListUrl } from "../support/clashfinder.ts";
@@ -25,6 +28,8 @@ export interface TestServer {
   // Stops the application and starts it again with the same database.
   restart(): Promise<void>;
   respondTo(method: string, url: string, response: RecordedResponse): Promise<void>;
+  // Records each response with one control request.
+  respondToAll(responses: TestResponse[]): Promise<void>;
   sentHttpRequests(): Promise<{ method: string; url: string; body?: string }[]>;
   // Each pause that the application asked the fake clock for, in milliseconds.
   sleeps(): Promise<number[]>;
@@ -34,6 +39,12 @@ export interface TestServer {
   runLineupCheck(): Promise<void>;
   // Gives the festival a new lineup, as "Get the lineup again" and the artist matches do.
   setLineup(festivalId: number, lineup: Pick<TestFestival, "artists" | "noMatch">): Promise<void>;
+}
+
+export interface TestResponse {
+  method: string;
+  url: string;
+  response: RecordedResponse;
 }
 
 export interface TestFestival {
@@ -115,8 +126,10 @@ interface ExternalRedirects {
   answer(url: URL): string | undefined;
 }
 
-// Each test starts with reset fakes. The browser can load only pages and files
-// from the test server. A request to a different host fails the test.
+// Each worker starts its own test server (test/support/test-server.ts) on a free
+// port, so that the workers can run tests at the same time. Each test starts with
+// reset fakes. The browser can load only pages and files from the test server of
+// its worker. A request to a different host fails the test.
 export const test = base.extend<{
   testServer: TestServer;
   spotify: Spotify;
@@ -129,15 +142,37 @@ export const test = base.extend<{
   setlistFm: SetlistFm;
   externalRedirects: ExternalRedirects;
   externalRequestGuard: void;
+}, {
+  testServerOrigin: string;
 }>({
+  testServerOrigin: [
+    async ({}, use) => {
+      const server = spawn(process.execPath, [fileURLToPath(new URL("../support/test-server.ts", import.meta.url))], { stdio: ["ignore", "pipe", "inherit"] });
+      const port = await new Promise<string>((resolve, reject) => {
+        server.once("exit", (code) => reject(new Error(`The test server stopped with exit code ${code}.`)));
+        createInterface({ input: server.stdout }).on("line", (line) => {
+          const match = /^Test server listens on port (\d+)\.$/.exec(line);
+          if (match !== null) resolve(match[1]!);
+        });
+      });
+      await use(`http://localhost:${port}`);
+      const stopped = new Promise((resolve) => server.once("exit", resolve));
+      server.kill("SIGTERM");
+      await stopped;
+    },
+    { scope: "worker" },
+  ],
+  baseURL: async ({ testServerOrigin }, use) => {
+    await use(testServerOrigin);
+  },
   testServer: async ({ request }, use) => {
     await expectOk(request.post("/__test/reset"));
     await use({
       setTime: (now) => expectOk(request.post("/__test/clock", { data: { now: now.toISOString() } })),
       time: async () => new Date((await (await request.get("/__test/clock")).json()).now),
       restart: () => expectOk(request.post("/__test/restart")),
-      respondTo: (method, url, response) =>
-        expectOk(request.post("/__test/http-responses", { data: { method, url, response } })),
+      respondTo: (method, url, response) => expectOk(request.post("/__test/http-responses", { data: [{ method, url, response }] })),
+      respondToAll: (responses) => expectOk(request.post("/__test/http-responses", { data: responses })),
       sentHttpRequests: async () => (await request.get("/__test/http-requests")).json(),
       sleeps: async () => (await request.get("/__test/sleeps")).json(),
       addPublishedFestival: async (festival) => {
@@ -158,7 +193,7 @@ export const test = base.extend<{
   downloadApp: async ({ testServer }, use) => {
     await use({
       willGiveRecordedLineup: async (changes = {}) => {
-        await Promise.all(recordedLineup.map(([url, response]) => testServer.respondTo("GET", url, changes[url] ?? response)));
+        await testServer.respondToAll(recordedLineup.map(([url, response]) => ({ method: "GET", url, response: changes[url] ?? response })));
       },
     });
   },
@@ -171,9 +206,7 @@ export const test = base.extend<{
   musicBrainz: async ({ testServer }, use) => {
     await use({
       willGiveRecordedResponses: async () => {
-        const responses: Promise<void>[] = [];
-        respondWithRecordedMusicBrainz((method, url, response) => responses.push(testServer.respondTo(method, url, response)));
-        await Promise.all(responses);
+        await testServer.respondToAll(recorded(respondWithRecordedMusicBrainz));
       },
       willGiveSearch: (text, response) => testServer.respondTo("GET", musicbrainzSearchUrl(text), response),
     });
@@ -181,32 +214,34 @@ export const test = base.extend<{
   setlistFm: async ({ testServer }, use) => {
     await use({
       willGiveRecordedSetlists: async () => {
-        const responses: Promise<void>[] = [];
-        respondWithRecordedSetlistFm((method, url, response) => responses.push(testServer.respondTo(method, url, response)));
-        await Promise.all(responses);
+        await testServer.respondToAll(recorded(respondWithRecordedSetlistFm));
       },
     });
   },
   spotify: async ({ testServer, externalRedirects }, use) => {
     await use({
       willLogIn: async (account) => {
-        await testServer.respondTo("POST", spotifyTokenUrl, spotifyTokenResponse());
-        await testServer.respondTo("GET", spotifyProfileUrl, spotifyProfileResponse(account.id, account.displayName));
+        await testServer.respondToAll([
+          { method: "POST", url: spotifyTokenUrl, response: spotifyTokenResponse() },
+          { method: "GET", url: spotifyProfileUrl, response: spotifyProfileResponse(account.id, account.displayName) },
+        ]);
       },
       willRefuseNotOnAllowlist: async () => {
-        await testServer.respondTo("POST", spotifyTokenUrl, spotifyTokenResponse());
-        await testServer.respondTo("GET", spotifyProfileUrl, spotifyNotOnAllowlistResponse);
+        await testServer.respondToAll([
+          { method: "POST", url: spotifyTokenUrl, response: spotifyTokenResponse() },
+          { method: "GET", url: spotifyProfileUrl, response: spotifyNotOnAllowlistResponse },
+        ]);
       },
       willGiveRecordedArtists: async () => {
-        const responses: Promise<void>[] = [];
-        respondWithRecordedSpotify((method, url, response) => responses.push(testServer.respondTo(method, url, response)));
-        await Promise.all(responses);
+        await testServer.respondToAll(recorded(respondWithRecordedSpotify));
       },
       willMakePlaylist: async () => {
-        await testServer.respondTo("POST", spotifyTokenUrl, spotifyTokenResponse());
-        await testServer.respondTo("POST", spotifyMyPlaylistsUrl, playlistMadeResponse("Download 2027", playlistDescription, testUser.id));
-        await testServer.respondTo("PUT", spotifyPlaylistItemsUrl(testPlaylistId), playlistItemsResponse(200));
-        await testServer.respondTo("POST", spotifyPlaylistItemsUrl(testPlaylistId), playlistItemsResponse(201));
+        await testServer.respondToAll([
+          { method: "POST", url: spotifyTokenUrl, response: spotifyTokenResponse() },
+          { method: "POST", url: spotifyMyPlaylistsUrl, response: playlistMadeResponse("Download 2027", playlistDescription, testUser.id) },
+          { method: "PUT", url: spotifyPlaylistItemsUrl(testPlaylistId), response: playlistItemsResponse(200) },
+          { method: "POST", url: spotifyPlaylistItemsUrl(testPlaylistId), response: playlistItemsResponse(201) },
+        ]);
       },
       answerAuthorisation: async (answer) => {
         externalRedirects.add((url) => (url.href.startsWith(`${spotifyAuthoriseUrl}?`) ? callback(url, answer) : undefined));
@@ -314,6 +349,13 @@ function callback(authorisation: URL, answer: SpotifyAnswer): string {
   if (answer === "agree") target.searchParams.set("code", "fake-authorisation-code");
   else target.searchParams.set("error", "access_denied");
   return target.href;
+}
+
+// The responses that a recorded-response function of test/support/ gives.
+export function recorded(respondWith: (respond: (method: string, url: string, response: RecordedResponse) => void) => void): TestResponse[] {
+  const responses: TestResponse[] = [];
+  respondWith((method, url, response) => responses.push({ method, url, response }));
+  return responses;
 }
 
 async function expectOk(response: Promise<{ ok(): boolean; status(): number }>): Promise<void> {
