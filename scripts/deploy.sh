@@ -3,6 +3,7 @@
 #
 #   scripts/deploy.sh user@host
 #
+# The deploy job in .github/workflows/ci.yml uses this script. You can also run it manually.
 # Before the first deploy, run scripts/setup-server.sh on the server.
 # The README tells you how (section "Deploy to a server").
 #

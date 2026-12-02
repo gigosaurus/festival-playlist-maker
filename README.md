@@ -91,6 +91,22 @@ The deploy does these steps:
 
 The comment at the start of `scripts/deploy.sh` gives the other settings, for example `DEPLOY_SSH_PORT` and `DEPLOY_SSH_KEY`.
 
+### Deploy from GitHub Actions
+
+The `deploy` job in `.github/workflows/ci.yml` runs `scripts/deploy.sh` after each push to `main`. It starts only when the `test` job and the `docker` job pass. A manual run of the CI workflow also deploys, from any branch.
+
+The job uses these secrets of the `production` environment in the GitHub repository:
+
+|Secret|Value|
+|-|-|
+|`DEPLOY_HOST`|The host name or the IP address of the server.|
+|`DEPLOY_USER`|The deploy user on the server. This is the user that ran `setup-server.sh`.|
+|`DEPLOY_SSH_KEY`|A private SSH key without a passphrase. Add its public key to `~/.ssh/authorized_keys` of the deploy user.|
+|`DEPLOY_KNOWN_HOSTS`|The host keys of the server. Run `ssh-keyscan <host>` and examine the output before you use it.|
+|`DEPLOY_PATH`|Optional. The deploy directory. If it is empty, the job uses the directory that `setup-server.sh` recorded.|
+
+Set the `DEPLOY_SSH_PORT` variable of the environment if the SSH port is not 22.
+
 ## Run without a container
 
 You need Node.js 26 or later. Node.js runs the TypeScript files directly, so there is no build step.
