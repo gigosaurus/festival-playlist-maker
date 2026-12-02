@@ -26,6 +26,8 @@ import {
   addFestival,
   changeExpectedGenres,
   changeLineupSource,
+  countPlaylists,
+  deleteFestival,
   findFestivalForAdmin,
   findPublishedFestival,
   listFestivalsForAdmin,
@@ -45,6 +47,7 @@ import { artistMatchesPage } from "./pages/artist-matches-page.ts";
 import { addFestivalPage, type AddFestivalPageState } from "./pages/add-festival-page.ts";
 import { adminFestivalsPage, type LastAction } from "./pages/admin-festivals-page.ts";
 import { adminOnlyPage } from "./pages/admin-only-page.ts";
+import { deleteFestivalPage } from "./pages/delete-festival-page.ts";
 import { expectedGenresPage, isExpectedGenresOrigin } from "./pages/expected-genres-page.ts";
 import { festivalPage } from "./pages/festival-page.ts";
 import { lineupSourcePage, type FestivalAppChoice, type LineupSourcePageState } from "./pages/lineup-source-page.ts";
@@ -245,6 +248,7 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
       adminFestivalsPage(context.var.user!, {
         festivals,
         lastAction: readLastAction(context.req.query(), festivals, database),
+        ...readDeleted(context.req.query()),
         unmatchedNames: unmatched,
         lineupChanges: changes,
         today: londonDate(clock.now()),
@@ -360,6 +364,22 @@ export function createApp({ database, httpClient: transport, clock, settings, sc
       from === "artist-matches" ? `/admin/festivals/${festival.id}/artist-matches?genres` : `/admin/festivals?genres=${festival.id}`,
       303,
     );
+  });
+
+  // The admin deletes a festival, for example after an incorrect name. The page
+  // states the consequences first, because the deletion cannot be undone.
+  app.get("/admin/festivals/:id/delete", (context) => {
+    const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
+    if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
+    return context.html(deleteFestivalPage(context.var.user!, { festival, playlists: countPlaylists(database, festival.id) }));
+  });
+
+  app.post("/admin/festivals/:id/delete", (context) => {
+    const festival = findFestivalForAdmin(database, Number(context.req.param("id")));
+    if (festival === undefined) return context.html(notFoundPage(context.var.user!), 404);
+    deleteFestival(database, festival.id);
+    const deleted = new URLSearchParams({ deleted: `${festival.name} ${festival.year}` });
+    return context.redirect(`/admin/festivals?${deleted}`, 303);
   });
 
   // The festival list shows the result: published, or the cause (FN-02).
@@ -755,6 +775,12 @@ function localAddress(value: string | undefined): string {
 
 // The confirmation or the problem after an action on the festival list. The
 // page reads the result from the database, so it shows the actual state (FN-02).
+// The name and the year of the deleted festival, for the notice on Manage festivals.
+function readDeleted(query: Record<string, string>): { deleted?: string } {
+  const deleted = query.deleted?.trim();
+  return deleted ? { deleted } : {};
+}
+
 function readLastAction(
   query: Record<string, string>,
   festivals: ReturnType<typeof listFestivalsForAdmin>,

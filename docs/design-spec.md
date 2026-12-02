@@ -11,10 +11,11 @@ The styles are in `src/public/styles.css`. The CSS custom properties in that fil
 | Log in | `/log-in` | Log in with Spotify | A person who is not logged in | Done (#4) |
 | Festivals | `/` | Choose a published festival | User | Done (#9, #15) |
 | Festival | `/festivals/{id}` | Set interest levels for the lineup, then make or update the playlist | User | Interest levels done (#10). Make the playlist done (#15). Update the playlist and show the changes done (#16). Listen before choosing a level done (#18). |
-| Manage festivals (Admin: festival list) | `/admin/festivals` | See each festival and the state of its lineup, see the new names of the last lineup change, get a lineup again, and publish a festival | Admin | Done (#6, #9, #17, #31) |
+| Manage festivals (Admin: festival list) | `/admin/festivals` | See each festival and the state of its lineup, see the new names of the last lineup change, get a lineup again, publish a festival, and start to delete a festival | Admin | Done (#6, #9, #17, #31) |
 | Change the lineup source | `/admin/festivals/{id}/lineup-source` | Choose a different lineup source for a festival: a Clashfinder page, or the festival app for Download, Slam Dunk or Bloodstock | Admin | Done (#17, #20, #22, #24) |
 | Change the expected genres | `/admin/festivals/{id}/expected-genres` | Change the expected genres of a festival after the festival is added | Admin | Done (#31) |
 | Add a festival | `/admin/festivals/new` | Add a festival and choose its lineup source | Admin | Done (#6) |
+| Delete a festival | `/admin/festivals/{id}/delete` | Delete a festival, for example after an incorrect name | Admin | Done |
 | Admin: artist matches | `/admin/festivals/{id}/artist-matches` | Match each new lineup name, and check genre warnings, Spotify artists and predicted songs | Admin | Done (#7, #8, #12, #14, #17, #31) |
 | Artist match for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}` | Search MusicBrainz with a different text, or change a match | Admin | Done (#7) |
 | Spotify artist for one name | `/admin/festivals/{id}/artist-matches/{lineup name id}/spotify` | Set the Spotify artist of a match by hand | Admin | Done (#8) |
@@ -222,6 +223,8 @@ A failure caused by the API key needs a change to the `.env` file. The cause the
 | Notice "Changed the lineup source of {festival}" with "The application did not get the lineup from the new source." | Keep visible, after a change of the lineup source that did not get the lineup | The source is changed, but the lineup is from the old source. The cause is with the festival in the list. |
 | The time of each lineup check without changes | Remove | The fact "Lineup" gives the time of the last lineup. A list of checks does not help the admin match names. |
 | A warning that a published festival has names without a match | Remove | Users do not see names without a match. The fact "Artist matches" already gives the number. |
+| Link "Delete the festival", below "Get the lineup again" | Keep visible, small | Opens Delete a festival. A link, not a button, because the deletion needs a second step. It is the last item in the panel and has less emphasis than the other actions, because the admin seldom uses it. Hidden text names the festival for screen readers. |
+| Notice "Deleted {festival}" | Keep visible, after "Delete the festival" only | CP-03. The festival is not in the database after the deletion, so the name and the year come from the address. The notice has no second sentence, because the festival is not in the list (CP-07). |
 
 ### Add a festival
 
@@ -249,6 +252,27 @@ After "Add the festival", the browser waits for the Clashfinder export. Because 
 | Error summary | Keep visible, with problems only | Links to each field (FN-03). It has focus after the page opens. |
 | Text that says that an empty search field uses the festival name | Remove | The results heading shows the search text that the search used. |
 | A loading indicator | Remove | The server renders each page. The browser shows the loading state. |
+
+### Delete a festival
+
+- **Principal task:** delete a festival, usually after the admin added it with an incorrect name or year.
+- **Who and from where:** the admin, from "Delete the festival" on Manage festivals. The admin knows which festival to delete.
+- **Necessary before the task:** the festival name and year, that the admin cannot undo the deletion, and what users lose when the festival is published.
+- **Supporting detail:** none.
+
+The admin asks "do I lose my artist matches?", because a typical next step is to add the festival again with the correct name. A match belongs to the lineup name text, so the matches stay. The page states this, because it changes the decision. A published festival has users. The admin asks "what happens to their playlists?". The page gives the number of users with a playlist, and states that the Spotify playlists stay but do not get updates. An unpublished festival has no users, so the page does not show this paragraph (CP-07).
+
+The page has no separate "Cancel" button. The link "Manage festivals" above the title and the browser Back button go back without a change.
+
+| Content | Decision | Reason |
+|---|---|---|
+| Link "Manage festivals" above the title | Keep visible | The way back without a change. |
+| Page title "Delete {festival}" | Keep visible | States the task and the festival (CT-04). |
+| Text "The application deletes the festival, its lineup and its expected genres. You cannot undo this." | Keep visible | ED-03: necessary before the action. |
+| Text about the artist matches | Keep visible | Answers "do I lose my artist matches?" before the admin adds the festival again. |
+| Text about users, interest levels and playlists | Keep visible, for a published festival only | Explains the consequence for users. The number of playlists comes from the database. |
+| Button "Delete the festival" | Keep visible | The principal action of the page. It uses the principal action button, because the page has one task. |
+| A separate colour for a destructive action | Remove | The page has one action, and the text before it states the consequence. A new colour role is not necessary (VS-04). |
 
 ### Change the lineup source
 

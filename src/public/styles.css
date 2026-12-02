@@ -805,6 +805,17 @@ a.button {
   color: var(--colour-muted);
 }
 
+/* Delete on Manage festivals: a link below the actions, so that it has less emphasis. */
+.festival-delete {
+  margin: 1rem 0 0;
+}
+
+/* Delete a festival: the consequences before the action. */
+.delete-consequences {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
 /* Festival page */
 .festival-page-dates {
   margin: -0.5rem 0 1rem;
