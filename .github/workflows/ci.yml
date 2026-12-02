@@ -63,3 +63,48 @@ jobs:
       - name: Show the container log
         if: always()
         run: docker logs app
+
+  # The deploy job has the SSH key of the server. It uses the secrets of the 'production'
+  # environment. The README section "Deploy to a server" gives the secrets.
+  deploy:
+    needs: [test, docker]
+    # Deploy each push to main. Also deploy a manual run from any branch.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          missing=()
+          [ -n "$SSH_KEY" ] || missing+=(DEPLOY_SSH_KEY)
+          [ -n "$KNOWN_HOSTS" ] || missing+=(DEPLOY_KNOWN_HOSTS)
+          [ -n "$HOST" ] || missing+=(DEPLOY_HOST)
+          [ -n "$DEPLOY_USER" ] || missing+=(DEPLOY_USER)
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::These secrets are not set in the 'production' environment: ${missing[*]}. The README section 'Deploy to a server' gives the steps."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy
+        env:
+          DEPLOY_TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          # Empty: deploy.sh uses the directory that setup-server.sh recorded on the server.
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || secrets.DEPLOY_PATH }}
+          DEPLOY_SSH_PORT: ${{ vars.DEPLOY_SSH_PORT || '22' }}
+        run: DEPLOY_SSH_KEY="$HOME/.ssh/deploy_key" scripts/deploy.sh
