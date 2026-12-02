@@ -1,14 +1,10 @@
-import { musicbrainzOrigin, RequestLimitError, type HttpClient } from "./http-client.ts";
+import { musicbrainzAttempts, musicbrainzOrigin, RequestLimitError, type HttpClient } from "./http-client.ts";
 
 // The MusicBrainz API: musicbrainz.org/doc/MusicBrainz_API. The HTTP client adds
 // the User-Agent and keeps the limit of 1 request each second (ADR-0003).
 
 // The maximum number of possible artists for one search.
 export const maximumArtists = 5;
-
-// MusicBrainz gives status 503 when it is busy or when a client sends too many
-// requests. The module then sends the request again, a maximum of 2 times.
-const attempts = 3;
 
 const musicbrainzIdPattern = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
@@ -375,29 +371,27 @@ class Failure {
   }
 }
 
+// The HTTP client sends the request again after status 503 (musicbrainzBusyWaits).
 async function send(httpClient: HttpClient, url: string, accept: string): Promise<Response | Failure> {
-  for (let attempt = 1; ; attempt++) {
-    let response: Response;
-    try {
-      response = await httpClient.send(new Request(url, { headers: { accept } }));
-    } catch (error) {
-      if (error instanceof RequestLimitError) return new Failure(error.message);
-      return new Failure(`The application could not connect to MusicBrainz: ${error instanceof Error ? error.message : String(error)}`);
-    }
-    if (response.ok) return response;
-    if (response.status === 503 && attempt < attempts) continue;
-    if (response.status === 503) {
-      return new Failure(`MusicBrainz was busy and refused the request ${attempts} times (status 503). Try again in some minutes.`);
-    }
-    let detail = "";
-    try {
-      const body: unknown = JSON.parse(await response.text());
-      if (isRecord(body) && typeof body.error === "string") detail = `: ${body.error.slice(0, 200)}`;
-    } catch {
-      detail = "";
-    }
-    return new Failure(`MusicBrainz refused the request (status ${response.status})${detail}.`);
+  let response: Response;
+  try {
+    response = await httpClient.send(new Request(url, { headers: { accept } }));
+  } catch (error) {
+    if (error instanceof RequestLimitError) return new Failure(error.message);
+    return new Failure(`The application could not connect to MusicBrainz: ${error instanceof Error ? error.message : String(error)}`);
   }
+  if (response.ok) return response;
+  if (response.status === 503) {
+    return new Failure(`MusicBrainz was busy and refused the request ${musicbrainzAttempts} times (status 503). Try again in some minutes.`);
+  }
+  let detail = "";
+  try {
+    const body: unknown = JSON.parse(await response.text());
+    if (isRecord(body) && typeof body.error === "string") detail = `: ${body.error.slice(0, 200)}`;
+  } catch {
+    detail = "";
+  }
+  return new Failure(`MusicBrainz refused the request (status ${response.status})${detail}.`);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
