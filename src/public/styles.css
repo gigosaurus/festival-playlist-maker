@@ -558,9 +558,13 @@ a.button {
   margin-right: 0.25rem;
 }
 
-/* A line can break between two facts, but not in a fact, for example in a date. */
+/* A line breaks between two facts, so that a short fact, for example a date, stays on one line.
+   A fact from MusicBrainz can be longer than the line. Only such a fact breaks, so that the page
+   does not become wider than the screen. */
 .fact {
-  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .page-choices > legend + .choice-group-heading,
