@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Each action has a commit SHA, not a tag, because the owner of an action can move a tag.
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    # A package server that does not answer must not hold the job.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # The end-to-end tests use Chromium for the desktop project and the mobile project.
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - name: Keep the Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the image
+        run: docker build --tag festival-playlist-maker:ci .
+      # The settings have placeholder values. The check does not log in to Spotify.
+      - name: Start the container
+        run: |
+          docker run --detach --name app --publish 3000:3000 \
+            -e SPOTIFY_CLIENT_ID=ci -e ADMIN_SPOTIFY_USER_ID=ci \
+            -e CLASHFINDER_USERNAME=ci -e CLASHFINDER_PRIVATE_KEY=ci \
+            -e MUSICBRAINZ_CONTACT=ci@example.com -e SETLIST_FM_API_KEY=ci \
+            festival-playlist-maker:ci
+      - name: Check that the application answers
+        run: |
+          for attempt in $(seq 30); do
+            if curl --silent --fail --output /dev/null http://localhost:3000/; then
+              echo "The application answers on port 3000."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "::error::The application did not answer on port 3000 in 30 seconds."
+          exit 1
+      - name: Show the container log
+        if: always()
+        run: docker logs app

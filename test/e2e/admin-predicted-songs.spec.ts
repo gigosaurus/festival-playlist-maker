@@ -95,6 +95,17 @@ test("an artist with no recent setlists uses the Spotify search fallback, and th
   expect(await axeViolations(page)).toEqual([]);
 });
 
+test("a long MusicBrainz description does not make the artist choices wider than a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.getByRole("link", { name: "Search with a different text for Turnstile" }).click();
+  await page.getByLabel("Name or address of the MusicBrainz artist").fill("Rage Against the Machine");
+  await page.getByRole("button", { name: "Search MusicBrainz" }).click();
+  await expect(page.getByText(/^tribute to Rage Against the Machine, from/)).toBeVisible();
+
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(320);
+});
+
 test("an artist with few recent shows gets older setlists and the long look-back mark, and the admin sees it", async ({ page, setlistFm }) => {
   await setlistFm.willGiveRecordedSetlists();
   // Match "Turnstile" to Rage Against the Machine, which has no shows after 2022.
