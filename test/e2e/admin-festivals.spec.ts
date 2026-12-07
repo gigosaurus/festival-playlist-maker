@@ -296,6 +296,65 @@ test.describe("admin", () => {
 
     await expect(page.getByRole("heading", { name: "Added Download 2027" })).toBeVisible();
   });
+
+  test("the admin deletes a published festival with an incorrect name, and the other festivals stay", async ({
+    page,
+    testServer,
+  }) => {
+    await testServer.addPublishedFestival({
+      name: "Downlaod",
+      year: 2027,
+      startDate: "2027-06-11",
+      endDate: "2027-06-13",
+      artists: [{ name: "Ghost", genres: ["metal"] }],
+      noMatch: [],
+    });
+    await testServer.addPublishedFestival({
+      name: "Bloodstock",
+      year: 2027,
+      startDate: "2027-08-05",
+      endDate: "2027-08-08",
+      artists: [{ name: "Gojira", genres: ["metal"] }],
+      noMatch: [],
+    });
+    await page.goto("/admin/festivals");
+
+    await page.getByRole("link", { name: "Delete the festival Downlaod 2027" }).click();
+
+    await expect(page).toHaveURL("/admin/festivals/1/delete");
+    await expect(page).toHaveTitle("Delete Downlaod 2027 – Festival Playlist Maker");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Delete Downlaod 2027");
+    await expect(page.getByText("You cannot undo this.")).toBeVisible();
+    await expect(page.getByText("The festival is published.")).toBeVisible();
+    expect(await axeViolations(page)).toEqual([]);
+
+    await page.getByRole("button", { name: "Delete the festival" }).click();
+
+    await expect(page).toHaveURL("/admin/festivals?deleted=Downlaod+2027");
+    await expect(page.getByRole("heading", { name: "Deleted Downlaod 2027" })).toBeVisible();
+    await expect(page.getByRole("article", { name: "Downlaod 2027" })).toHaveCount(0);
+    await expect(page.getByRole("article", { name: "Bloodstock 2027" })).toBeVisible();
+    expect((await page.goto("/admin/festivals/1/delete"))?.status()).toBe(404);
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: /Downlaod/ })).toHaveCount(0);
+  });
+
+  test("Back from Delete a festival goes to Manage festivals, and the festival stays", async ({ page, testServer }) => {
+    await testServer.addPublishedFestival({
+      name: "Downlaod",
+      year: 2027,
+      startDate: "2027-06-11",
+      endDate: "2027-06-13",
+      artists: [{ name: "Ghost", genres: ["metal"] }],
+      noMatch: [],
+    });
+    await page.goto("/admin/festivals/1/delete");
+
+    await page.getByRole("link", { name: "Manage festivals" }).last().click();
+
+    await expect(page).toHaveURL("/admin/festivals");
+    await expect(page.getByRole("article", { name: "Downlaod 2027" })).toBeVisible();
+  });
 });
 
 test.describe("user who is not the admin", () => {
@@ -322,9 +381,11 @@ test.describe("user who is not the admin", () => {
       headers: { origin },
     });
     const lineup = await page.request.post("/admin/festivals/1/lineup", { headers: { origin } });
+    const deletion = await page.request.post("/admin/festivals/1/delete", { headers: { origin } });
 
     expect(add.status()).toBe(403);
     expect(lineup.status()).toBe(403);
+    expect(deletion.status()).toBe(403);
     expect(await testServer.sentHttpRequests()).toHaveLength(2);
   });
 });

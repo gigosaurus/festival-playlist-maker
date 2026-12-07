@@ -308,6 +308,17 @@ const pages: StandardsPage[] = [
     },
   },
   {
+    name: "Delete a festival, published with a playlist",
+    path: "/admin/festivals/1/delete",
+    user: testAdmin,
+    setUp: makeLargePlaylist,
+  },
+  {
+    name: "Manage festivals, after a deletion",
+    path: "/admin/festivals?deleted=Download%202027",
+    user: testAdmin,
+  },
+  {
     name: "Change the lineup source, the Slam Dunk app is the lineup source",
     path: "/admin/festivals/1/lineup-source",
     user: testAdmin,
