@@ -217,7 +217,7 @@ test.describe("admin", () => {
       await page.reload();
       await expect(page.getByRole("heading", { name: /^The MusicBrainz search stopped on / })).toBeVisible();
     }).toPass();
-    await expect(page.getByText("MusicBrainz was busy and refused the request 3 times (status 503). Try again in some minutes.")).toBeVisible();
+    await expect(page.getByText("MusicBrainz was busy and refused the request 8 times (status 503). Try again in some minutes.")).toBeVisible();
     await expect(lineupName(page, "Evanescence")).toContainText("Waiting for the MusicBrainz search.");
 
     await musicBrainz.willGiveSearch("Evanescence", searchResponse("Evanescence"));
